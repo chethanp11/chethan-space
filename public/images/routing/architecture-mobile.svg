@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 485" width="340" height="485" font-family="Arial, sans-serif" text-anchor="middle" fill="#11233f" role="img">
+<title>How a route gets approved, used and retested</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#536780"/></marker></defs>
+<rect x="1" y="1" width="338" height="483" rx="15" fill="#f8fafc" stroke="#d7e2ef"/>
+<text x="170" y="25" fill="#11233f" font-weight="700" font-size="16" text-anchor="middle">Before a release</text>
+<rect x="15" y="39" width="144" height="69" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="87.0" y="60.5" fill="#075985" font-weight="700" font-size="15" text-anchor="middle">Task examples</text>
+<text x="87.0" y="79.5" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Scores, prices</text>
+<text x="87.0" y="98.5" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">and traffic</text>
+<rect x="181" y="39" width="144" height="69" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+<text x="253.0" y="60.5" fill="#5b21b6" font-weight="700" font-size="15" text-anchor="middle">Offline planner</text>
+<text x="253.0" y="79.5" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">Compare models</text>
+<text x="253.0" y="98.5" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">and pairs</text>
+<path d="M159 74H180" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M253 108V128" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="15" y="129" width="310" height="56" rx="10" fill="#dcfce7" stroke="#6ee7b7"/>
+<text x="170.0" y="153.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">Review and approve</text>
+<text x="170.0" y="172.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Test on separate examples first</text>
+<path d="M170 185V205" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="35" y="206" width="270" height="50" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+<text x="170.0" y="227.0" fill="#9a3412" font-weight="700" font-size="15" text-anchor="middle">Approved map</text>
+<text x="170.0" y="246.0" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">One or two model IDs per task</text>
+<path d="M148 256V295" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M192 256V295" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<text x="89" y="285" fill="#11233f" font-weight="700" font-size="13.5" text-anchor="middle">Each request</text>
+<text x="251" y="285" fill="#11233f" font-weight="700" font-size="13.5" text-anchor="middle">Next release</text>
+<rect x="13" y="296" width="151" height="66" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="88.5" y="316.0" fill="#075985" font-weight="700" font-size="15" text-anchor="middle">Router</text>
+<text x="88.5" y="335.0" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Filter and rank</text>
+<text x="88.5" y="354.0" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">eligible models</text>
+<rect x="176" y="296" width="151" height="66" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+<text x="251.5" y="316.0" fill="#5b21b6" font-weight="700" font-size="15" text-anchor="middle">Release planner</text>
+<text x="251.5" y="335.0" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">Compare maps</text>
+<text x="251.5" y="354.0" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">and changes</text>
+<path d="M88 362V383" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M251 362V383" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="13" y="384" width="151" height="84" rx="10" fill="#dcfce7" stroke="#6ee7b7"/>
+<text x="88.5" y="404.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">One model</text>
+<text x="88.5" y="423.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Call its adapter</text>
+<text x="88.5" y="442.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">once, or stop if</text>
+<text x="88.5" y="461.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">none qualify</text>
+<rect x="176" y="384" width="151" height="84" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+<text x="251.5" y="404.0" fill="#9a3412" font-weight="700" font-size="15" text-anchor="middle">Test plan</text>
+<text x="251.5" y="423.0" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">List affected pairs</text>
+<text x="251.5" y="442.0" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">and workflows</text>
+<text x="251.5" y="461.0" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">to check</text>
+</svg>

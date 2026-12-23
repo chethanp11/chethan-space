@@ -1,57 +1,36 @@
 import Image from 'next/image';
-import type { ReactNode } from 'react';
 
-// The four SVG originals are from chethanp11/selective-routing-algorithm
-// docs/diagrams at 672b454. Short text views keep the diagrams legible on phones.
+// Desktop originals from chethanp11/selective-routing-algorithm at 672b454.
+// Narrow layouts preserve the same relationships with larger labels.
 const diagrams = {
   comparison: {
-    height: 410,
-    description: 'Four combinations with fixed routing, five with selective routing and sixteen with unrestricted routing.',
-    steps: []
+    height: 410, mobileHeight: 237,
+    description: 'Four task and model pairs with fixed routing, five when only coding can use a second model, and sixteen with unrestricted routing.'
   },
   architecture: {
-    height: 618,
-    description: 'The approved route map connects offline planning, runtime decisions and release testing.',
-    steps: [
-      ['Plan offline', 'Compare single models and pairs on the same workload.'],
-      ['Approve the map', 'Check separate cases and record the exact model IDs.'],
-      ['Route a request', 'Filter approved choices. Select a model or stop.'],
-      ['Dispatch if requested', 'Call one registered adapter for the selected ID.'],
-      ['Review the next change', 'Compare map versions and declared changes to scope retests.']
-    ]
+    height: 618, mobileHeight: 485,
+    description: 'The planner compares candidates offline. People approve the map. The runtime uses it to select one eligible model or stop. The release planner uses it to identify changes.'
   },
   coding: {
-    height: 329,
-    description: 'Routine coding goes to C, complex coding goes to D and a request with no qualifying model stops.',
-    steps: [
-      ['Routine → C', 'Both models clear 0.78. C costs less.'],
-      ['Complex → D', 'Only D clears 0.85 and meets the reasoning requirement.'],
-      ['Neither qualifies → Stop', 'Return no_match without calling a model.']
-    ]
+    height: 329, mobileHeight: 327,
+    description: 'Routine coding goes to the cheaper model C. Only D qualifies for complex coding. When neither qualifies, the router stops.'
   },
   release: {
-    height: 374,
-    description: 'A coding prompt change and a model C upgrade overlap on coding with C. Three distinct pairs need 300 runs.',
-    steps: [
-      ['Coding prompt', 'Retest coding on C and D.'],
-      ['Model C upgrade', 'Retest reasoning and coding on C.'],
-      ['Combined release', 'Count coding on C once. Three pairs × 100 cases = 300 runs.']
-    ]
+    height: 374, mobileHeight: 326,
+    description: 'A coding prompt change and a model C upgrade overlap on coding with C. Three distinct pairs need 300 runs.'
   }
 };
 
-export function RoutingDiagram({ name, children }: { name: keyof typeof diagrams; children?: ReactNode }) {
+export function RoutingDiagram({ name }: { name: keyof typeof diagrams }) {
   const diagram = diagrams[name];
   const src = `/images/routing/${name}.svg`;
   return (
-    <div className={`not-prose route-diagram route-${name}`}>
-      <Image src={src} width={900} height={diagram.height} alt={diagram.description} unoptimized />
-      <div className="route-mobile">
-        {children || <ol>{diagram.steps.map(([title, detail]) =>
-          <li key={title}><strong>{title}</strong><span>{detail}</span></li>
-        )}</ol>}
-      </div>
+    <figure className={`not-prose route-diagram route-${name}`}>
+      <picture>
+        <source media="(max-width: 720px)" srcSet={`/images/routing/${name}-mobile.svg`} width={340} height={diagram.mobileHeight} />
+        <Image src={src} width={900} height={diagram.height} alt={diagram.description} unoptimized />
+      </picture>
       <a href={src} aria-label={`Open full ${name} diagram in a new tab`} target="_blank" rel="noopener noreferrer">Open full diagram</a>
-    </div>
+    </figure>
   );
 }

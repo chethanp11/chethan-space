@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 327" width="340" height="327" font-family="Arial, sans-serif" text-anchor="middle" fill="#11233f" role="img">
+<title>How a coding request is routed</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#536780"/></marker></defs>
+<rect x="1" y="1" width="338" height="325" rx="15" fill="#f8fafc" stroke="#d7e2ef"/>
+<rect x="54" y="15" width="232" height="54" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+<text x="170.0" y="38.0" fill="#5b21b6" font-weight="700" font-size="15" text-anchor="middle">Coding request</text>
+<text x="170.0" y="57.0" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">The app supplies the difficulty</text>
+<path d="M170 69V81H88V95" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M170 81H252V95" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="13" y="96" width="150" height="65" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="88.0" y="115.5" fill="#075985" font-weight="700" font-size="15" text-anchor="middle">Routine</text>
+<text x="88.0" y="134.5" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Quality floor 0.78</text>
+<text x="88.0" y="153.5" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Both qualify</text>
+<rect x="177" y="96" width="150" height="65" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+<text x="252.0" y="115.5" fill="#9a3412" font-weight="700" font-size="15" text-anchor="middle">Complex</text>
+<text x="252.0" y="134.5" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">Quality floor 0.85</text>
+<text x="252.0" y="153.5" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">Only D qualifies</text>
+<path d="M88 161V184" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M252 161V184" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="13" y="185" width="150" height="60" rx="10" fill="#dcfce7" stroke="#6ee7b7"/>
+<text x="88.0" y="211.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">Model C</text>
+<text x="88.0" y="230.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Lower cost</text>
+<rect x="177" y="185" width="150" height="60" rx="10" fill="#dcfce7" stroke="#6ee7b7"/>
+<text x="252.0" y="211.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">Model D</text>
+<text x="252.0" y="230.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Higher score</text>
+<rect x="13" y="263" width="314" height="49" rx="10" fill="#ffe4e6" stroke="#fda4af"/>
+<text x="170.0" y="283.5" fill="#9f1239" font-weight="700" font-size="15" text-anchor="middle">If neither qualifies</text>
+<text x="170.0" y="302.5" fill="#9f1239" font-weight="400" font-size="13.6" text-anchor="middle">Stop without calling a model</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 237" width="340" height="237" font-family="Arial, sans-serif" text-anchor="middle" fill="#11233f" role="img">
+<title>Four tasks and four candidate models</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#536780"/></marker></defs>
+<rect x="1" y="1" width="338" height="235" rx="15" fill="#f8fafc" stroke="#d7e2ef"/>
+<text x="170" y="24" fill="#11233f" font-weight="700" font-size="16" text-anchor="middle">Which models can each task use?</text>
+<text x="11" y="86" fill="#243b59" font-weight="600" font-size="13.2" text-anchor="start">Extract</text>
+<text x="11" y="107" fill="#243b59" font-weight="600" font-size="13.2" text-anchor="start">Summarise</text>
+<text x="11" y="128" fill="#243b59" font-weight="600" font-size="13.2" text-anchor="start">Reason</text>
+<text x="11" y="149" fill="#243b59" font-weight="600" font-size="13.2" text-anchor="start">Code</text>
+<text x="122" y="48" fill="#0369a1" font-weight="700" font-size="13.5" text-anchor="middle">Fixed</text>
+<text x="93.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">A</text>
+<text x="112.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">B</text>
+<text x="131.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">C</text>
+<text x="150.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">D</text>
+<rect x="85.5" y="73" width="16" height="16" rx="4" fill="#0369a1"/>
+<path d="M89.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="104.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="123.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="142.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="85.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="104.5" y="94" width="16" height="16" rx="4" fill="#0369a1"/>
+<path d="M108.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="123.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="142.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="85.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="104.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="123.5" y="115" width="16" height="16" rx="4" fill="#0369a1"/>
+<path d="M127.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="142.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="85.5" y="136" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="104.5" y="136" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="123.5" y="136" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="142.5" y="136" width="16" height="16" rx="4" fill="#0369a1"/>
+<path d="M146.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<text x="122" y="175" fill="#0369a1" font-weight="700" font-size="14" text-anchor="middle">4 pairs</text>
+<text x="122" y="196" fill="#0369a1" font-weight="700" font-size="16" text-anchor="middle">400</text>
+<text x="206" y="48" fill="#047857" font-weight="700" font-size="13.5" text-anchor="middle">Selective</text>
+<text x="177.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">A</text>
+<text x="196.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">B</text>
+<text x="215.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">C</text>
+<text x="234.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">D</text>
+<rect x="169.5" y="73" width="16" height="16" rx="4" fill="#047857"/>
+<path d="M173.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="188.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="207.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="226.5" y="73" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="169.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="188.5" y="94" width="16" height="16" rx="4" fill="#047857"/>
+<path d="M192.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="207.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="226.5" y="94" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="169.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="188.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="207.5" y="115" width="16" height="16" rx="4" fill="#047857"/>
+<path d="M211.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="226.5" y="115" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="169.5" y="136" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="188.5" y="136" width="16" height="16" rx="4" fill="#e0e7f1"/>
+<rect x="207.5" y="136" width="16" height="16" rx="4" fill="#047857"/>
+<path d="M211.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="226.5" y="136" width="16" height="16" rx="4" fill="#047857"/>
+<path d="M230.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<text x="206" y="175" fill="#047857" font-weight="700" font-size="14" text-anchor="middle">5 pairs</text>
+<text x="206" y="196" fill="#047857" font-weight="700" font-size="16" text-anchor="middle">500</text>
+<text x="290" y="48" fill="#6d28d9" font-weight="700" font-size="13.5" text-anchor="middle">Any model</text>
+<text x="261.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">A</text>
+<text x="280.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">B</text>
+<text x="299.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">C</text>
+<text x="318.5" y="65" fill="#435877" font-weight="600" font-size="12" text-anchor="middle">D</text>
+<rect x="253.5" y="73" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M257.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="272.5" y="73" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M276.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="291.5" y="73" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M295.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="310.5" y="73" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M314.0 81l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="253.5" y="94" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M257.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="272.5" y="94" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M276.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="291.5" y="94" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M295.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="310.5" y="94" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M314.0 102l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="253.5" y="115" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M257.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="272.5" y="115" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M276.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="291.5" y="115" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M295.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="310.5" y="115" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M314.0 123l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="253.5" y="136" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M257.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="272.5" y="136" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M276.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="291.5" y="136" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M295.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<rect x="310.5" y="136" width="16" height="16" rx="4" fill="#6d28d9"/>
+<path d="M314.0 144l3 3 6-6" stroke="white" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+<text x="290" y="175" fill="#6d28d9" font-weight="700" font-size="14" text-anchor="middle">16 pairs</text>
+<text x="290" y="196" fill="#6d28d9" font-weight="700" font-size="16" text-anchor="middle">1,600</text>
+<text x="11" y="196" fill="#243b59" font-weight="600" font-size="13.2" text-anchor="start">Test runs</text>
+<text x="170" y="221" fill="#425570" font-weight="400" font-size="13.3" text-anchor="middle">Assuming 100 cases per approved pair</text>
+</svg>

@@ -317,11 +317,11 @@ input, textarea, select { min-width: 0; max-width: 100%; }
 .essay p { color: var(--body); margin-top: 10px; }
 .essay:is(:hover,:focus-visible) h3 { color: var(--blue); }
 
-.route-diagram { margin: 2rem 0; font-family: 'Manrope Variable', sans-serif; }
-.route-diagram img { width: 100%; height: auto; }
-.route-diagram > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: .88rem; font-weight: 700; }
+.route-diagram { margin: 1.4rem 0; font-family: 'Manrope Variable', sans-serif; }
+.route-diagram picture { display: block; }
+.route-diagram img { width: 100%; height: auto; aspect-ratio: auto; }
+.route-diagram > a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue); font-size: .84rem; font-weight: 700; }
 .route-diagram > a:hover { text-decoration: underline; }
-.route-mobile { display: none; }
 .cost-controls { display: grid; gap: 12px; grid-template-columns: 1.25fr 1fr 1.2fr; font-size: .89rem; }
 .route-costs [role=status] { margin: 18px 0 10px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: white; font-size: .95rem; }
 .cost-bar { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin-block: 18px; font-variant-numeric: tabular-nums; }
@@ -332,15 +332,6 @@ input, textarea, select { min-width: 0; max-width: 100%; }
 .cost-decision strong { color: #573298; }
 .route-costs small { display: block; line-height: 1.5; color: var(--body); }
 @media (max-width: 720px) {
-  .route-diagram img { display: none; }
-  .route-mobile { display: block; }
-  .route-mobile .explainer { margin-block: 0; }
-  .route-mobile > ol { padding: 18px; background: #f8fafc; border-radius: 14px; border: 1px solid var(--line); }
-  .route-mobile > ol li { padding: 8px 0 8px 14px; border-left: 3px solid var(--blue); font-size: .95rem; line-height: 1.55; }
-  .route-mobile > ol li + li { margin-top: 12px; }
-  .route-mobile > ol li:nth-child(even) { border-color: #087c6f; }
-  .route-mobile > ol li:last-child { border-color: #743dc8; }
-  .route-mobile > ol strong { display: block; color: var(--ink); }
   .cost-controls { grid-template-columns: 1fr; }
   .cost-controls select { font-size: 1rem; min-height: 44px; }
   .route-costs [role=status] { padding: 12px; }
@@ -351,3 +342,26 @@ input, textarea, select { min-width: 0; max-width: 100%; }
 .prose [data-rehype-pretty-code-figure] pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: clamp(.79rem,2.5vw,.92rem); line-height: 1.7; }
 .prose [data-rehype-pretty-code-figure] code { grid-template-columns: minmax(0, 1fr); }
 .prose [data-rehype-pretty-code-figure] [data-line] { padding-left: 1.25em; text-indent: -1.25em; }
+.route-trace { background: #f9f8ff; border-color: #e2def7; }
+.route-trace h3 { margin-top: 0; }
+.route-trace [role=status] { font-size: .93rem; font-variant-numeric: tabular-nums; }
+.trace-row { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) auto; gap: 5px 12px; margin-top: 14px; }
+.trace-row span:nth-child(2) { font-size: .83rem; font-weight: 700; justify-self: end; }
+.trace-row .pass { color: #016756; }
+.trace-row .miss { color: #9d3228; }
+.trace-row > strong { grid-column: 2; grid-row: 2; justify-self: end; }
+.trace-scale { grid-column: 1 / -1; grid-row: 2; margin: 8px 3.2em 8px 0; position: relative; height: 12px; border-radius: 3px; background: #e0e3ee; }
+.trace-scale i { display: block; height: 100%; border-radius: 3px; background: #7043c4; }
+.trace-row + .trace-row .trace-scale i { background: #087d72; }
+.trace-scale b { position: absolute; width: 3px; top: -5px; bottom: -5px; background: var(--ink); outline: 1px solid white; }
+.trace-result { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.trace-result strong { display: block; font-size: 1.08rem; }
+.route-notes { margin-block: 1.5rem; border: 1px solid var(--line); border-radius: 12px; padding: 0 1.1rem; background: #fafbfd; }
+.route-notes summary { cursor: pointer; font-weight: 700; color: #413481; font-size: 1rem; padding-block: 14px; }
+.route-notes[open] summary { border-bottom: 1px solid var(--line); }
+.route-notes[open] > :last-child { margin-bottom: 1.3rem; }
+@media (max-width: 480px) {
+  .trace-row { font-size: .86rem; gap: 4px 8px; grid-template-columns: auto 1fr; }
+  .trace-row span:nth-child(2) { font-size: .76rem; }
+  .route-notes { padding: 0 12px; }
+}

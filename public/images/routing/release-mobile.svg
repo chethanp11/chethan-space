@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 326" width="340" height="326" font-family="Arial, sans-serif" text-anchor="middle" fill="#11233f" role="img">
+<title>Two changes with one shared test</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#536780"/></marker></defs>
+<rect x="1" y="1" width="338" height="324" rx="15" fill="#f8fafc" stroke="#d7e2ef"/>
+<text x="170" y="26" fill="#11233f" font-weight="700" font-size="16" text-anchor="middle">What needs to be retested?</text>
+<rect x="12" y="41" width="151" height="49" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="87.5" y="61.5" fill="#075985" font-weight="700" font-size="15" text-anchor="middle">Coding prompt</text>
+<text x="87.5" y="80.5" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Two models</text>
+<rect x="177" y="41" width="151" height="49" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+<text x="252.5" y="61.5" fill="#5b21b6" font-weight="700" font-size="15" text-anchor="middle">Model C update</text>
+<text x="252.5" y="80.5" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">Two tasks</text>
+<path d="M66 90V139" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M121 90V110H155V139" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M219 90V110H185V139" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<path d="M274 90V139" stroke="#536780" stroke-width="1.8" stroke-linejoin="round" fill="none" marker-end="url(#arrow)"/>
+<rect x="8" y="140" width="96" height="60" rx="10" fill="#e0f2fe" stroke="#7dd3fc"/>
+<text x="56.0" y="166.0" fill="#075985" font-weight="700" font-size="15" text-anchor="middle">Coding</text>
+<text x="56.0" y="185.0" fill="#075985" font-weight="400" font-size="13.6" text-anchor="middle">Model D</text>
+<rect x="111" y="140" width="118" height="60" rx="10" fill="#dcfce7" stroke="#6ee7b7"/>
+<text x="170.0" y="166.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">Coding</text>
+<text x="170.0" y="185.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Model C</text>
+<rect x="236" y="140" width="96" height="60" rx="10" fill="#ede9fe" stroke="#c4b5fd"/>
+<text x="284.0" y="166.0" fill="#5b21b6" font-weight="700" font-size="15" text-anchor="middle">Reasoning</text>
+<text x="284.0" y="185.0" fill="#5b21b6" font-weight="400" font-size="13.6" text-anchor="middle">Model C</text>
+<text x="170" y="222" fill="#047857" font-weight="700" font-size="14" text-anchor="middle">Count the middle pair only once</text>
+<rect x="17" y="242" width="306" height="65" rx="10" fill="#ffedd5" stroke="#fdba74"/>
+<text x="170.0" y="270.5" fill="#9a3412" font-weight="700" font-size="15" text-anchor="middle">300 test runs</text>
+<text x="170.0" y="289.5" fill="#9a3412" font-weight="400" font-size="13.6" text-anchor="middle">3 distinct pairs × 100 cases</text>
+</svg>

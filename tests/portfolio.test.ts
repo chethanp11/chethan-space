@@ -45,7 +45,7 @@ test('every article, project and decision guide has a cover and an inline explan
 
 test('illustrative figures reconcile to the worked examples', () => {
   assert.equal(visuals['building-trusted-remediation-analytics'].values?.reduce((a, b) => a + b), 120);
-  assert.deepEqual(visuals['selective-routing-algorithm'].values, [4, 5, 16]);
+  assert.deepEqual(visuals['selective-routing-algorithm'].values, [100, 200, 400]);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
@@ -97,4 +97,13 @@ test('the coding simulator reproduces the public example and keeps ties fixed', 
   assert.equal(compareRoutes(100000, 90, 453.60).mode, 'fixed');
   assert.equal(compareRoutes(39682, 100, 200).mode, 'fixed');
   assert.equal(compareRoutes(39683, 100, 200).mode, 'selective');
+});
+
+test('routing starts with a diagram and keeps the code optional', () => {
+  const body = getItem('projects', 'selective-routing-algorithm')!.body;
+  const names = Array.from(body.matchAll(/<RoutingDiagram name="(\w+)" \/>/g), match => match[1]);
+  assert.deepEqual(names, ['comparison', 'architecture', 'coding', 'release']);
+  assert.ok(body.indexOf('<RoutingDiagram') < body.indexOf('<nav'));
+  assert.ok(body.includes('<RoutingTrace />') && body.includes('<RoutingCosts />'));
+  assert.match(body, /<details[^>]*>\s*<summary>Show the commands[^]*?```python[^]*?<\/details>/);
 });
