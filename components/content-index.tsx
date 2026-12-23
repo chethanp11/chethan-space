@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { ContentMeta } from '@/lib/content';
-import { ContentCard } from './cards';
+import { ContentCard, ReadingList } from './cards';
 
 export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePath: string }) {
   const [query, setQuery] = useState('');
@@ -27,7 +27,7 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search by topic, tag, or architecture pattern..."
+          placeholder="Search by topic or tag"
           className="rounded-xl border border-brand-copper/25 bg-white/80 px-4 py-3 text-sm outline-none transition focus:border-brand-blue"
         />
         <label htmlFor="content-category" className="sr-only">Filter by category</label>
@@ -40,9 +40,10 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
           {categories.map((entry) => <option key={entry}>{entry}</option>)}
         </select>
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+      {basePath === '/insights' ? <ReadingList items={filtered} /> : (
+      <div className="grid gap-5 lg:grid-cols-3">
         {filtered.map((item) => <ContentCard key={item.slug} item={item} href={`${basePath}/${item.slug}`} />)}
-      </div>
+      </div>)}
       <p className="sr-only" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'result' : 'results'} found.</p>
       {filtered.length === 0 ? <p className="text-ink-600">No matching content found.</p> : null}
     </div>

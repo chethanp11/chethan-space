@@ -1,0 +1,26 @@
+---
+title: Selective Routing Algorithm
+summary: Decide when a second AI model earns its place by weighing quality and cost against the extra tests each route requires.
+date: '2026-12-22'
+tags: [Python, Routing, Evaluation]
+category: Model routing
+status: Public
+featured: true
+repository: selective-routing-algorithm
+---
+
+## Count the tests before adding a model
+
+Suppose an assistant has four tasks and four models. One model per task gives four combinations to test. Letting every task use every model gives sixteen. Giving only the coding task a second option gives five.
+
+Those counts describe the example. A release still needs tests for the router itself and for the complete workflow.
+
+## How I approach the choice
+
+The offline planner compares individual models and pairs against supplied scores, prices and traffic. I would check the recommendation on separate examples before allowing either model to handle requests.
+
+At runtime the application supplies the task and difficulty. The router picks the lowest-cost approved model that meets the requirements. If none qualifies, it stops.
+
+## Try a change
+
+Run the offline demo, change the assumed cost of testing, then check which tasks still justify a second route. The release planner also identifies combinations to revisit when a prompt or model changes.

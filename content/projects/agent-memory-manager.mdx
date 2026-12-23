@@ -1,0 +1,22 @@
+---
+title: Agent Memory Manager
+summary: Give an agent working memory for one task. Keep the evidence it needs and promote only approved facts to long-term storage.
+date: '2026-12-23'
+tags: [Python, SQLite, Memory]
+category: Agent memory
+status: Public
+featured: true
+repository: agent-memory-manager
+---
+
+## What should an agent forget?
+
+Imagine planning a trip. A train delay matters until you arrive. A preference for a window seat might matter next time. Keeping both forever makes it easy for yesterday’s delay to affect tomorrow’s plan.
+
+I built a Python library that keeps observations and checkpoints in a session. The agent can select relevant records within a size limit and recover the original evidence by ID and version. Keeping something for later requires an explicit decision.
+
+## Try the boundary
+
+Start the demo from the repository, add a temporary observation and approve a separate fact for reuse. End the session. Open another session for the same owner and agent, then check which record survived. Repeat with a different owner to test isolation.
+
+The library manages application memory. It does not train the model.

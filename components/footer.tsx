@@ -1,23 +1,25 @@
-import Link from 'next/link';
 import { siteConfig } from '@/lib/site';
 import { Icon } from './icons';
 
 export function Footer() {
   return (
-    <footer className="border-t border-brand-copper/20 bg-brand-sand/50">
-      <div className="mx-auto flex max-w-content flex-col gap-4 px-5 py-10 text-sm text-ink-700 md:flex-row md:items-center md:justify-between">
-        <p>© {new Date().getFullYear()} {siteConfig.author}. Enterprise AI, analytics, and knowledge systems.</p>
-        <div className="flex flex-wrap gap-3">
-          {[
-            ['LinkedIn', siteConfig.links.linkedin, 'linkedin'],
-            ['GitHub', siteConfig.links.github, 'github'],
-            [siteConfig.links.emailAddress, siteConfig.links.email, 'email']
-          ].map(([label, href, icon]) => (
-            <Link key={href} href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-brand-copper/20 bg-white/50 px-3 py-2 font-semibold text-brand-navy transition hover:bg-brand-sky hover:text-brand-navy">
-              <Icon name={icon as 'linkedin' | 'github' | 'email'} className="h-4 w-4" />
-              {label}
-            </Link>
-          ))}
+    <footer id="contact">
+      <div className="wrap">
+        <div className="flex flex-wrap items-center justify-between gap-7">
+          <div>
+            <p className="kicker">Contact</p>
+            <h2>Let’s compare notes.</h2>
+            <p className="mt-3 max-w-lg">Building an AI agent or testing one? I’d love to hear what surprised you.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a className="action" href={siteConfig.links.email}><Icon name="email" />Email me</a>
+            <a className="action" href={siteConfig.links.linkedin}><Icon name="linkedin" />LinkedIn</a>
+            <a className="action" href={siteConfig.links.github}><Icon name="github" />GitHub</a>
+          </div>
+        </div>
+        <div className="credits">
+          <p>© {new Date().getFullYear()} {siteConfig.author}. Projects and views are my own.</p>
+          <a href="#top">Back to top ↑</a>
         </div>
       </div>
     </footer>

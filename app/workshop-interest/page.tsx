@@ -1,3 +1,4 @@
+import { siteConfig } from '@/lib/site';
 import type { Metadata } from 'next';
 import { HomeBack } from '@/components/home-back';
 import { PageBanner } from '@/components/page-banner';
@@ -22,7 +23,13 @@ export default function WorkshopInterestPage() {
       />
 
       <section className="mx-auto max-w-2xl px-5 py-14 sm:py-16">
-        <WorkshopInterest />
+        {process.env.VERCEL && !process.env.WORKSHOP_INTEREST_WEBHOOK_URL ? (
+          <div>
+            <h2>Workshop enquiries</h2>
+            <p className="mt-4">Parents and mentors can email me about the workshop. Tell me what you’d like to build.</p>
+            <a className="action primary mt-5" href={`${siteConfig.links.email}?subject=Workshop%20interest`}>Email about the workshop</a>
+          </div>
+        ) : <WorkshopInterest />}
       </section>
     </>
   );

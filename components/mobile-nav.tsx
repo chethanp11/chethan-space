@@ -1,66 +1,31 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { navItems } from '@/lib/site';
 
-function isActive(pathname: string, href: string) {
-  if (href === '/') return pathname === '/';
-  return pathname === href || pathname.startsWith(`${href}/`);
-}
-
 export function MobileNav() {
-  const [open, setOpen] = useState(false);
-  const pathname = usePathname();
-
-  useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [open]);
+  const menu = useRef<HTMLDetailsElement>(null);
+  function close() {
+    if (menu.current) menu.current.open = false;
+  }
 
   return (
-    <div className="md:hidden">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls="mobile-navigation"
-        onClick={() => setOpen((value) => !value)}
-        className="rounded-full border border-brand-copper/30 bg-white px-4 py-2 text-sm font-semibold text-brand-navy shadow-sm shadow-ink-900/5"
-      >
-        {open ? 'Close' : 'Menu'}
-      </button>
-      {open ? (
-        <div
-          id="mobile-navigation"
-          className="fixed inset-x-0 bottom-0 top-[72px] z-[100] overflow-y-auto border-t border-brand-copper/20 bg-brand-ivory px-5 py-5 shadow-2xl shadow-brand-navy/20"
-        >
-          <nav className="mx-auto grid max-w-content gap-2">
-            {navItems.map((item) => {
-              const active = isActive(pathname, item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => setOpen(false)}
-                  className={`rounded-2xl px-4 py-4 text-base font-semibold transition ${
-                    active
-                      ? 'bg-brand-navy text-white shadow-sm shadow-brand-navy/20'
-                      : 'bg-white/80 text-ink-800 hover:bg-brand-sky hover:text-brand-navy'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
-      ) : null}
-    </div>
+    <details ref={menu} className="md:hidden"
+      onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
+      onKeyDown={event => {
+        if (event.key === 'Escape') {
+          close();
+          menu.current?.querySelector('summary')?.focus();
+        }
+      }}>
+      <summary className="menu-toggle">
+        Menu
+        <svg aria-hidden="true" width="21" height="18" fill="none" stroke="currentColor" strokeWidth="2"><path d="M1 6h19M1 12h19" /></svg>
+      </summary>
+      <nav aria-label="Mobile" className="mobile-menu">
+        {navItems.map(item => <Link key={item.href} href={item.href} onClick={close}>{item.label}</Link>)}
+      </nav>
+    </details>
   );
 }

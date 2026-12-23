@@ -1,29 +1,18 @@
 ---
 title: KnowledgeFlow
-summary: A knowledge-system pattern for turning scattered documents, decisions, and operating context into reusable enterprise intelligence.
-date: '2025-11-02'
-tags: [Knowledge Systems, RAG, Context Engineering]
-category: Knowledge Systems
-status: Concept
-featured: true
+summary: A simple way to check whether an answer still points to the right version of a source.
+tags: [Retrieval, Context engineering]
+category: Knowledge systems
+status: Checklist
 ---
 
-## Problem statement
+## Test a change of mind
 
-Organizations accumulate documents but lose decision context. AI systems amplify this problem when retrieval is disconnected from ownership, freshness, and trust.
+A community garden has two guides. The older guide says to water daily. The current guide asks volunteers to check soil moisture first. Both are relevant to a search for “watering”.
 
-## Architecture overview
+- **Identify the source.** Keep the original title, author, effective date and version with the passage.
+- **Track replacements.** Record which guide supersedes the other. A newer file upload alone proves very little.
+- **Show the evidence.** Link the answer to the passage the reader can check.
+- **Handle conflicts.** If both guides appear current, name the disagreement and ask the owner.
 
-KnowledgeFlow models knowledge as governed assets with lifecycle, lineage, and usage patterns.
-
-## Components
-
-- Source registry
-- Chunking and enrichment pipeline
-- Ownership metadata
-- Retrieval policies
-- Feedback loop
-
-## Future direction
-
-The next phase is a reference implementation with document ingestion, retrieval evaluation, and context quality scoring.
+Try a second query about last year’s instructions. The older guide should still be available for a historical question.

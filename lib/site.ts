@@ -1,10 +1,9 @@
 export const siteConfig = {
-  name: 'Chethan Puttegowda',
+  name: 'Chethan Space',
   author: 'Chethan Puttegowda',
-  title: 'AI Leadership, Analytics Transformation & Systems Thinking',
-  description:
-    'Chethan Puttegowda writes and builds at the intersection of AI leadership, analytics transformation, enterprise systems, responsible technology, natural farming, and learning.',
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://chethan.space',
+  title: 'Principal AI Engineer',
+  description: 'Chethan Puttegowda, Principal AI Engineer in Bengaluru. Independent Python projects and field notes on agent memory, model routing, context and evaluation.',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://chethan-space.vercel.app',
   links: {
     linkedin: 'https://www.linkedin.com/in/chethanp11',
     github: 'https://github.com/chethanp11',
@@ -14,10 +13,9 @@ export const siteConfig = {
 };
 
 export const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/journey', label: 'Journey' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/insights', label: 'Thoughts' },
-  { href: '/beyond-work', label: 'Beyond Work' },
-  { href: '/contact', label: 'Contact' }
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#writing', label: 'Writing' },
+  { href: '/#journey', label: 'Journey' },
+  { href: '/#beyond', label: 'Beyond work' },
+  { href: '/#contact', label: 'Contact' }
 ] as const;

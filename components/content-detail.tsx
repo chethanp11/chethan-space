@@ -4,7 +4,7 @@ import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
 import type { ContentItem } from '@/lib/content';
 import { formatDate } from '@/lib/format';
-import { TagList } from './cards';
+import { TagList, RepositoryLink } from './cards';
 import { HomeBack } from './home-back';
 import { mdxComponents } from './mdx-components';
 import { PageBanner } from './page-banner';
@@ -23,6 +23,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
       <PageBanner tone={tone} eyebrow={`${item.category} · ${item.status ?? 'Published'}`} title={item.title} description={item.summary}>
         <div className="space-y-4">
           <TagList tags={item.tags} />
+          {item.repository && <RepositoryLink repository={item.repository} />}
           {item.date ? <p className="text-sm text-ink-600 dark:text-ink-300">{formatDate(item.date)} · {item.readingTime}</p> : null}
         </div>
       </PageBanner>

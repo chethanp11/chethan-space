@@ -15,6 +15,7 @@ export type ContentMeta = {
   category: string;
   status?: string;
   featured?: boolean;
+  repository?: string;
   coverImage?: string;
   featureImage?: string;
   readingTime: string;
@@ -64,6 +65,7 @@ export function getCollection(kind: ContentKind): ContentItem[] {
         category: typeof data.category === 'string' ? data.category : 'General',
         status: typeof data.status === 'string' ? data.status : undefined,
         featured: Boolean(data.featured),
+        repository: typeof data.repository === 'string' ? data.repository : undefined,
         coverImage: typeof data.coverImage === 'string' ? data.coverImage : undefined,
         featureImage: typeof data.featureImage === 'string' ? data.featureImage : (typeof data.coverImage === 'string' ? data.coverImage : undefined),
         readingTime: typeof data.readingTime === 'string' ? data.readingTime : readingTime(content).text,
@@ -90,6 +92,7 @@ export function getCollectionMeta(kind: ContentKind): ContentMeta[] {
     category: item.category,
     status: item.status,
     featured: item.featured,
+    repository: item.repository,
     coverImage: item.coverImage,
     featureImage: item.featureImage,
     readingTime: item.readingTime

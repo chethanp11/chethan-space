@@ -1,6 +1,12 @@
 # Chethan Puttegowda
 
-A content-driven professional website for Chethan Puttegowda covering technology leadership, AI and analytics practice, systems thinking, projects, and thoughts. 
+[Chethan Space](https://chethan-space.vercel.app) is a personal portfolio for Chethan Puttegowda, Principal AI Engineer in Bengaluru.
+
+The homepage brings projects, checklists, experiments, writing, career history, personal interests and contact links into one continuous scroll. The dedicated pages remain available for search and detail. Shared career and personal copy lives in `components/profile.tsx`. The header links to section IDs on the homepage.
+
+## Editorial scope
+
+Keep employment history at the level of public roles and professional skills. Leave out internal structures, operational details, client information and business figures. Use independent projects, public repositories and illustrative data for technical examples. Review article bodies, images, metadata and previews before publishing.
 
 ## Stack
 
@@ -9,7 +15,7 @@ A content-driven professional website for Chethan Puttegowda covering technology
 - Tailwind CSS
 - MDX content via file-based collections
 - Static generation for content routes
-- Dark mode
+- Responsive, light theme with locally served Manrope
 - SEO metadata, sitemap, robots, Open Graph image route
 
 ## Getting started
@@ -72,6 +78,8 @@ featureImage: /images/example.png
 
 `date`, `status`, `featured`, and `featureImage` are optional depending on collection. `coverImage` remains supported as a backwards-compatible image field. Body content supports Markdown, code fences, GFM tables/lists, and reusable MDX components like `<Callout title="Note">...</Callout>`.
 
+For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
+
 ## Site configuration
 
 Edit `lib/site.ts` for name, canonical URL, social links, and email.
@@ -80,7 +88,7 @@ Edit `lib/site.ts` for name, canonical URL, social links, and email.
 
 Deploy to Vercel. Set `NEXT_PUBLIC_SITE_URL` to the production URL for canonical links and sitemap output.
 
-Workshop submissions use `data/workshop-interest.json` during local development. For Vercel or another serverless deployment, set `WORKSHOP_INTEREST_WEBHOOK_URL` to a private HTTPS endpoint backed by durable storage. The webhook receives the validated submission record as JSON. If the variable is missing on Vercel, the API returns `503` rather than reporting a submission that was not persisted.
+Workshop submissions use `data/workshop-interest.json` during local development. For Vercel or another serverless deployment, set `WORKSHOP_INTEREST_WEBHOOK_URL` to a private HTTPS endpoint backed by durable storage. The webhook receives the validated submission record as JSON. If the variable is missing on Vercel at build time, the page offers an email link. Without storage the API returns `503` rather than reporting a submission that was not persisted.
 
 ```bash
 npm run build

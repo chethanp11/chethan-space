@@ -5,13 +5,11 @@ export const runtime = 'edge';
 
 export function GET() {
   return new ImageResponse(
-    <div style={{ width: '100%', height: '100%', display: 'flex', background: '#123047', color: '#fffdf8', padding: 72, flexDirection: 'column', justifyContent: 'space-between' }}>
-      <div style={{ fontSize: 24, letterSpacing: 4, textTransform: 'uppercase', color: '#f4efe7' }}>Technology · Leadership · AI · Systems</div>
-      <div>
-        <div style={{ fontSize: 76, fontWeight: 700, letterSpacing: -4 }}>{siteConfig.author}</div>
-        <div style={{ marginTop: 20, fontSize: 38, lineHeight: 1.2, color: '#e6dccf', maxWidth: 930 }}>{siteConfig.description}</div>
-      </div>
-      <div style={{ fontSize: 26, color: '#d8b18f' }}>chethan.space</div>
+    <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#10203c', color: 'white', padding: 76, borderBottom: '20px solid #416dff' }}>
+      <div style={{ fontSize: 29, letterSpacing: 4, color: '#aec6ff' }}>{siteConfig.title.toUpperCase()}</div>
+      <div style={{ fontSize: 94, fontWeight: 700, letterSpacing: -5 }}>{siteConfig.author}</div>
+      <div style={{ fontSize: 39, color: '#e2ebff' }}>AI agents, analytics and evaluation</div>
+      <div style={{ fontSize: 26, color: '#aec6ff' }}>{new URL(siteConfig.url).host}</div>
     </div>,
     { width: 1200, height: 630 }
   );

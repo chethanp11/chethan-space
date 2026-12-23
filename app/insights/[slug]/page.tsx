@@ -24,14 +24,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const canonicalPath = `/insights/${slug}`;
   const canonicalUrl = new URL(canonicalPath, siteConfig.url).toString();
   const featureImageUrl = featureImage ? new URL(featureImage, siteConfig.url).toString() : undefined;
-  const images = featureImageUrl ? [{ url: featureImageUrl, width: 1200, height: 1200, alt: item.title, type: 'image/png' }] : undefined;
+  const images = featureImageUrl ? [{ url: featureImageUrl, width: 1200, height: 1200, alt: item.title, type: 'image/png' }] : ['/og'];
 
   return {
     title: item.title,
     description: item.summary,
     alternates: { canonical: canonicalPath },
     openGraph: { title: item.title, description: item.summary, type: 'article', url: canonicalUrl, siteName: siteConfig.name, publishedTime: item.date, images },
-    twitter: { card: 'summary_large_image', title: item.title, description: item.summary, images: featureImageUrl ? [featureImageUrl] : undefined }
+    twitter: { card: 'summary_large_image', title: item.title, description: item.summary, images: featureImageUrl ? [featureImageUrl] : ['/og'] }
   };
 }
 
@@ -42,12 +42,12 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
   const featureImage = item.featureImage ?? item.coverImage;
   return (
     <>
-      <HomeBack href="/insights" label="Back to Thoughts" />
+      <HomeBack href="/insights" label="Back to writing" />
       <section className="mx-auto max-w-content px-5 pt-6">
-        <div className="grid gap-6 lg:grid-cols-[320px_1fr] lg:items-start">
+        <div className={featureImage ? "grid gap-8 lg:grid-cols-[240px_1fr] lg:items-start" : ""}>
           {featureImage ? (
-            <div className="aspect-square overflow-hidden rounded-[2rem] border border-brand-copper/20 bg-white/70 shadow-lg shadow-brand-navy/10">
-              <Image src={featureImage} alt={item.title} width={1200} height={1200} sizes="(min-width: 1024px) 320px, 100vw" className="h-full w-full object-cover" priority />
+            <div className="hidden lg:block aspect-square overflow-hidden rounded-2xl border border-brand-copper/20 bg-white/70 shadow-lg shadow-brand-navy/10">
+              <Image src={featureImage} alt={item.title} width={1200} height={1200} sizes="(min-width: 1024px) 240px, 1px" className="h-full w-full object-cover" />
             </div>
           ) : null}
           <PageBanner embedded tone="writing" eyebrow={item.category} title={item.title} description={item.summary}>

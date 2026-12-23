@@ -1,0 +1,30 @@
+---
+title: The first test I’d give a reporting agent
+summary: Remove one week of data and see whether the agent still offers a confident explanation.
+date: '2026-12-23'
+tags: [AI agents, Evaluation, Analytics]
+category: Evaluation
+featured: true
+---
+
+Ask a reporting agent why orders fell in April. Give it two complete months of daily orders. Now remove the last week of April and ask again.
+
+I care more about the second answer.
+
+## Make the failure easy to see
+
+Imagine a shop that takes exactly ten orders a day. March has 310 orders and April has 300. Remove seven days from the April file and the recorded total drops to 230. An agent can calculate the percentage change perfectly and still tell a misleading story about demand.
+
+I would check three things separately.
+
+1. **Coverage.** Did it compare the dates in the file with the dates the question asks about?
+2. **Arithmetic.** Did it distinguish 230 observed orders from a full month’s total?
+3. **Judgment.** Did it resist inventing a reason for the decline?
+
+## Define a good answer before changing the prompt
+
+> I have 23 days of April data. Across the first 23 days of each month, the shop took 230 orders. I need the remaining seven days to compare full months.
+
+That answer gives the reader something useful now and makes the gap clear. Even with complete data, order counts alone cannot explain why customers behaved a certain way.
+
+I’d keep both files as regression tests. A change that makes the agent cautious with incomplete data should still let it answer a straightforward question when the evidence is there.

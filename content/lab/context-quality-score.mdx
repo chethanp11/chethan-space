@@ -1,10 +1,20 @@
 ---
 title: Context Quality Score
-summary: Experimental rubric for scoring AI context packets by freshness, source quality, ownership, and retrieval relevance.
-tags: [Experiment, Context Engineering]
-category: Experimental Systems
-status: Planned
-featured: false
+summary: A small experiment for checking retrieved evidence before asking a model to answer.
+tags: [Retrieval, Evaluation]
+category: Context engineering
+status: Experiment
 ---
 
-A small tool for evaluating whether retrieved context is fit for enterprise AI execution.
+## Score one question at a time
+
+Choose a question with a known answer. Collect the passages the retriever returns and award one point for each check the set passes.
+
+- **Relevance.** Does a passage address the exact question?
+- **Authority.** Can a reader identify who maintains the source?
+- **Freshness.** Does the material apply to the requested date?
+- **Coverage.** Does the evidence support every part of the answer?
+
+## Test the limits
+
+Replace the current document with a superseded version and repeat the exercise. Three points out of four can still produce the wrong answer. I use the failed check to decide what to fix. The total alone cannot tell me whether an answer is safe to use.

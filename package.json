@@ -14,12 +14,13 @@
     "start:clean": "MODE=prod ./scripts/start-app.sh"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
     "gray-matter": "4.0.3",
     "next": "16.2.6",
     "next-mdx-remote": "6.0.0",
-    "reading-time": "latest",
     "react": "19.2.6",
     "react-dom": "19.2.6",
+    "reading-time": "latest",
     "rehype-pretty-code": "latest",
     "remark-gfm": "latest"
   },

@@ -27,8 +27,8 @@ export default function ProjectsPage() {
     <PageBanner
       tone="projects"
       eyebrow="Projects"
-      title="Projects, frameworks, and experiments"
-      description="A single place for the systems I build, the frameworks I use to explain my thinking, and the experiments that help me learn in public."
+      title="Independent projects"
+      description="Python tools for agent memory, model routing and context, with source code and examples on GitHub."
     >
       <div className="flex flex-wrap gap-2">
         {projectSections.map((section) => (
@@ -42,7 +42,7 @@ export default function ProjectsPage() {
     <section id="systems" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Systems</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Selected systems and project archive</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Python tools</h2>
       </div>
       <ContentIndex items={getCollectionMeta('projects')} basePath="/projects" />
     </section>
@@ -50,8 +50,7 @@ export default function ProjectsPage() {
     <section id="frameworks" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Frameworks</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Reusable ways of thinking</h2>
-        <p className="mt-3 max-w-3xl text-lg leading-8 text-ink-700 dark:text-ink-300">Practical frameworks, operating models, product strategy notes, and whitepaper-style summaries.</p>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Review checklists</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">{frameworks.map((item) => <ContentCard key={item.slug} item={item} href={`/frameworks/${item.slug}`} />)}</div>
     </section>
@@ -59,8 +58,7 @@ export default function ProjectsPage() {
     <section id="lab" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Lab</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Experiments and learning in public</h2>
-        <p className="mt-3 max-w-3xl text-lg leading-8 text-ink-700 dark:text-ink-300">Prototypes, MVPs, visual demos, small tools, and exploratory ideas before they become polished work.</p>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Experiments</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">{lab.map((item) => <ContentCard key={item.slug} item={item} href={`/lab/${item.slug}`} />)}</div>
     </section>

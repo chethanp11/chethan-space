@@ -6,15 +6,15 @@ import { getCollectionMeta } from '@/lib/content';
 import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
-  'Thoughts',
-  'Professional thoughts on technology leadership, AI, analytics, governance, and systems thinking.',
+  'Writing',
+  'Field notes on evaluating AI agents, analytics and engineering leadership.',
   '/insights'
 );
 
 export default function InsightsPage() {
   return <>
     <HomeBack />
-    <PageBanner tone="writing" eyebrow="Thoughts" title="Strategic perspectives on AI, analytics, governance, and enterprise transformation" description="Practical essays for leaders and builders working through responsible AI adoption, analytics modernization, financial-crimes controls, and knowledge-system design." />
+    <PageBanner tone="writing" eyebrow="Writing" title="Field notes" description="What I’m learning about building and testing AI agents, working with data and leading analytics teams." />
     <section className="mx-auto max-w-content px-5 py-14 sm:py-16">
       <ContentIndex items={getCollectionMeta('insights')} basePath="/insights" />
     </section>

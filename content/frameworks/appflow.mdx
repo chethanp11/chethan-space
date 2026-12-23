@@ -1,10 +1,18 @@
 ---
 title: AppFlow
-summary: A placeholder framework for modular application workflows that connect data, AI, human review, and operational controls.
-tags: [Framework, Workflow Architecture]
-category: Frameworks
-status: Placeholder
-featured: false
+summary: A four-step review for deciding when an agent can act and when it should ask for help.
+tags: [Agents, Human review]
+category: Workflow design
+status: Checklist
 ---
 
-AppFlow documentation will describe workflow primitives, orchestration patterns, and governance states.
+## Walk through one action
+
+Imagine an assistant that helps arrange a meeting. Drafting an invitation and sending it have different consequences. I review them separately.
+
+1. **Request.** What did the person actually ask for? Finding a time gives the agent permission to suggest a slot.
+2. **Evidence.** Are the calendars current? If one is unavailable, mark the suggestion as tentative.
+3. **Approval.** Show the attendees, time zone and message before asking to send the invitation.
+4. **Receipt.** Check the calendar response. If it times out, check whether the event exists before trying again.
+
+A useful test is to interrupt the workflow after each step. Can the next person tell what happened and safely resume?

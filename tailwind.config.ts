@@ -2,6 +2,7 @@ import type { Config } from 'tailwindcss';
 import typography from '@tailwindcss/typography';
 
 const config: Config = {
+  darkMode: 'class',
   content: [
     './app/**/*.{ts,tsx,mdx}',
     './components/**/*.{ts,tsx}',
@@ -10,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['Manrope Variable', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'SFMono-Regular', 'Consolas', 'monospace']
       },
       colors: {
@@ -28,17 +29,18 @@ const config: Config = {
           950: '#020617'
         },
         brand: {
-          navy: '#123047',
-          blue: '#1f5f8b',
+          navy: '#10203c',
+          blue: '#214de0',
           sky: '#e6f4ff',
           sage: '#6f8376',
-          sand: '#f4efe7',
-          copper: '#b7794a',
-          ivory: '#fffdf8'
+          sand: '#eff4ff',
+          copper: '#7292bd',
+          ivory: '#ffffff'
         }
       },
       maxWidth: {
-        content: '72rem',
+        darkMode: 'class',
+  content: '72rem',
         prose: '48rem'
       }
     }

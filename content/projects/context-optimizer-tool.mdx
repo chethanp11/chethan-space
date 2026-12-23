@@ -1,0 +1,28 @@
+---
+title: Context Optimizer Tool
+summary: Convert repetitive JSON records to a compact text format just before a model call. Keep the original data and APIs intact.
+date: '2026-12-22'
+tags: [Python, JSON, TOON]
+category: Context engineering
+status: Public
+featured: true
+repository: context-optimizer-tool
+---
+
+## Where the conversion belongs
+
+A JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
+
+## A tiny example
+
+For two rows with matching fields, the column names appear once.
+
+```text
+regions[2]{region,orders}:
+  South,120
+  West,94
+```
+
+## What to measure
+
+Run the same question with both versions of the table. Count the tokens in each complete prompt using the target model’s tokenizer. Then compare the answers, especially for missing values and nested records. A shorter prompt is useful only if the model still reads the data correctly.
