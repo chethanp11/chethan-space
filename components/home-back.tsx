@@ -14,7 +14,7 @@ export function HomeBack({ href = '/', label = 'Back to Home' }: { href?: string
   );
 }
 
-export function ReadingEnd({ section }: { section: 'projects' | 'writing' }) {
+export function ReadingEnd({ section }: { section: 'projects' | 'frameworks' | 'writing' }) {
   return (
     <nav aria-label="After reading" className="mt-10 flex max-w-prose flex-wrap justify-between gap-2 border-t border-ink-200 pt-5">
       <Link className="more" href="/">← Back to home</Link>

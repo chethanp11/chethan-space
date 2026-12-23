@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ContentCard, WritingList } from '@/components/cards';
+import { ContentCard, ReadingList } from '@/components/cards';
+import { Frameworks } from '@/components/frameworks';
 import { Icon } from '@/components/icons';
 import { Timeline, Interests } from '@/components/profile';
 import { getCollectionMeta } from '@/lib/content';
@@ -8,7 +9,6 @@ import { siteConfig } from '@/lib/site';
 
 export default function HomePage() {
   const projects = getCollectionMeta('projects');
-  const notes = [...getCollectionMeta('frameworks'), ...getCollectionMeta('lab')];
 
   return (
     <>
@@ -40,22 +40,25 @@ export default function HomePage() {
           <div className="grid gap-5 lg:grid-cols-3">
             {projects.map(item => <ContentCard key={item.slug} item={item} href={`/projects/${item.slug}`} />)}
           </div>
-          <h3 className="mb-4 mt-12">Decision guides</h3>
-          <div className="grid gap-5 md:grid-cols-3">
-            {notes.map(note => (
-              <Link className="note" key={note.slug} href={`/${note.kind}/${note.slug}`}>
-                <strong>{note.title} →</strong><p>{note.summary}</p>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      <section className="wrap band" id="writing">
-        <WritingList items={getCollectionMeta('insights')} home />
+      <Frameworks />
+
+      <section id="writing" className="tint" aria-labelledby="perspectives">
+        <div className="wrap band">
+          <div className="heading">
+            <div>
+              <p className="kicker">Writing</p>
+              <h2 id="perspectives">{siteConfig.writingHeading}</h2>
+            </div>
+            <Link className="more" href="/insights">Search all writing →</Link>
+          </div>
+          <ReadingList items={getCollectionMeta('insights')} />
+        </div>
       </section>
 
-      <section id="journey" className="tint">
+      <section id="journey">
         <div className="wrap band career">
           <div>
             <p className="kicker">Engineer and thought leader</p>
@@ -66,10 +69,12 @@ export default function HomePage() {
           <Timeline />
         </div>
       </section>
-      <section className="wrap band" id="beyond">
-        <p className="kicker">Beyond work</p>
-        <h2>Farming and teaching</h2>
-        <Interests />
+      <section className="tint" id="beyond">
+        <div className="wrap band">
+          <p className="kicker">Beyond work</p>
+          <h2>Farming and teaching</h2>
+          <Interests />
+        </div>
       </section>
     </>
   );

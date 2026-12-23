@@ -19,5 +19,5 @@ export default async function FrameworkPage({ params }: { params: Promise<{ slug
   const item = getItem('frameworks', slug);
   if (!item) notFound();
 
-  return <ContentDetail item={item} backHref="/projects#frameworks" backLabel="Back to Frameworks" tone="frameworks" />;
+  return <ContentDetail item={item} backHref="/#frameworks" backLabel="Back to Frameworks" tone="frameworks" />;
 }

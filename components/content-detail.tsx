@@ -26,7 +26,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
       <HomeBack href={backHref} label={backLabel} />
       <div className="wrap pt-5">
         <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
-          <PageBanner embedded tone={tone} eyebrow={item.inDepth ? `In depth · ${item.category}` : item.category} title={item.title} description={item.summary}>
+          <PageBanner embedded tone={tone} eyebrow={item.category} title={item.title} description={item.summary}>
             <div className="byline">
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
@@ -44,7 +44,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           />
         </div>
         <div className="mt-8"><TagList tags={item.tags} /></div>
-        <ReadingEnd section={item.kind === 'insights' ? 'writing' : 'projects'} />
+        <ReadingEnd section={item.kind === 'insights' ? 'writing' : item.kind === 'projects' ? 'projects' : 'frameworks'} />
       </article>
     </>
   );

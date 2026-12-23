@@ -19,5 +19,5 @@ export default async function LabPage({ params }: { params: Promise<{ slug: stri
   const item = getItem('lab', slug);
   if (!item) notFound();
 
-  return <ContentDetail item={item} backHref="/projects#lab" backLabel="Back to evaluations" tone="lab" />;
+  return <ContentDetail item={item} backHref="/#frameworks" backLabel="Back to Frameworks" tone="lab" />;
 }

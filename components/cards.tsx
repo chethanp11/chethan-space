@@ -40,50 +40,14 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
             {visuals[item.slug] && <Cover visual={visuals[item.slug]} />}
             <span>{item.date ? formatDate(item.date) : item.status}</span>
             <strong>{item.title}</strong>
-            <span>{item.readingTime}</span>
+            <span className="reading-meta">
+              {item.readingTime}
+              {item.inDepth && <small>In-depth</small>}
+            </span>
             <Icon name="arrow" />
           </Link>
         </li>
       ))}
     </ul>
-  );
-}
-
-export function WritingList({ items, home = false }: { items: ContentMeta[]; home?: boolean }) {
-  const essays = items.filter(item => item.inDepth);
-  const perspectives = items.filter(item => !item.inDepth);
-
-  return (
-    <>
-      {essays.length > 0 && (
-        <section id="in-depth" aria-labelledby="essay-heading">
-          <div className="heading">
-            <div>
-              {home && <p className="kicker">Writing</p>}
-              <h2 id="essay-heading">In depth</h2>
-            </div>
-            {home && <Link className="more" href="/insights">Search all writing →</Link>}
-          </div>
-          <div className="grid gap-5 md:grid-cols-2">
-            {essays.map(item => (
-              <Link className="essay" href={`/insights/${item.slug}`} key={item.slug}>
-                <Cover visual={visuals[item.slug]} />
-                <div>
-                  <span>{item.category} · {item.readingTime}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.summary}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      {perspectives.length > 0 && (
-        <section id="perspectives" aria-labelledby="perspectives-heading" className={essays.length ? 'mt-14' : ''}>
-          <h2 id="perspectives-heading" className="mb-6">Perspectives on enterprise AI</h2>
-          <ReadingList items={perspectives} />
-        </section>
-      )}
-    </>
   );
 }

@@ -11,7 +11,7 @@ export function MobileNav() {
   }
 
   return (
-    <details ref={menu} className="md:hidden"
+    <details ref={menu} className="lg:hidden"
       onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
       onKeyDown={event => {
         if (event.key === 'Escape') {

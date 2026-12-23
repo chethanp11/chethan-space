@@ -16,7 +16,7 @@ export function Header() {
           <span>{siteConfig.name}</span>
         </Link>
         {!isHome && <Link href="/" className="home-link">← Home</Link>}
-        <nav aria-label="Main" className="hidden items-center gap-4 md:flex lg:gap-8">
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
           {navItems.map(item => <Link key={item.href} href={item.href} className="nav-link">{item.label}</Link>)}
         </nav>
         <MobileNav />

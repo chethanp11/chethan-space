@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { getCollection, getCollectionMeta, getItem } from '../lib/content.ts';
-import { siteConfig } from '../lib/site.ts';
+import { navItems, siteConfig } from '../lib/site.ts';
 
 test('public project links are available in both listings and details', () => {
   const projects = getCollectionMeta('projects');
@@ -29,7 +29,7 @@ test('public collections have complete entries and exclude placeholders', () => 
 
 import { visuals } from '../lib/visuals.ts';
 
-test('every article, project and decision guide has a cover and an inline explanation', () => {
+test('every article, project and implementation guide has a cover and an inline explanation', () => {
   for (const kind of ['projects', 'frameworks', 'lab', 'insights'] as const) {
     for (const item of getCollection(kind)) {
       const figure = visuals[item.slug];
@@ -49,14 +49,26 @@ test('illustrative figures reconcile to the worked examples', () => {
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
-test('writing keeps long essays distinct from shorter perspectives', () => {
+test('writing has a single dated list with reading times for every article', () => {
   const writing = getCollectionMeta('insights');
-  const essays = writing.filter(item => item.inDepth);
-  assert.ok(essays.length >= 2);
-  for (const essay of essays) {
-    assert.ok(getItem('insights', essay.slug)?.inDepth);
-    assert.ok(essay.summary && essay.readingTime);
+  const slugs = writing.map(item => item.slug);
+  assert.equal(new Set(slugs).size, getCollection('insights').length);
+  for (const slug of ['does-human-review-catch-mistakes', 'when-is-a-second-model-worth-it']) {
+    assert.ok(writing.find(item => item.slug === slug)?.inDepth);
   }
+  assert.ok(writing.every(item => item.summary && item.readingTime));
+  const dates = writing.map(item => item.date ?? '');
+  assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('frameworks and writing are separate destinations in the main menu', () => {
+  const links = new Map(navItems.map(item => [item.label, item.href]));
+  assert.equal(links.get('Frameworks'), '/#frameworks');
+  assert.equal(links.get('Writing'), '/#writing');
+});
+
+test('the order comparison stays in its article', () => {
+  const writing = getCollectionMeta('insights');
   const comparison = writing.filter(item => getItem('insights', item.slug)?.body.includes('<OrderComparison />'));
   assert.deepEqual(comparison.map(item => item.slug), ['testing-an-agent-with-missing-data']);
   assert.equal(comparison[0].inDepth, false);

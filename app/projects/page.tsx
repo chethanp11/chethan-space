@@ -1,27 +1,23 @@
 import type { Metadata } from 'next';
-import { ContentCard } from '@/components/cards';
+import { Frameworks } from '@/components/frameworks';
 import { ContentIndex } from '@/components/content-index';
 import { HomeBack } from '@/components/home-back';
 import { PageBanner } from '@/components/page-banner';
-import { getCollection, getCollectionMeta } from '@/lib/content';
+import { getCollectionMeta } from '@/lib/content';
 import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
   'Projects',
-  'Engineering tools and decision guides for teams building enterprise AI.',
+  'Engineering tools and implementation guides for teams building enterprise AI.',
   '/projects'
 );
 
 const projectSections = [
   { href: '#systems', label: 'Systems' },
-  { href: '#frameworks', label: 'Frameworks' },
-  { href: '#lab', label: 'Evaluations' }
+  { href: '#frameworks', label: 'Frameworks' }
 ];
 
 export default function ProjectsPage() {
-  const frameworks = getCollection('frameworks');
-  const lab = getCollection('lab');
-
   return <>
     <HomeBack />
     <PageBanner
@@ -47,20 +43,8 @@ export default function ProjectsPage() {
       <ContentIndex items={getCollectionMeta('projects')} basePath="/projects" />
     </section>
 
-    <section id="frameworks" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
-      <div className="mb-8">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Frameworks</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Decision guides</h2>
-      </div>
-      <div className="grid gap-5 md:grid-cols-2">{frameworks.map((item) => <ContentCard key={item.slug} item={item} href={`/frameworks/${item.slug}`} />)}</div>
-    </section>
-
-    <section id="lab" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
-      <div className="mb-8">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Evaluations</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Evidence review</h2>
-      </div>
-      <div className="grid gap-5 md:grid-cols-2">{lab.map((item) => <ContentCard key={item.slug} item={item} href={`/lab/${item.slug}`} />)}</div>
-    </section>
+    <div id="lab" className="tint">
+      <Frameworks />
+    </div>
   </>;
 }
