@@ -1,3 +1,4 @@
+import { RoutingShare } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
@@ -17,6 +18,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const { slug } = await params;
   const item = kinds.flatMap(getCollectionMeta).find(page => page.slug === slug);
   if (!item) return new Response(null, { status: 404 });
+  if (slug === 'selective-routing-algorithm') {
+    return new ImageResponse(<RoutingShare />, { width: 1200, height: 630 });
+  }
   const accent = accents[visuals[slug]?.ink ?? 'blue'];
 
   return new ImageResponse(

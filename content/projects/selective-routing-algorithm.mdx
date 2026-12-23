@@ -1,50 +1,224 @@
 ---
 title: Selective Routing Algorithm
-summary: Decide when a second AI model earns its place by weighing quality and cost against the extra tests each route requires.
+summary: How I decide which AI tasks deserve a second model, what it costs to support one and which tests to rerun when a prompt changes.
 date: '2026-12-22'
-tags: [Python, Routing, Evaluation]
+tags: [Python, Model routing, AI evaluation]
 category: Model routing
 status: Public
 featured: true
 repository: selective-routing-algorithm
 ---
 
-## Count the tests before adding a model
+Imagine it’s Friday afternoon. Someone has improved the coding prompt in a four-step AI assistant. The change looks good on the model they used to write it. Can you ship it?
 
-A team wants to reduce model costs before its next release. I’d start by asking what a single prompt change will cost to retest. Suppose the assistant has four tasks and four models. One model per task gives four combinations to test. Letting every task use every model gives sixteen. Giving only the coding task a second option gives five.
+I’d ask them to show me every model that might receive that prompt on Monday morning.
 
-Those counts describe the example. A release still needs tests for the router itself and for the complete workflow.
+If the answer is “any of the four in our catalogue”, the team has three more models to check. If the answer is “we’ll know when the router picks one”, we have a bigger problem. We’ve already built the flexibility into the system and left the cost of supporting it for someone else to work out.
 
-<Figure />
+That’s the problem I wanted to solve with the [Selective Routing Algorithm](https://github.com/chethanp11/selective-routing-algorithm). My starting point is one approved model per task. A second model earns its place when it can handle work the first one can’t, or when the savings cover the extra work of keeping both reliable.
 
-## How I approach the choice
+All prices, scores and traffic volumes here come from a fictional example. You can reproduce the decisions locally without contacting a model provider.
 
-The offline planner compares individual models and pairs against supplied scores, prices and traffic. I would check the recommendation on separate examples before allowing either model to handle requests.
+<nav className="not-prose route-nav" aria-label="Article sections">
+  <a href="#design">Architecture</a>
+  <a href="#economics">Cost calculator</a>
+  <a href="#runtime">Request trace</a>
+  <a href="#release">Release tests</a>
+  <a href="#python">Try the code</a>
+</nav>
 
-At runtime the application supplies the task and difficulty. The router picks the lowest-cost approved model that meets the requirements. If none qualifies, it stops.
+## One prompt, three very different releases
 
-## Try a change
+Take a developer assistant that extracts requirements, summarises a ticket, reasons about the change and writes code. It has four candidate models, A to D. I use letters here so the example stays useful when a provider changes its catalogue.
 
-Run the offline demo, change the assumed cost of testing, then check which tasks still justify a second route. The release planner also identifies combinations to revisit when a prompt or model changes.
+Under a **fixed** policy, each task has one model. The coding model has to cope with everything from renaming a variable to changing the behaviour of an unfamiliar function. The team has four task–model pairs to maintain.
 
-## Reproduce the planning exercise
+Under an **unrestricted** policy, every model can take every task. The team now supports sixteen pairs. That’s a lot of freedom, even for steps where the cheapest reliable choice may be the same every time.
 
-From a checkout of the repository, run the offline demo with Python 3.10 or later.
+In the **selective** version, extraction stays on A, summarisation on B and reasoning on C. Coding can use C or D. That single extra choice takes us from four supported pairs to five.
 
-```sh
-python -m demo.build
+<RoutingDiagram name="comparison">
+  <Figure />
+</RoutingDiagram>
+
+Assume 100 evaluation cases for each supported pair. The first sign-off takes 400 component runs with fixed routing, 500 with selective routing and 1,600 with unrestricted routing. Change only the coding prompt and those numbers become **100, 200 and 400**. Change only the summary prompt and the selective design needs just 100.
+
+There’s another number that’s easy to mix up with these counts. If all four steps run once and their choices are independent, four choices at each step give up to 256 complete assignments. Our selective map has two. Those are possible paths through the assistant. They don’t tell you how many end-to-end tests to write.
+
+I’d want a test that follows an ambiguous requirement all the way to the code even if the system only had one possible path.
+
+<h2 id="design">The architecture starts with an approval decision</h2>
+
+I split the implementation into three pieces because they answer different questions at different times. The offline planner asks what we should consider. The runtime router asks what this request is allowed to use. The release planner asks what changed since we last checked.
+
+<RoutingDiagram name="architecture" />
+
+The small object connecting them is an **approved route map**. It’s ordinary application configuration. For coding, it holds the exact IDs for C and D. It doesn’t say “use the latest model” or “try the other one if the first fails”.
+
+This matters when a provider makes a new model available. I want to be able to benchmark it without changing the behaviour of a single existing request. With a route map in place, adding a model to the catalogue makes it available for consideration. It still needs explicit approval before it can receive traffic.
+
+There’s a practical integration detail here. The Python library also supports catalogue-wide selection. Omitting `task_routes` enables that behaviour. If your application requires selective routing, check the map at startup and refuse to start without it. A missing configuration file should never quietly expand the set of models in use.
+
+## How the planner makes a recommendation
+
+I start with examples of **one task**. For coding, I might separate routine edits from changes that require deeper reasoning. Each row carries a request, its constraints and the number of similar requests expected in the same period.
+
+The planner calls the qualification logic once per row. It keeps the eligible models and their estimated costs. It can then compare candidates using that evidence without paying for a new model call every time it tries a pairing.
+
+With four candidates, there are four single models and six distinct pairs to consider. For each option I take the lowest qualifying cost on each row, multiply by the row’s volume and add the results. If the option leaves even one row uncovered, I discard it. For a pair, I add the extra cost of supporting a second model once for the period.
+
+The planner can come back with four useful answers.
+
+- **Keep one model.** A single model covers the workload. No pair beats it after overhead. A tie stays fixed.
+- **Add a model for savings.** The pair covers the entire workload at a lower estimated total cost.
+- **Add a model for coverage.** A pair covers the workload and no single model can. There’s no equivalent fixed option to claim savings against.
+- **Stop and investigate.** No single model or pair can do all the work.
+
+The last case is worth looking at closely. Suppose three requests each need a different capability and only one distinct model has each capability. Every request is individually feasible. The list of uncovered rows can be empty, yet no pair covers all three. I’d revisit the task definition before loosening a quality requirement just to get a recommendation.
+
+<h2 id="economics">What the second model has to earn</h2>
+
+In the repository’s simulator, a coding request has 1,000 uncached input tokens and 200 expected output tokens. Model D qualifies for both difficulty levels and costs $0.00720 per call. Model C qualifies for routine work at $0.00216.
+
+For C, the example prices are $1.20 per million input tokens and $4.80 per million output tokens. That works out to $0.00120 for the input and $0.00096 for the reply. The calculator assumes no cache hits. If you have reliable cache figures, the router can price the cached portion separately.
+
+The difference is **$0.00504 per routine request**. Complex requests still go to D, so they contribute nothing to that saving.
+
+Suppose 90% of 100,000 monthly coding requests are routine. Using D for everything costs $720. Moving those 90,000 requests to C costs $194.40 for routine work. The remaining 10,000 calls to D cost $72. That brings model calls to $266.40.
+
+Now include $200 a month for additional evaluation and maintenance. The pair costs $466.40, leaving **$253.60 in estimated monthly savings**. Try changing the volume to 10,000 below. Keep the prices and the mix exactly the same.
+
+<RoutingCosts />
+
+At 10,000 requests, the fixed route costs $72. The pair costs $226.64. The same design now costs **$154.64 more** each month.
+
+A useful way to challenge the proposal is to ask how many eligible requests the team needs. Divide $200 by $0.00504 and round up. The first whole number that covers the overhead is **39,683 routine requests**. That word “routine” matters. In a month dominated by difficult work, a busy service can still fall short.
+
+I’d include any extra classification, monitoring and review costs in the estimate for the period. If a classifier runs on every request, its cost grows with total traffic. Update the overhead when you change the volume. The calculator holds it fixed until you change it yourself.
+
+<h2 id="runtime">Follow one request through the router</h2>
+
+A developer asks the assistant to make a small change to a function. The application supplies the task, the expected token counts and a difficulty tier. A caller can also provide a classifier to the dispatch function. The router itself doesn’t read the prompt and guess how hard it is.
+
+<RoutingDiagram name="coding" />
+
+**First, narrow the choices.** Coding has two approved IDs. If a request has its own allowed list, the router takes the intersection. A request can remove an option. It can’t give itself access to a third model.
+
+**Then check the evidence.** In the example catalogue, C’s coding score is 0.87 with a margin of 0.04. D scores 0.93 with a margin of 0.02. At the default uncertainty multiplier of one, the router subtracts the margin, leaving 0.83 for C and 0.91 for D.
+
+For a routine edit, the example uses the `medium` tier with a floor of 0.78. Both qualify. For a complex change, the `high` tier requires 0.85 and a reasoning capability. C falls short on quality. D passes. These scores are illustrative inputs to the policy. In an application, I’d want to see the cases behind the score and how the margin was estimated.
+
+**Leave room for the reply to grow.** The default output growth factor is 1.25. A request expecting 200 output tokens has to fit 250. The router checks the context window, output limit and cost with that extra room. It also applies any capability and latency requirements.
+
+Here’s a useful edge case. D’s estimated call costs $0.00720, but its buffered cost is $0.00800. Give a complex request a budget of $0.00750. D fails the budget check. C fails the quality check. The right outcome is `no_match`. No model gets called.
+
+**Finally, rank the survivors.** The router uses exact decimal costs. The lowest estimated cost wins. Ties go to lower buffered cost, stronger effective quality, a larger context window and finally the model ID in alphabetical order. This makes a decision reproducible even if someone changes the order of the catalogue.
+
+For routine work, C wins on cost. If the application asks for dispatch, the library calls the registered adapter for C once. A missing adapter produces `missing_adapter`. An adapter exception goes back to the caller. The application owns retries and any escalation policy, including their costs.
+
+<h2 id="release">Back to the Friday prompt change</h2>
+
+Suppose the coding prompt changes on the same day Model C gets an upgrade. The prompt change affects coding on C and D. The upgrade affects reasoning on C and coding on C. Adding those two lists together would count coding on C twice.
+
+<RoutingDiagram name="release" />
+
+The release planner combines the lists and keeps each affected pair once. That gives three pairs, or **300 component runs** with 100 cases per pair. It also flags coding for a replay of the routing decisions and both coding and reasoning for workflow review.
+
+Why check reasoning if the coding prompt was the change that started this conversation? Because the same model that writes routine code also produces the reasoning that a later step may rely on. An upgrade can change the input to D even when D itself hasn’t changed.
+
+Now consider the reverse case. A team changes how it breaks a tie between two eligible models. The models and prompts stay the same. The planner can reuse the component evidence and report zero new component runs. I’d still replay the routing decisions and inspect the final output on requests that moved.
+
+The planner depends on the changes the application declares. If a provider updates a model behind the same ID, the planner won’t discover it on its own. Keep versions with the evidence and record those changes explicitly.
+
+<h2 id="python">Reproduce the decision in Python</h2>
+
+The [public repository](https://github.com/chethanp11/selective-routing-algorithm) includes the router, planner, tests and a browser simulator. From the repository root, use Python 3.10 or newer. The offline examples use the standard library and need no API keys.
+
+```bash
+python3 -m unittest test_selective
+python3 -m demo.build
 ```
 
-Open the file link the command prints. Start with the same task volumes and quality requirements in both configurations. Change one assumption at a time so you can tell what changed the recommendation.
+Open the local file printed by the second command. Switch between a prompt rewrite and a model upgrade. Then try the same scenario directly in Python. These examples run in sequence.
 
-## A break-even example
+### 1. Compare the fixed route and the pair
 
-Suppose a second model adds $200 in evaluation work for a release. Each eligible request saves $0.02. You would need 10,000 eligible requests in that release cycle just to recover the extra testing cost.
+```python
+from demo.build import CATALOG, FIXED, request
+from router import route_request
+from routing_plan import recommend_route, evaluation_plan
 
-If only one in four requests qualifies, the workload needs 40,000 total requests to reach that point. A prompt change halfway through the cycle could add another round of tests.
+workload = [
+    (request("medium"), 90_000),
+    (request("high"), 10_000),
+]
+proposal = recommend_route(
+    CATALOG, workload, extra_pair_cost=200
+)
+assert proposal["reason"] == "net_savings"
+assert proposal["pair_net_savings"] == 253.60
+```
 
-These are illustrative amounts in US dollars. In a real comparison I would also measure routing mistakes, retries, maintenance and latency. I would discard any option that fails the quality requirement before comparing cost.
+### 2. Exercise the approved map
 
-## One failure worth testing
+The next snippet assumes a team has reviewed the proposal. I set the map explicitly so a new recommendation can’t approve itself.
 
-Raise the quality requirement above what either candidate can meet. The router should stop. Falling back to a cheaper, unqualified model would hide the most important failure from the caller.
+```python
+approved = {
+    **FIXED,
+    "coding": ["mid-engineer", "frontier-max"],
+}
+options = {"task_routes": approved}
+
+def choose(tier, **limits):
+    inputs = {**request(tier), **limits}
+    return route_request(CATALOG, inputs, options)
+
+easy = choose("medium")
+hard = choose("high")
+assert easy["selected"]["model_id"] == "mid-engineer"
+assert hard["selected"]["model_id"] == "frontier-max"
+
+blocked = choose("high", max_cost=0.00750)
+assert blocked["status"] == "no_match"
+```
+
+Inspect `blocked["excluded"]` to see why each model failed. I find this more useful during a release review than a single message saying the operation failed.
+
+### 3. Scope the combined release
+
+```python
+plan = evaluation_plan(
+    approved,
+    previous_routes=approved,
+    cases_per_pair=100,
+    changed_tasks=["coding"],
+    changed_models=["mid-engineer"],
+)
+assert plan["component_runs"] == 300
+assert plan["routing_replay_tasks"] == ["coding"]
+assert plan["workflow_review_tasks"] == [
+    "coding", "reasoning"
+]
+```
+
+## What would convince me to ship it?
+
+I’d start with a set of requests the planner hasn’t seen. Run each through the best eligible fixed route and the proposed selective route. Keep the tools, prompts and acceptance criteria the same. Give reviewers the outputs without telling them which route produced each one.
+
+The cases I care about most are close to the boundary. A request to rename a local variable can look very similar to a request to rename a public field used by other applications. A classifier that calls both routine could undo the careful work of qualifying two models. I’d deliberately include pairs like that and check both the route and the behaviour of the resulting code.
+
+Then I’d look at **cost per accepted result**. Add up what was actually billed for all attempts, including failed calls, repairs and retries. Divide by the number of accepted results. Track the acceptance rate alongside it. A system that refuses half the difficult work can make a cost figure look deceptively good.
+
+Finally, I’d compare the time customers waited and the minutes people spent correcting the output. If the second model saves a fraction of a cent on every request but leaves someone fixing its mistakes for an hour each day, I’d want to know that before approving it.
+
+The decision I want to be able to explain on Monday morning is simple. Which requests changed route, what evidence justified the change, and which tests would tell us we were wrong?
+
+## Explore the implementation
+
+- [Architecture and dispatch flow](https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/ARCHITECTURE.md) covers qualification, cached inputs, ranking and failure paths.
+- [Routing and release planning](https://github.com/chethanp11/selective-routing-algorithm/blob/main/SELECTIVE_ROUTING.md) explains how to version the map and choose regression tests.
+- [Evaluation guide](https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/EVALUATION.md) walks through the costs and paired workload comparison.
+- [Integration guide](https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/INTEGRATION.md) shows how to connect a classifier and model adapters.
+
+For a business perspective on the same decision, read [When is a second AI model worth the extra work?](/insights/when-is-a-second-model-worth-it).

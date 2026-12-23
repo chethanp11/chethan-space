@@ -29,24 +29,29 @@ export function createPageMetadata(title: string, description: string, pathname:
 export function createContentMetadata(item: ContentItem, pathname: string): Metadata {
   const url = new URL(pathname, siteConfig.url).toString();
 
+  const routing = item.slug === 'selective-routing-algorithm';
+  const image = routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}`;
+  const title = routing ? 'Selective model routing — when does a second model earn its place?' : item.title;
+
   return {
     title: item.title,
     description: item.summary,
     alternates: { canonical: pathname },
     openGraph: {
-      title: item.title,
+      title,
       description: item.summary,
       type: 'article',
       url,
       siteName: siteConfig.name,
       publishedTime: item.date,
-      images: [{ url: `/share/${item.slug}`, width: 1200, height: 630 }]
+      images: [{ url: image, width: 1200, height: 630, type: 'image/png',
+        alt: routing ? 'Four tasks and four models, with 16 unrestricted pairs and five selective pairs.' : item.title }]
     },
     twitter: {
       card: 'summary_large_image',
-      title: item.title,
+      title,
       description: item.summary,
-      images: [`/share/${item.slug}`]
+      images: [image]
     }
   };
 }

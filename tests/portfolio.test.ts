@@ -82,5 +82,19 @@ test('published writing and chart labels use dollars for monetary examples', () 
   for (const item of content) {
     assert.doesNotMatch(JSON.stringify([item, visuals[item.slug]]), /₹|\b(?:INR|rupees?)\b|\bRs\.?\s*\d/i, item.slug);
   }
-  assert.ok(getItem('projects', 'selective-routing-algorithm')?.body.includes('$0.02'));
+  assert.ok(getItem('projects', 'selective-routing-algorithm')?.body.includes('$0.00504'));
+});
+
+import { compareRoutes } from '../lib/routing-example.ts';
+
+test('the coding simulator reproduces the public example and keeps ties fixed', () => {
+  assert.deepEqual(compareRoutes(100000, 90, 200), {
+    routine: 90000, fixed: 720, pair: 466.4, net: 253.6, mode: 'selective'
+  });
+  assert.deepEqual(compareRoutes(10000, 90, 200), {
+    routine: 9000, fixed: 72, pair: 226.64, net: -154.64, mode: 'fixed'
+  });
+  assert.equal(compareRoutes(100000, 90, 453.60).mode, 'fixed');
+  assert.equal(compareRoutes(39682, 100, 200).mode, 'fixed');
+  assert.equal(compareRoutes(39683, 100, 200).mode, 'selective');
 });
