@@ -1,6 +1,6 @@
 ---
 title: Selective Routing Algorithm
-summary: How I choose which tasks get a second AI model and work out what needs testing when a prompt changes.
+summary: Should an agent route between models? I compare the cost of testing individual tasks, routing decisions and complete workflows before adding a route.
 date: '2026-12-22'
 tags: [Python, Model routing, AI evaluation]
 category: Model routing
@@ -9,11 +9,33 @@ featured: true
 repository: selective-routing-algorithm
 ---
 
-I wanted to use a cheaper model for routine coding without having to test every model on every task. Here’s how I set it up with four tasks, four models and sample prices.
+Should I add model routing to an agentic AI application? I’d start with the next release. If I change one prompt on Friday, what will the team have to check before Monday?
+
+Take a reporting agent. It reasons about the question, writes a query, calls a tool and explains the result. I can choose a model for each step in advance. I can also let each step pick from four models at runtime. That flexibility changes how I test the application.
+
+<h2 id="evaluation">What do 16 pairs and 256 paths mean?</h2>
+
+The simulator below uses four tasks too. It calls them extraction, summarisation, reasoning and coding. Writing the query is the coding task.
 
 <RoutingDiagram name="comparison" />
 
-I kept one model each for extraction, summarisation and reasoning. For coding, I allowed two. That gives me **five task–model pairs** to look after. With 100 examples per pair, that’s 500 checks for the first release.
+| Model choices | Pairs to evaluate | Possible assignments | Initial component checks |
+| --- | ---: | ---: | ---: |
+| Fixed per task | 4 | 1 | 400 |
+| Any model at each step | 16 | Up to 256 | 1,600 |
+| A choice only for coding | 5 | 2 | 500 |
+
+I’m assuming 100 examples per task–model pair. Four tasks times four models gives me 16 pairs. For the whole report, each choice can be followed by another four choices. If each task runs once and every combination is reachable, that gives me **4 × 4 × 4 × 4 = 256 possible assignments**.
+
+I wouldn’t write 256 tests just because the maths works out that way. I’d check which paths can happen, how often they occur and what a mistake would cost. Even a fixed workflow needs end-to-end tests.
+
+Imagine the tool returns 12,500 cents. The query is correct. The final report says $12,500. The person reading it should have seen $125. I need a test that follows the units all the way to the report. I also need to check the router itself, especially requests close to the boundary between routine and complex work.
+
+<h2 id="decision">Which step earns a choice?</h2>
+
+I’d keep the other three tasks fixed and try routing just the coding step. That leaves two paths to compare against the fixed setup. If I change the coding prompt, I now have 200 component checks instead of 400 with unrestricted routing. A fixed assignment would need only 100.
+
+I’d run the same unseen reports through both setups. Does the extra route handle a case we otherwise fail at a cost we can accept? If quality is comparable, do the savings cover evaluation, retries and maintenance? If neither holds, I’d keep the fixed assignment.
 
 <nav className="not-prose route-nav" aria-label="Article sections">
   <a href="#design">Design</a>
@@ -91,7 +113,7 @@ Now suppose I upgrade C in the same release. C also handles reasoning, so I add 
 
 <RoutingDiagram name="release" />
 
-Coding on C appears in both lists. I test it once. That leaves three pairs and **300 runs**. I’d also replay the routing decisions and check that the final code still meets the original request.
+Coding on C appears in both lists. I test it once. That leaves three pairs and **300 runs**. I’d also replay routing decisions near the difficulty threshold and check the final reports for correct units, totals and supporting evidence.
 
 <h2 id="python">Try it in Python</h2>
 
