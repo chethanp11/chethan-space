@@ -7,6 +7,7 @@ export type Visual = {
   layout: 'flow' | 'fork' | 'compare' | 'bars' | 'stack' | 'calendar';
   rows: Step[];
   values?: number[];
+  currency?: 'USD';
   takeaway: string;
 };
 
@@ -19,8 +20,8 @@ export const visuals: Record<string, Visual> = {
   'when-is-a-second-model-worth-it': {
     ink: 'plum', symbol: 'decision', layout: 'bars', heading: 'What a second model costs per month',
     rows: [['One model', 'All 20,000 requests follow the original route.'], ['Two models · one release', 'Model calls, routing and one round of additional tests.'], ['Two models · two releases', 'A mid-month prompt change requires a second round of tests.']],
-    values: [20000, 19000, 22000],
-    takeaway: 'Illustrative costs in rupees. At the same volume, a second release turns a ₹1,000 saving into ₹2,000 of extra cost.'
+    currency: 'USD', values: [2000, 1900, 2200],
+    takeaway: 'Illustrative monthly costs in US dollars. At the same volume, a second release turns a $100 saving into $200 of extra cost.'
   },
   'testing-an-agent-with-missing-data': {
     ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: 'The missing week',

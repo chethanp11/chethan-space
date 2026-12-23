@@ -63,7 +63,24 @@ test('writing keeps long essays distinct from shorter perspectives', () => {
 });
 
 test('the cycle shop example counts the routing fee on every request', () => {
-  const baseline = 20_000;
-  const extraRoute = baseline - 10_000 * 0.5 + 20_000 * 0.05;
-  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [baseline, extraRoute + 3000, extraRoute + 6000]);
+  const baseline = 20_000 * 0.10;
+  const extraRoute = baseline - 10_000 * 0.05 + 20_000 * 0.005;
+  assert.equal(visuals['when-is-a-second-model-worth-it'].currency, 'USD');
+  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [baseline, extraRoute + 300, extraRoute + 600]);
+});
+
+test('career references stay out of essays, perspectives and other published content', () => {
+  for (const kind of ['insights', 'projects', 'frameworks', 'lab'] as const) {
+    for (const item of getCollection(kind)) {
+      assert.doesNotMatch(JSON.stringify(item), /\bciti(?:bank|group)?\b|\bAI Transformation Workgroup\b/i, item.slug);
+    }
+  }
+});
+
+test('published writing and chart labels use dollars for monetary examples', () => {
+  const content = (['insights', 'projects', 'frameworks', 'lab'] as const).flatMap(getCollection);
+  for (const item of content) {
+    assert.doesNotMatch(JSON.stringify([item, visuals[item.slug]]), /₹|\b(?:INR|rupees?)\b|\bRs\.?\s*\d/i, item.slug);
+  }
+  assert.ok(getItem('projects', 'selective-routing-algorithm')?.body.includes('$0.02'));
 });

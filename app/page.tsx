@@ -16,14 +16,14 @@ export default function HomePage() {
         <div className="intro">
           <p className="kicker">{siteConfig.title}</p>
           <h1>Chethan<br />Puttegowda<span>.</span></h1>
-          <p className="role">Bengaluru, India</p>
+          <p className="role">Senior Vice President at Citi <span>·</span> <span className="location">Bengaluru, India</span></p>
         </div>
         <div className="portrait">
           <Image src="/images/chethan-portrait.jpg" width={1079} height={1080} alt={siteConfig.author}
             sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, 408px" priority />
         </div>
         <div className="hero-copy">
-          <p>I build and write about enterprise AI. My focus is AI safety and evaluations. How do we know when an agent is ready to act, and when it should ask for help?</p>
+          <p>I lead AI engineering for analytics and reporting. I’m interested in enterprise AI, with a focus on AI safety and evaluations.</p>
           <div className="actions">
             <a className="action primary" href="#projects">View projects <Icon name="arrow" className="h-5 w-5 rotate-90" /></a>
             <a className="action" href={siteConfig.links.linkedin}><Icon name="linkedin" /> LinkedIn <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>

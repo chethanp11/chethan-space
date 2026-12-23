@@ -13,7 +13,7 @@ My first question would be how often the shop changes its instructions.
 
 That sounds like an odd place to start a conversation about price. But each time the shop changes its returns policy, adds a product line or rewrites a shared prompt, somebody has to decide whether both models still give customers the right answer. The frequency of those changes can turn a good deal into a bad one.
 
-Here’s how I’d work through it. The shop, prices and volumes are fictional. The arithmetic is simple enough to redo with your own numbers.
+Here’s how I’d work through it. The shop, prices and volumes are fictional. All amounts are in US dollars. The arithmetic is simple enough to redo with your own numbers.
 
 ## Start with three messages
 
@@ -33,29 +33,29 @@ Before adding a model, I’d also try a plain lookup for opening hours. If the c
 
 ## Put a price on the whole change
 
-Suppose the existing model costs ₹1 per reply. The alternative costs ₹0.50. After taking out requests that a simple lookup can handle, assume the shop still has 20,000 monthly messages, of which 10,000 qualify for the cheaper model.
+Suppose the existing model costs $0.10 per reply. The alternative costs $0.05. After taking out requests that a simple lookup can handle, assume the shop still has 20,000 monthly messages, of which 10,000 qualify for the cheaper model.
 
-Moving those 10,000 replies saves ₹5,000 in model calls. That’s the figure I’d expect to see in a proposal.
+Moving those 10,000 replies saves $500 in model calls. That’s the figure I’d expect to see in a proposal.
 
-Now suppose deciding where to send each message costs an average of ₹0.05. Every message goes through that decision, including the ones that stay on the original model. That’s ₹1,000 a month.
+Now suppose deciding where to send each message costs an average of $0.005. Every message goes through that decision, including the ones that stay on the original model. That’s $100 a month.
 
-Each release also needs ₹3,000 of extra testing. For this example, that covers rerunning the affected cases and paying for the time someone spends checking disagreements. It excludes work the team already does for the original model.
+Each release also needs $300 of extra testing. For this example, that covers rerunning the affected cases and paying for the time someone spends checking disagreements. It excludes work the team already does for the original model.
 
 <Figure />
 
-With one release the shop spends ₹15,000 on replies, ₹1,000 on routing and ₹3,000 on extra tests. It comes out ₹1,000 ahead. Change a shared instruction in the middle of the month and repeat the same checks, and the shop spends ₹22,000.
+With one release the shop spends $1,500 on replies, $100 on routing and $300 on extra tests. It comes out $100 ahead. Change a shared instruction in the middle of the month and repeat the same checks, and the shop spends $2,200.
 
 The model prices didn’t move. The customer traffic didn’t move. The release schedule changed the answer.
 
 ## Work backwards from the decision
 
-At this volume, one release adds ₹4,000 in routing and testing. Saving ₹0.50 each time means the shop needs 8,000 eligible messages just to break even. Two releases raise that threshold to 14,000.
+At this volume, one release adds $400 in routing and testing. Saving $0.05 each time means the shop needs 8,000 eligible messages just to break even. Two releases raise that threshold to 14,000.
 
 That gives me a useful question for the person who runs customer support. How many messages can you confidently put in the first group in a quiet month?
 
 I’d look at a few ordinary weeks as well as a sale weekend. A sale might double the queue and fill it with questions about delayed deliveries. The team could end up paying to route twice as many messages while seeing very little extra traffic that qualifies for the cheaper path.
 
-The ₹1,000 margin also puts a ceiling on how much new work the change can create. If a mistaken reply costs ₹50 to investigate and correct, twenty extra corrections use up the entire saving. A false promise to a customer may be unacceptable even if the shop could afford the correction.
+The $100 margin also puts a ceiling on how much new work the change can create. If a mistaken reply costs $5 to investigate and correct, twenty extra corrections use up the entire saving. A false promise to a customer may be unacceptable even if the shop could afford the correction.
 
 ## Test the choice separately from the reply
 
@@ -71,7 +71,7 @@ I’d keep some conversations aside until the routing rules are settled. If I tu
 
 ## Be precise about what changed
 
-The second round of testing in this example costs ₹3,000 because the instruction is shared. A change to a single store’s closing time might only require checking the directory and a few replies. A change to how the assistant interprets a promise could affect both routes and the handoff between them.
+The second round of testing in this example costs $300 because the instruction is shared. A change to a single store’s closing time might only require checking the directory and a few replies. A change to how the assistant interprets a promise could affect both routes and the handoff between them.
 
 I’d keep a short record of which instructions, sources and tools each route uses. When something changes, the release owner can explain which tests to repeat and why. I’d always keep a few checks that cross the boundary between routes. That’s where the customer can change the nature of the conversation in a single sentence.
 

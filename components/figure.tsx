@@ -2,6 +2,9 @@ import type { Visual } from '@/lib/visuals';
 
 export function Figure({ visual }: { visual: Visual }) {
   const { layout, rows, heading, takeaway, values = [] } = visual;
+  const formatter = new Intl.NumberFormat('en-US', visual.currency
+    ? { style: 'currency', currency: visual.currency, minimumFractionDigits: 0 }
+    : {});
   const total = values.reduce((sum, n) => sum + n, 0);
   return (
     <figure className={`not-prose explainer palette-${visual.ink} figure-${layout}`}>
@@ -23,7 +26,7 @@ export function Figure({ visual }: { visual: Visual }) {
             {layout === 'bars' && <div className="track" aria-hidden="true">
               <i style={{ width: `${values[index] / Math.max(...values) * 100}%` }} />
             </div>}
-            {(layout === 'stack' || layout === 'bars') && <b>{values[index].toLocaleString('en-IN')}</b>}
+            {(layout === 'stack' || layout === 'bars') && <b>{formatter.format(values[index])}</b>}
             <span className="detail">{detail}</span>
           </li>
         ))}
