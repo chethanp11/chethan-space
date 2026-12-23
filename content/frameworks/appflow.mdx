@@ -26,6 +26,8 @@ The organiser wants to invite two people for Tuesday at 3 pm IST. Approve the dr
 3. **Approval.** Tie the decision to a specific time, time zone, guest list and message. Changing a guest after approval should reopen review.
 4. **Receipt.** Store the request ID before sending. Save the calendar’s event ID when it arrives. A timeout leaves the outcome unknown.
 
+<Figure />
+
 ## How I’d test recovery
 
 Give a fake calendar two behaviours. In one run, save the event and drop the response. In another, drop the request before it reaches the calendar. The assistant sees the same timeout in both runs.

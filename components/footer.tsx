@@ -9,12 +9,13 @@ export function Footer() {
           <div>
             <p className="kicker">Contact</p>
             <h2>Let’s connect.</h2>
-            <p className="mt-3 max-w-lg">I share my writing on LinkedIn and publish code and examples on GitHub.</p>
+            <p className="mt-3 max-w-lg">Follow my writing on LinkedIn and X, or explore the code on GitHub.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <a className="action" href="/workshop-interest">Free workshop →</a>
+          <div className="social-links">
             <a className="action" href={siteConfig.links.linkedin}><Icon name="linkedin" />LinkedIn</a>
+            <a className="action" href={siteConfig.links.x}><span aria-hidden="true" className="x-mark">X</span><span className="sr-only">X </span>@chethanp1109</a>
             <a className="action" href={siteConfig.links.github}><Icon name="github" />GitHub</a>
+            <a className="action" href="/workshop-interest">Free workshop →</a>
           </div>
         </div>
         <div className="credits">

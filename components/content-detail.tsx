@@ -1,3 +1,6 @@
+import { visuals } from '@/lib/visuals';
+import { Cover } from './cover';
+import { Figure } from './figure';
 import type { ComponentProps } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
@@ -17,25 +20,31 @@ type ContentDetailProps = {
 };
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
+  const visual = visuals[item.slug];
   return (
     <>
       <HomeBack href={backHref} label={backLabel} />
-      <PageBanner tone={tone} eyebrow={`${item.category} · ${item.status ?? 'Published'}`} title={item.title} description={item.summary}>
-        <div className="space-y-4">
-          <TagList tags={item.tags} />
-          {item.repository && <RepositoryLink repository={item.repository} />}
-          {item.date ? <p className="text-sm text-ink-600 dark:text-ink-300">{formatDate(item.date)} · {item.readingTime}</p> : null}
+      <div className="wrap pt-5">
+        <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
+          <PageBanner embedded tone={tone} eyebrow={item.category} title={item.title} description={item.summary}>
+            <div className="byline">
+              {item.repository && <RepositoryLink repository={item.repository} />}
+              {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
+            </div>
+          </PageBanner>
+          {visual && <Cover visual={visual} repository={item.repository} />}
         </div>
-      </PageBanner>
-      <article className="mx-auto max-w-content px-5 py-14">
-        <div className="prose prose-ink max-w-prose dark:prose-invert prose-headings:tracking-tight prose-a:text-ink-950 dark:prose-a:text-white">
+      </div>
+      <article className="wrap detail-body">
+        <div className="prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue">
           <MDXRemote
             source={item.body}
-            components={mdxComponents}
+            components={{ ...mdxComponents, Figure: () => visual ? <Figure visual={visual} /> : null }}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }}
           />
         </div>
-        <ReadingEnd section="projects" />
+        <div className="mt-8"><TagList tags={item.tags} /></div>
+        <ReadingEnd section={item.kind === 'insights' ? 'writing' : 'projects'} />
       </article>
     </>
   );

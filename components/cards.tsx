@@ -1,9 +1,10 @@
+import { visuals } from '@/lib/visuals';
+import { Cover } from './cover';
 import Link from 'next/link';
 import type { ContentMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
 import { formatDate } from '@/lib/format';
 import { Icon } from './icons';
-import { ProjectArt } from './project-art';
 
 export function TagList({ tags }: { tags: string[] }) {
   return <div className="tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>;
@@ -16,7 +17,7 @@ export function RepositoryLink({ repository }: { repository: string }) {
 export function ContentCard({ item, href }: { item: ContentMeta; href: string }) {
   return (
     <article className="project-card">
-      {item.repository && <ProjectArt repository={item.repository} />}
+      {visuals[item.slug] && <Cover visual={visuals[item.slug]} repository={item.repository} />}
       <div className="card-body">
         <h3><Link href={href}>{item.title}</Link></h3>
         <p>{item.summary}</p>
@@ -36,6 +37,7 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
       {items.map(item => (
         <li key={item.slug}>
           <Link href={`/${item.kind}/${item.slug}`}>
+            {visuals[item.slug] && <Cover visual={visuals[item.slug]} />}
             <span>{item.date ? formatDate(item.date) : item.status}</span>
             <strong>{item.title}</strong>
             <span>{item.readingTime}</span>

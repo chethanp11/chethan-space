@@ -40,13 +40,13 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
       url,
       siteName: siteConfig.name,
       publishedTime: item.date,
-      images: [{ url: '/og', width: 1200, height: 630 }]
+      images: [{ url: `/share/${item.slug}`, width: 1200, height: 630 }]
     },
     twitter: {
       card: 'summary_large_image',
       title: item.title,
       description: item.summary,
-      images: ['/og']
+      images: [`/share/${item.slug}`]
     }
   };
 }

@@ -15,6 +15,8 @@ A reporting agent learns that a data feed is late. That matters for today’s re
 
 I built a Python library that keeps observations and checkpoints in a session. The agent can select relevant records within a size limit and recover the original evidence by ID and version. Keeping something for later requires an explicit decision.
 
+<Figure />
+
 ## Try the boundary
 
 Start the demo from the repository, add a temporary observation and approve a separate fact for reuse. End the session. Open another session for the same owner and agent, then check which record survived. Repeat with a different owner to test isolation.

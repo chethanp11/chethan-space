@@ -26,3 +26,25 @@ test('public collections have complete entries and exclude placeholders', () => 
     }
   }
 });
+
+import { visuals } from '../lib/visuals.ts';
+
+test('every article, project and decision guide has a cover and an inline explanation', () => {
+  for (const kind of ['projects', 'frameworks', 'lab', 'insights'] as const) {
+    for (const item of getCollection(kind)) {
+      const figure = visuals[item.slug];
+      assert.ok(figure?.heading && figure.takeaway, item.slug);
+      assert.equal(item.body.split('<Figure />').length, 2, item.slug);
+      if (['stack', 'bars', 'calendar'].includes(figure.layout)) {
+        assert.equal(figure.values?.length, figure.rows.length);
+        assert.ok(figure.values?.every(n => n > 0));
+      }
+    }
+  }
+});
+
+test('illustrative figures reconcile to the worked examples', () => {
+  assert.equal(visuals['building-trusted-remediation-analytics'].values?.reduce((a, b) => a + b), 120);
+  assert.deepEqual(visuals['selective-routing-algorithm'].values, [4, 5, 16]);
+  assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
+});

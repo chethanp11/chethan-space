@@ -1,3 +1,4 @@
+import { OrderComparison } from '@/components/order-comparison';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ContentCard, ReadingList } from '@/components/cards';
@@ -51,6 +52,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <OrderComparison />
       <section className="wrap band" id="writing">
         <div className="heading">
           <div><p className="kicker">Writing</p><h2>Perspectives on enterprise AI</h2></div>
