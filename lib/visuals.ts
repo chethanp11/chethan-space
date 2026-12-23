@@ -11,16 +11,27 @@ export type Visual = {
 };
 
 export const visuals: Record<string, Visual> = {
+  'does-human-review-catch-mistakes': {
+    ink: 'teal', symbol: 'review', layout: 'fork', heading: 'What happened to the ten flawed proofs?',
+    rows: [['Six caught', 'The reviewer stopped the job before it reached the printer.'], ['Four missed', 'The reviewer approved a proof with a material error.']],
+    takeaway: 'Review caught 60% of the planted errors. All 100 proofs received a decision.'
+  },
+  'when-is-a-second-model-worth-it': {
+    ink: 'plum', symbol: 'decision', layout: 'bars', heading: 'What a second model costs per month',
+    rows: [['One model', 'All 20,000 requests follow the original route.'], ['Two models · one release', 'Model calls, routing and one round of additional tests.'], ['Two models · two releases', 'A mid-month prompt change requires a second round of tests.']],
+    values: [20000, 19000, 22000],
+    takeaway: 'Illustrative costs in rupees. At the same volume, a second release turns a ₹1,000 saving into ₹2,000 of extra cost.'
+  },
   'testing-an-agent-with-missing-data': {
     ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: 'The missing week',
     rows: [['March', '31 days · 310 orders'], ['April', '23 days · 230 orders']],
     values: [31, 23],
     takeaway: 'The last seven days of April are missing. On the first 23 days of each month, both totals are 230.'
   },
-  'leading-analytics-teams-through-change': {
+  'teaching-teams-to-question-ai': {
     ink: 'teal', symbol: 'people', layout: 'flow', heading: 'Turn one correction into a team habit',
-    rows: [['Analyst', 'Flag a regional drop in the draft.'], ['Reviewer', 'Trace it to a late file.'], ['Team', 'Add the late file to the next release test.']],
-    takeaway: 'The next person to review the report can catch the same mistake earlier.'
+    rows: [['Analyst', 'Question a promised delivery date.'], ['Reviewer', 'Check the stock record and the courier schedule.'], ['Team', 'Test a Friday order before the next release.']],
+    takeaway: 'The next person to review a reply can catch the same mistake earlier.'
   },
   'knowledge-systems-for-ai-workflows': {
     ink: 'plum', symbol: 'documents', layout: 'compare', heading: 'One day apart, two different answers',
@@ -37,9 +48,9 @@ export const visuals: Record<string, Visual> = {
     rows: [['Check', 'Is the queue really growing, or is the feed late?'], ['Act', 'Move two people for the afternoon if demand warrants it.'], ['Review', 'Compare wait times in both queues.']],
     takeaway: 'Look for a delay that moved from one queue to another.'
   },
-  'ai-transformation-is-operating-model-work': {
+  'how-long-does-review-take': {
     ink: 'blue', symbol: 'clock', layout: 'flow', heading: 'Where the time goes',
-    rows: [['First draft', 'Start the clock when the data arrives.'], ['Review and rework', 'Count fact checks, corrections and handovers.'], ['Final approval', 'Stop when the team can use the report.']],
+    rows: [['First draft', 'Start the clock when the customer writes in.'], ['Review and rework', 'Count fact checks, corrections and handovers.'], ['Final approval', 'Stop when the reply is ready to send.']],
     takeaway: 'Compare total elapsed time and staff minutes separately. Shorter waiting time can still mean more work.'
   },
   'governance-first-ai': {
@@ -58,7 +69,7 @@ export const visuals: Record<string, Visual> = {
     values: [80, 10, 5, 25],
     takeaway: '95 records have been worked on. Only 80 of the 120 have passed review.'
   },
-  'analytics-transformation-is-platform-work': {
+  'when-two-dashboards-disagree': {
     ink: 'blue', symbol: 'decision', layout: 'compare', heading: 'Which week gets the order?',
     rows: [['Friday · Checkout', 'Sales counts demand in the week the customer placed the order.'], ['Monday · Dispatch', 'Operations counts fulfilment in the week the warehouse shipped it.']],
     takeaway: 'Both totals can be correct. Name the event and date behind each measure.'

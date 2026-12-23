@@ -1,7 +1,6 @@
-import { OrderComparison } from '@/components/order-comparison';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ContentCard, ReadingList } from '@/components/cards';
+import { ContentCard, WritingList } from '@/components/cards';
 import { Icon } from '@/components/icons';
 import { Timeline, Interests } from '@/components/profile';
 import { getCollectionMeta } from '@/lib/content';
@@ -17,14 +16,14 @@ export default function HomePage() {
         <div className="intro">
           <p className="kicker">{siteConfig.title}</p>
           <h1>Chethan<br />Puttegowda<span>.</span></h1>
-          <p className="role">Senior Vice President at Citi <span>·</span> <span className="location">Bengaluru, India</span></p>
+          <p className="role">Bengaluru, India</p>
         </div>
         <div className="portrait">
           <Image src="/images/chethan-portrait.jpg" width={1079} height={1080} alt={siteConfig.author}
             sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, 408px" priority />
         </div>
         <div className="hero-copy">
-          <p>I lead AI engineering for analytics and reporting. I’m interested in enterprise AI, with a focus on AI safety and evaluations.</p>
+          <p>I build and write about enterprise AI. My focus is AI safety and evaluations. How do we know when an agent is ready to act, and when it should ask for help?</p>
           <div className="actions">
             <a className="action primary" href="#projects">View projects <Icon name="arrow" className="h-5 w-5 rotate-90" /></a>
             <a className="action" href={siteConfig.links.linkedin}><Icon name="linkedin" /> LinkedIn <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
@@ -52,21 +51,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <OrderComparison />
       <section className="wrap band" id="writing">
-        <div className="heading">
-          <div><p className="kicker">Writing</p><h2>Perspectives on enterprise AI</h2></div>
-          <Link className="more" href="/insights">Search articles →</Link>
-        </div>
-        <ReadingList items={getCollectionMeta('insights')} />
+        <WritingList items={getCollectionMeta('insights')} home />
       </section>
 
       <section id="journey" className="tint">
         <div className="wrap band career">
           <div>
             <p className="kicker">Engineer and thought leader</p>
-            <h2>From analytics to AI engineering</h2>
-            <p className="mt-5 text-ink-700">Years of reviewing models taught me to ask where a good result can hide a mistake. Today I bring that question to the AI systems I build and the teams I lead.</p>
+            <h2>{siteConfig.careerHeading}</h2>
+            <p className="mt-5 text-ink-700">A question I keep coming back to is who will spot a mistake before it reaches a customer. It shapes how I design AI systems, test them and think about leadership.</p>
             <Link className="more mt-4" href="/journey#education">Education and credentials →</Link>
           </div>
           <Timeline />

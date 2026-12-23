@@ -80,6 +80,8 @@ featureImage: /images/example.png
 
 For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
 
+For a longer essay, set `inDepth: true` in its frontmatter. Both writing lists separate essays from short perspectives, with search covering both.
+
 Use a unique slug across all collections. Add an entry in `lib/visuals.ts` for the banner and insert one `<Figure />` where the diagram helps explain the example. The social preview at `/share/[slug]` uses the page title, category and accent colour.
 
 ## Site configuration

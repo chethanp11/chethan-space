@@ -1,0 +1,77 @@
+---
+title: Does human review actually catch mistakes?
+summary: A print shop approves every job before it goes to press. A simple test reveals how often the wrong version still gets through.
+date: '2026-12-23'
+tags: [AI safety, Human review, Evaluation]
+category: AI safety
+inDepth: true
+---
+
+A customer asks a print shop for 500 invitations. On Monday she changes the venue. On Tuesday she writes again to ask for a different font. The AI assistant makes the type a little larger, restores the old address and sends the proof for review.
+
+The reviewer checks the font. It looks good. Five hundred people are about to get directions to the wrong place.
+
+I like this example because I can imagine making exactly that mistake. If you asked me to check the new font, that’s where my eyes would go. If you handed me the same proof and asked me to confirm the venue, I’d probably find the error in seconds.
+
+When someone tells me a person will review every AI output, the first thing I want to see is what that person sees.
+
+## Sit in the reviewer’s chair
+
+Picture a queue of jobs waiting to go to press. Each row has a customer name, a thumbnail and a green tick that says all required fields are present. Opening a row brings up the latest proof and the last customer message.
+
+Everything on this screen can be accurate. There is an address. The font matches Tuesday’s request. The proof looks polished. The one piece of evidence that would change the decision is sitting in Monday’s message, two clicks away in a collapsed thread.
+
+A team could respond by telling staff to read the entire thread before approving anything. Try doing that for thirty jobs in a row. How many messages about paper weight and parking instructions would you read before you started skimming?
+
+I’d change the job the screen asks the reviewer to do. Put the last agreed proof beside the proposed one. Highlight every change, including the ones nobody asked for. Next to each change, show the customer message that supports it.
+
+> **Font size** — 12 to 14 points. Requested on Tuesday.
+> **Venue** — Lake Hall to Garden Hall. No matching request found.
+
+Now the reviewer has a precise question to answer. Did the customer authorise a change of venue?
+
+## Give the reviewer a way to get the answer right
+
+The screen still has a weakness. Suppose the same assistant that introduced the bad address also writes the list of changes. It might confidently describe the font and omit the address a second time.
+
+For fields the shop already stores separately, I’d compare the old and new values directly in code. I’d keep the customer’s original words available alongside them. If the address appears only inside an illustration, the screen should say that the comparison couldn’t check it. Someone needs to look at the actual artwork.
+
+There’s a small operational detail here that matters. Who can stop the press? If the reviewer can leave a comment but the job prints automatically at five, the shop has built a useful discussion tool and a poor approval process. A held job should stay held until someone with the right authority resolves it.
+
+## Test the review itself
+
+Here’s a trial I’d run before buying a bigger monitor or adding another approval. All the numbers below are invented so the exercise is easy to reproduce.
+
+Prepare 100 fictional print jobs. Leave 90 correct. Introduce one consequential error into each of the other ten. Include an old venue, a transposed phone number, a missing line in a second language and a delivery date carried over from a previous order.
+
+Agree on the answer key before the exercise. Give reviewers the same tools and time limits they’d have on an ordinary shift. Tell them the exercise is testing the design, and keep the locations of the planted errors hidden. Nothing goes to a real printer.
+
+Suppose reviewers correctly hold six flawed jobs. They also hold three correct jobs to ask a question. Everyone completes every review.
+
+<Figure />
+
+The shop can truthfully say it reviewed 100% of jobs. It can also say that 93 of its 100 decisions matched the answer key. That second figure sounds reassuring until you count the invitations that would have gone to the wrong address.
+
+For this exercise I’d put two numbers side by side. Reviewers missed four of ten flawed jobs. They delayed three of ninety good ones. The shop owner can explain what a reprint costs and how long customers will wait for a clarification. Both figures belong in the decision.
+
+I wouldn’t use four misses in this exercise to predict next month’s reprints. We deliberately chose the mix of errors. The exercise tells us where to look next.
+
+## Find out why the four got through
+
+Take one missed job and replay it with the reviewer. Ask them to point to the evidence they used. Then ask what would have changed their decision.
+
+If they never saw Monday’s correction, make the change history visible. If they saw two addresses and had no way to tell which one was current, fix how the shop records customer approval. If they noticed the problem and couldn’t stop the job, fix the handoff to the printer.
+
+Those are three different engineering decisions. They all look identical in a spreadsheet under “reviewer missed error”.
+
+For the next round I’d prepare fresh jobs with the same kinds of mistakes. Split reviewers between the old and revised screens, then swap screens using different jobs. Keep a record of errors missed, good jobs held and time spent. Check whether the final few jobs in each session tell a different story from the first few.
+
+## Decide what can go to press
+
+For our fictional shop, I’d let the assistant prepare proofs while keeping printing behind an explicit approval tied to the exact file. A change to the artwork after approval would put the job back on hold. I’d also keep a small sample of approved proofs for a second, independent check.
+
+The most useful question at the next review meeting is a very concrete one. Could Tuesday’s font change still undo Monday’s address correction and make it all the way to the printer?
+
+If the answer is yes, I know which part of the system I’d work on next.
+
+[Try the approval and recovery exercise in AppFlow](/frameworks/appflow).

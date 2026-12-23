@@ -1,0 +1,86 @@
+---
+title: When is a second AI model worth the extra work?
+summary: A cheaper model can cut the cost of each reply and still make the service more expensive. Here’s how I’d decide which requests to move.
+date: '2026-12-23'
+tags: [Model routing, Evaluation, Engineering costs]
+category: AI engineering
+inDepth: true
+---
+
+Imagine you run an online cycle shop. An AI assistant drafts replies to 20,000 customer messages a month. A second model can draft some of those replies for half the price. Would you add it?
+
+My first question would be how often the shop changes its instructions.
+
+That sounds like an odd place to start a conversation about price. But each time the shop changes its returns policy, adds a product line or rewrites a shared prompt, somebody has to decide whether both models still give customers the right answer. The frequency of those changes can turn a good deal into a bad one.
+
+Here’s how I’d work through it. The shop, prices and volumes are fictional. The arithmetic is simple enough to redo with your own numbers.
+
+## Start with three messages
+
+> When does the Indiranagar store close on Sunday?
+
+> Can I collect my bike there on Sunday?
+
+> I was promised a replacement by Sunday. Can you confirm it’s ready?
+
+All three messages are about the same shop and the same day. The first needs published opening hours. The second may depend on a collection slot and a particular order. The third asks the shop to stand behind a promise it may already have made.
+
+If I used message length to decide which model to call, I could easily put the first two in the same group. A short question can carry a fairly serious commitment.
+
+I’d make the first group narrow. A reply qualifies for the lower-cost route only when the assistant can answer from an approved public source and the customer is asking for information anyone can see. If an order, a promise or a change to a booking is involved, keep it on the existing path. When the request is ambiguous, ask a question.
+
+Before adding a model, I’d also try a plain lookup for opening hours. If the customer just needs a time, a maintained store directory may already give the best answer. The second model has to earn its place against that option too.
+
+## Put a price on the whole change
+
+Suppose the existing model costs ₹1 per reply. The alternative costs ₹0.50. After taking out requests that a simple lookup can handle, assume the shop still has 20,000 monthly messages, of which 10,000 qualify for the cheaper model.
+
+Moving those 10,000 replies saves ₹5,000 in model calls. That’s the figure I’d expect to see in a proposal.
+
+Now suppose deciding where to send each message costs an average of ₹0.05. Every message goes through that decision, including the ones that stay on the original model. That’s ₹1,000 a month.
+
+Each release also needs ₹3,000 of extra testing. For this example, that covers rerunning the affected cases and paying for the time someone spends checking disagreements. It excludes work the team already does for the original model.
+
+<Figure />
+
+With one release the shop spends ₹15,000 on replies, ₹1,000 on routing and ₹3,000 on extra tests. It comes out ₹1,000 ahead. Change a shared instruction in the middle of the month and repeat the same checks, and the shop spends ₹22,000.
+
+The model prices didn’t move. The customer traffic didn’t move. The release schedule changed the answer.
+
+## Work backwards from the decision
+
+At this volume, one release adds ₹4,000 in routing and testing. Saving ₹0.50 each time means the shop needs 8,000 eligible messages just to break even. Two releases raise that threshold to 14,000.
+
+That gives me a useful question for the person who runs customer support. How many messages can you confidently put in the first group in a quiet month?
+
+I’d look at a few ordinary weeks as well as a sale weekend. A sale might double the queue and fill it with questions about delayed deliveries. The team could end up paying to route twice as many messages while seeing very little extra traffic that qualifies for the cheaper path.
+
+The ₹1,000 margin also puts a ceiling on how much new work the change can create. If a mistaken reply costs ₹50 to investigate and correct, twenty extra corrections use up the entire saving. A false promise to a customer may be unacceptable even if the shop could afford the correction.
+
+## Test the choice separately from the reply
+
+I’d keep three sets of examples. They tell me who needs to fix a failure.
+
+1. **Can the model answer an eligible question?** Give both models the same store directory. Include a holiday exception, two branches with similar names and a missing Sunday entry. Check the answer against the directory.
+2. **Does the right question reach the model?** Label messages before either model sees them. Pair “Are you open?” with “Are you open for my collection?” Check how often the second one slips through.
+3. **Does the conversation hold together?** Start with opening hours. Then ask, “Great, can you keep my bike ready?” The assistant should recognise that the customer is now asking for a commitment.
+
+A model can pass the first set beautifully while the service fails the third. Buying a more capable model might leave the real problem untouched.
+
+I’d keep some conversations aside until the routing rules are settled. If I tune the rules against every example I have, a clean result tells me very little about tomorrow’s messages.
+
+## Be precise about what changed
+
+The second round of testing in this example costs ₹3,000 because the instruction is shared. A change to a single store’s closing time might only require checking the directory and a few replies. A change to how the assistant interprets a promise could affect both routes and the handoff between them.
+
+I’d keep a short record of which instructions, sources and tools each route uses. When something changes, the release owner can explain which tests to repeat and why. I’d always keep a few checks that cross the boundary between routes. That’s where the customer can change the nature of the conversation in a single sentence.
+
+## What I’d recommend to the shop
+
+I’d run the proposed route alongside the existing one for a limited trial. Only the existing draft would reach the support team for use. I’d budget for the extra calls during the trial and compare the drafts on a sample that includes the difficult handoffs.
+
+If the second model passes the quality checks and the numbers hold up through an ordinary release cycle, I’d start with one narrow group of questions. I’d keep a way to switch that group back immediately.
+
+The decision I want the team to own is specific. Which customer questions are we prepared to send down this route, what evidence supports that choice, and what would make us reverse it?
+
+[Explore the Selective Routing Algorithm and run the comparison yourself](/projects/selective-routing-algorithm).

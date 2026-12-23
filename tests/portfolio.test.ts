@@ -48,3 +48,22 @@ test('illustrative figures reconcile to the worked examples', () => {
   assert.deepEqual(visuals['selective-routing-algorithm'].values, [4, 5, 16]);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
+
+test('writing keeps long essays distinct from shorter perspectives', () => {
+  const writing = getCollectionMeta('insights');
+  const essays = writing.filter(item => item.inDepth);
+  assert.ok(essays.length >= 2);
+  for (const essay of essays) {
+    assert.ok(getItem('insights', essay.slug)?.inDepth);
+    assert.ok(essay.summary && essay.readingTime);
+  }
+  const comparison = writing.filter(item => getItem('insights', item.slug)?.body.includes('<OrderComparison />'));
+  assert.deepEqual(comparison.map(item => item.slug), ['testing-an-agent-with-missing-data']);
+  assert.equal(comparison[0].inDepth, false);
+});
+
+test('the cycle shop example counts the routing fee on every request', () => {
+  const baseline = 20_000;
+  const extraRoute = baseline - 10_000 * 0.5 + 20_000 * 0.05;
+  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [baseline, extraRoute + 3000, extraRoute + 6000]);
+});

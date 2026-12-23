@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { ContentMeta } from '@/lib/content';
-import { ContentCard, ReadingList } from './cards';
+import { ContentCard, WritingList } from './cards';
 
 export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePath: string }) {
   const [query, setQuery] = useState('');
@@ -13,7 +13,7 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
     const q = query.toLowerCase();
     return items.filter((item) => {
       const matchesCategory = category === 'All' || item.category === category;
-      const haystack = [item.title, item.summary, item.category, ...item.tags].join(' ').toLowerCase();
+      const haystack = [item.title, item.summary, item.category, item.inDepth ? 'in depth' : 'perspectives', ...item.tags].join(' ').toLowerCase();
       return matchesCategory && haystack.includes(q);
     });
   }, [category, items, query]);
@@ -40,7 +40,7 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
           {categories.map((entry) => <option key={entry}>{entry}</option>)}
         </select>
       </div>
-      {basePath === '/insights' ? <ReadingList items={filtered} /> : (
+      {basePath === '/insights' ? <WritingList items={filtered} /> : (
       <div className="grid gap-5 lg:grid-cols-3">
         {filtered.map((item) => <ContentCard key={item.slug} item={item} href={`${basePath}/${item.slug}`} />)}
       </div>)}

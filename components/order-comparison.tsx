@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 
 const cases = [
   { label: 'As reported', march: 310, april: 230, message: 'April looks 26% lower. The file ends on 23 April, so the two totals cover different periods.' },
@@ -13,30 +12,24 @@ export function OrderComparison() {
   const [selected, setSelected] = useState(0);
   const current = cases[selected];
   return (
-    <section className="wrap spotlight" aria-label="Interactive reporting example">
-      <div className="spot-panel">
-        <div>
-          <p className="kicker">An AI evaluation in practice</p>
-          <h2>Did orders really fall?</h2>
-          <p>Before an agent explains a drop, I want it to check the dates. Try changing the comparison.</p>
-          <Link className="more" href="/insights/testing-an-agent-with-missing-data">Read the test →</Link>
+    <section className="not-prose experiment order-comparison" aria-label="Did orders really fall?">
+      <h3>Did orders really fall?</h3>
+      <p className="mb-4">Switch between the three comparisons. Which one would you use to judge daily demand?</p>
+      <div className="spot-chart">
+        <div className="switches" role="group" aria-label="Compare order totals">
+          {cases.map((option, i) => <button key={option.label} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)}>{option.label}</button>)}
         </div>
-        <div className="spot-chart">
-          <div className="switches" role="group" aria-label="Compare order totals">
-            {cases.map((option, i) => <button key={option.label} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)}>{option.label}</button>)}
-          </div>
-          <div role="status" aria-atomic="true">
-            {(['march', 'april'] as const).map(month => (
-              <div key={month} className="month">
-                <span>{month}</span>
-                <div aria-hidden="true"><i style={{width: `${current[month] / 310 * 100}%`}} /></div>
-                <b>{current[month]}</b>
-              </div>
-            ))}
-            <p>{current.message}</p>
-          </div>
-          <small>Illustrative order data</small>
+        <div role="status" aria-atomic="true">
+          {(['march', 'april'] as const).map(month => (
+            <div key={month} className="month">
+              <span>{month}</span>
+              <div aria-hidden="true"><i style={{width: `${current[month] / 310 * 100}%`}} /></div>
+              <b>{current[month]}</b>
+            </div>
+          ))}
+          <p>{current.message}</p>
         </div>
+        <small>Illustrative order data</small>
       </div>
     </section>
   );

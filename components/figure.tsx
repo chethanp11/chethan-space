@@ -23,7 +23,7 @@ export function Figure({ visual }: { visual: Visual }) {
             {layout === 'bars' && <div className="track" aria-hidden="true">
               <i style={{ width: `${values[index] / Math.max(...values) * 100}%` }} />
             </div>}
-            {(layout === 'stack' || layout === 'bars') && <b>{values[index]}</b>}
+            {(layout === 'stack' || layout === 'bars') && <b>{values[index].toLocaleString('en-IN')}</b>}
             <span className="detail">{detail}</span>
           </li>
         ))}

@@ -3,10 +3,9 @@ import { siteConfig } from '@/lib/site';
 import { Icon } from './icons';
 
 const career = [
-  ['2026 – Present', siteConfig.title, 'Senior Vice President at Citi', 'I work on how teams can use AI agents in analytics and reporting. I focus on how people check the evidence, catch errors and decide when to step in.'],
-  ['Jan 2025 – Dec 2026', 'AI Transformation Workgroup', 'Contributor', 'I helped teams choose where to use AI, decide which steps still needed human review and agree on what a better outcome would look like.'],
-  ['2021 – 2026', 'Analytics leadership', 'Citi', 'I led analytics teams and learned how much depends on agreeing what a metric means before anyone starts building a report.'],
-  ['2018 – 2021', 'Model validation', 'Citi', 'I reviewed how models performed across different groups and how clearly teams could explain their decisions.'],
+  ['2026 – Present', siteConfig.title, 'Enterprise AI', 'I’m interested in how teams decide what an AI agent can do on its own. My public writing explores that question through examples anyone can try.'],
+  ['2021 – 2026', 'Team leadership', 'People and practice', 'The part of leadership I value most is helping someone develop the confidence to question an answer, including mine.'],
+  ['2018 – 2021', 'Model validation', 'Independent review', 'A strong average can hide a weak result for one group. That lesson still shapes how I test AI systems.'],
   ['2012 – 2018', 'Analytics delivery', 'Tata Consultancy Services', 'I brought analysts and engineers together to build software for financial risk analysis.'],
   ['Early career', 'Customer analytics', 'HSBC and Target', 'I started with forecasting, customer segmentation and the challenge of explaining a model to the person making a decision.']
 ];

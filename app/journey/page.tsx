@@ -1,15 +1,16 @@
 import { HomeBack } from '@/components/home-back';
 import { PageBanner } from '@/components/page-banner';
+import { siteConfig } from '@/lib/site';
 import { Timeline } from '@/components/profile';
 import { createPageMetadata } from '@/lib/content-metadata';
 
-export const metadata = createPageMetadata('Professional journey', 'Chethan Puttegowda’s path from customer analytics and model validation to AI engineering.', '/journey');
+export const metadata = createPageMetadata(siteConfig.careerHeading, 'Chethan Puttegowda on engineering leadership, AI safety and evaluations.', '/journey');
 
 export default function JourneyPage() {
   return (
     <>
       <HomeBack />
-      <PageBanner tone="journey" eyebrow="Engineer and thought leader" title="From analytics to AI engineering" />
+      <PageBanner tone="journey" eyebrow="Engineer and thought leader" title={siteConfig.careerHeading} />
       <section className="wrap band"><Timeline /></section>
       <section className="wrap band">
         <h2 id="education">Education and credentials</h2>
