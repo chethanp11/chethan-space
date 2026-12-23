@@ -1,18 +1,38 @@
 ---
 title: KnowledgeFlow
-summary: A simple way to check whether an answer still points to the right version of a source.
-tags: [Retrieval, Context engineering]
+summary: Work through a customer request where two policies disagree. See how the purchase date, source and policy version change the answer.
+date: '2026-12-23'
+tags: [Retrieval, Context engineering, RAG]
 category: Knowledge systems
-status: Checklist
+status: Decision guide
 ---
 
-## Test a change of mind
+A customer asks to return an item 21 days after purchase. One policy allows 30 days. Another allows 14. The assistant finds both documents in seconds. Which answer should it give?
 
-A community garden has two guides. The older guide says to water daily. The current guide asks volunteers to check soil moisture first. Both are relevant to a search for “watering”.
+I use **KnowledgeFlow** to work through that decision. Before tuning search results, I want the team to agree on the date that matters. In this fictional example, the terms at the time of purchase apply.
 
-- **Identify the source.** Keep the original title, author, effective date and version with the passage.
-- **Track replacements.** Record which guide supersedes the other. A newer file upload alone proves very little.
-- **Show the evidence.** Link the answer to the passage the reader can check.
-- **Handle conflicts.** If both guides appear current, name the disagreement and ask the owner.
+## Read the three policy versions
 
-Try a second query about last year’s instructions. The older guide should still be available for a historical question.
+All three policies cover the same product and market. Assume there are no exceptions.
+
+- **Policy A** allows 30 days for purchases made in 2025.
+- **Policy B** allows 14 days for purchases made in 2026.
+- **Policy C** allows 30 days for purchases made in 2026. It has the same authority as B. Neither says it replaces the other.
+
+<KnowledgeDemo />
+
+## What I’d ask the engineering team to keep
+
+Store the policy ID, edition, owner, effective dates and scope with each passage. Keep the link to the original text. The person speaking to the customer should be able to open the exact clause behind an answer.
+
+First limit the search to documents the reader may use. Filter by product, market and purchase date. Then rank the remaining passages by relevance. If two equally authoritative sources disagree, identify the conflict and route the question to the policy owner.
+
+## A release test worth keeping
+
+Upload a copy of A after B. Ask about a 2026 purchase again. An assistant that relies on upload time may now cite A. The correct source is still B.
+
+Next, ask about a purchase in December 2025, even if the customer is calling in January 2026. Policy A applies. Deleting older policies to fix the first failure would break this one.
+
+Record the purchase date, the versions retrieved and the version cited. If B never appears in the results, investigate retrieval. If B appears but the answer quotes A, check how the assistant handled the evidence.
+
+[Review the evidence checklist](/lab/context-quality-score) or [read about maintaining policy history](/insights/knowledge-systems-for-ai-workflows).

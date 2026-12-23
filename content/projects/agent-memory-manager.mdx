@@ -1,6 +1,6 @@
 ---
 title: Agent Memory Manager
-summary: Give an agent working memory for one task. Keep the evidence it needs and promote only approved facts to long-term storage.
+summary: Keep evidence available during a task and control which facts an agent can reuse later.
 date: '2026-12-23'
 tags: [Python, SQLite, Memory]
 category: Agent memory
@@ -11,7 +11,7 @@ repository: agent-memory-manager
 
 ## What should an agent forget?
 
-Imagine planning a trip. A train delay matters until you arrive. A preference for a window seat might matter next time. Keeping both forever makes it easy for yesterday’s delay to affect tomorrow’s plan.
+A reporting agent learns that a data feed is late. That matters for today’s report. Carrying the same warning into next month’s review could mislead the reader. A team’s approved reporting currency, on the other hand, may be worth retaining.
 
 I built a Python library that keeps observations and checkpoints in a session. The agent can select relevant records within a size limit and recover the original evidence by ID and version. Keeping something for later requires an explicit decision.
 
@@ -20,3 +20,23 @@ I built a Python library that keeps observations and checkpoints in a session. T
 Start the demo from the repository, add a temporary observation and approve a separate fact for reuse. End the session. Open another session for the same owner and agent, then check which record survived. Repeat with a different owner to test isolation.
 
 The library manages application memory. It does not train the model.
+
+## Run the demo locally
+
+From a checkout of the linked repository with Python 3.10 or later, run the following commands.
+
+```sh
+python -m pip install .
+python -m unittest discover -s tests -v
+python -m demo.server --port 8765
+```
+
+Open the local address printed by the demo. Use fictional observations for this exercise.
+
+## Test evidence recovery
+
+Try two versions of the same observation. The first says the feed will arrive at 8 am and the correction says 9 am. Ask for the latest expected arrival, then trace an earlier answer back to its original record ID and version. The latest answer should use the correction while the earlier answer should remain explainable for as long as the record is retained.
+
+This is where a summary alone falls short. It can preserve the conclusion while discarding the evidence needed to explain a change.
+
+[Try the version-selection exercise in KnowledgeFlow](/frameworks/knowledgeflow).

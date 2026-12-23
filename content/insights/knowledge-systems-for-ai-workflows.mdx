@@ -1,44 +1,30 @@
 ---
-title: Knowledge Systems for AI Workflows
-summary: AI workflows improve when organizational knowledge is structured, sourced, refreshed, and made reusable.
+title: Which policy should an AI assistant trust?
+summary: A customer bought an item in December and called in January. The right answer depends on which date the policy uses.
 date: '2026-04-05'
 tags: [Knowledge Systems, AI Workflows, Reuse]
 category: Knowledge Systems
 featureImage: /images/insights/knowledge-systems-ai-workflows.png
-readingTime: 5 min read
 ---
 
-AI systems depend on knowledge quality. If the knowledge layer is fragmented, stale, or unsourced, the workflow will inherit those weaknesses. Better models cannot fully compensate for poor organizational knowledge.
+A customer buys an item in December. The returns policy changes in January. When the customer calls, the assistant quotes the latest policy and includes a link. The link works. The answer may still be wrong.
 
-## Knowledge as infrastructure
+I’d ask the policy owner a question before asking the engineering team to change the search algorithm. Which date determines the terms of a return?
 
-Useful knowledge systems capture definitions, decisions, policies, examples, source references, and ownership. They also show freshness and reliability so users can understand whether information is current enough for the task.
+## Give the team an answer it can test
 
-This is different from storing documents. A knowledge system makes information usable in workflows.
+Suppose the purchase date determines the terms. An order placed on 31 December should use the earlier edition. An order placed one day later should use the new one. Keep everything else about the two orders the same.
 
-## What should be structured
+Now upload a fresh copy of the older policy. If the answers change, the system may be confusing the date someone uploaded a file with the date a rule took effect.
 
-The most reusable knowledge often includes:
+## Agree on who can resolve a conflict
 
-- Business definitions
-- Metric logic
-- Policy rules
-- Process steps
-- Decision history
-- Examples and exceptions
-- Source references
-- Ownership and refresh cadence
+The assistant needs enough information to identify the source, the market it covers, who owns it and when it applies. A link to the original clause gives the person handling the call a way to check the answer.
 
-When these elements are structured, AI workflows can retrieve and apply them more reliably.
+What if two current policies disagree? My preference is to show the conflicting clauses and hand the case to a named owner. The customer should never have to reconcile two versions of a company’s own rules.
 
-## Review and refresh
+## Keep the history useful
 
-Knowledge decays. Policies change, metrics evolve, and business processes move. A knowledge system needs review workflows, ownership, and update signals. Otherwise, AI systems may confidently use outdated context.
+Each time the owner changes a rule, I’d ask for one example that changes and one that stays the same. Add both to the release tests. Over time those examples become a practical record of what each policy change meant for customers.
 
-## Practical pattern
-
-Separate stable knowledge from temporary context. Stable knowledge includes definitions and policies. Temporary context includes current case details, user intent, and workflow state. Both matter, but they should be managed differently.
-
-## The payoff
-
-When knowledge becomes infrastructure, AI work becomes less dependent on individual memory and more grounded in shared understanding. Teams can reuse what they know, improve it over time, and build AI workflows that are easier to trust.
+[Try the two purchase dates in KnowledgeFlow](/frameworks/knowledgeflow).

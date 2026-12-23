@@ -5,7 +5,7 @@ import { MDXRemote } from 'next-mdx-remote/rsc';
 import remarkGfm from 'remark-gfm';
 import rehypePrettyCode from 'rehype-pretty-code';
 import { TagList } from '@/components/cards';
-import { HomeBack } from '@/components/home-back';
+import { HomeBack, ReadingEnd } from '@/components/home-back';
 import { mdxComponents } from '@/components/mdx-components';
 import { PageBanner } from '@/components/page-banner';
 import { getCollection, getItem } from '@/lib/content';
@@ -62,6 +62,7 @@ export default async function InsightPage({ params }: { params: Promise<{ slug: 
         <div className="prose prose-ink max-w-prose dark:prose-invert prose-headings:tracking-tight prose-a:text-ink-950 dark:prose-a:text-white">
           <MDXRemote source={item.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }} />
         </div>
+        <ReadingEnd section="writing" />
       </article>
     </>
   );

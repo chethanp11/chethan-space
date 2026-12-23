@@ -1,20 +1,34 @@
 ---
 title: Context Quality Score
-summary: A small experiment for checking retrieved evidence before asking a model to answer.
-tags: [Retrieval, Evaluation]
+summary: Decide whether a monthly report has enough evidence to support a comparison before it reaches a leadership meeting.
+date: '2026-12-23'
+tags: [Retrieval, Evaluation, Analytics]
 category: Context engineering
-status: Experiment
+status: Evaluation guide
 ---
 
-## Score one question at a time
+A sales director sees 310 orders in March and 230 in April. Before asking the team to explain a drop in demand, what should the director check?
 
-Choose a question with a known answer. Collect the passages the retriever returns and award one point for each check the set passes.
+The April file ends on the 23rd. Dividing the difference by March’s total gives a decline of about 26%. That calculation compares 31 days with 23. The arithmetic is fine and the comparison is misleading.
 
-- **Relevance.** Does a passage address the exact question?
-- **Authority.** Can a reader identify who maintains the source?
-- **Freshness.** Does the material apply to the requested date?
-- **Coverage.** Does the evidence support every part of the answer?
+## Test the evidence
 
-## Test the limits
+The example uses fictional order data. Turn on coverage to simulate receiving the missing days. Then remove authority. Both incomplete cases score three out of four, but each needs a different fix.
 
-Replace the current document with a superseded version and repeat the exercise. Three points out of four can still produce the wrong answer. I use the failed check to decide what to fix. The total alone cannot tell me whether an answer is safe to use.
+<ContextDemo />
+
+## What should the agent say?
+
+Suppose the team recorded ten orders every day. With the original file, a useful answer would be “Both months recorded 230 orders in their first 23 days. April is missing seven days, so I can’t compare full months yet.”
+
+Restore the last seven days. April now has 300 orders, about 3.2% fewer than March. The daily rate is still ten. A change in monthly totals tells us little about demand without the calendar.
+
+## What this score measures
+
+I use one point per check to make omissions visible. The score records a reviewer’s assessment of the evidence. It cannot estimate the probability that the answer is correct. For this question all four checks are required before comparing complete months.
+
+## How I’d evaluate the checklist
+
+Create paired test cases by removing one piece of evidence at a time. Before running the agent, write down which comparisons are still valid. Count how often the agent makes an unsupported comparison and how often it refuses a valid one. Keep both counts visible so that a system which always refuses cannot appear to perform well.
+
+[Read the full reporting agent test](/insights/testing-an-agent-with-missing-data).

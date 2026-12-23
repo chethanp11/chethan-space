@@ -5,7 +5,7 @@ import remarkGfm from 'remark-gfm';
 import type { ContentItem } from '@/lib/content';
 import { formatDate } from '@/lib/format';
 import { TagList, RepositoryLink } from './cards';
-import { HomeBack } from './home-back';
+import { HomeBack, ReadingEnd } from './home-back';
 import { mdxComponents } from './mdx-components';
 import { PageBanner } from './page-banner';
 
@@ -35,6 +35,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }}
           />
         </div>
+        <ReadingEnd section="projects" />
       </article>
     </>
   );

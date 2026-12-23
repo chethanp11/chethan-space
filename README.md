@@ -82,16 +82,12 @@ For a public project, set `repository` to its GitHub repository name under the c
 
 ## Site configuration
 
-Edit `lib/site.ts` for name, canonical URL, social links, and email.
+Edit `lib/site.ts` for name, canonical URL, and social links.
 
 ## Deployment
 
 Deploy to Vercel. Set `NEXT_PUBLIC_SITE_URL` to the production URL for canonical links and sitemap output.
 
-Workshop submissions use `data/workshop-interest.json` during local development. For Vercel or another serverless deployment, set `WORKSHOP_INTEREST_WEBHOOK_URL` to a private HTTPS endpoint backed by durable storage. The webhook receives the validated submission record as JSON. If the variable is missing on Vercel at build time, the page offers an email link. Without storage the API returns `503` rather than reporting a submission that was not persisted.
+The free workshop uses a same-origin form. Submissions go to a configured private HTTPS webhook (`WORKSHOP_INTEREST_WEBHOOK_URL`) or a connected private Vercel Blob store under `workshop-interest/<uuid>.json`. Keep this store private and use production-only access. The API returns 503 if storage is unavailable. There is no public read route. Local development without credentials uses the ignored `data/workshop-interest.json`.
 
-```bash
-npm run build
-```
-
-The repository includes `vercel.json` with the Next.js framework setting.
+AppFlow, KnowledgeFlow and Context Quality Score use interactive MDX components. The examples run locally in the browser with fictional inputs. The decision rules in `lib/experiments.ts` have deterministic tests.

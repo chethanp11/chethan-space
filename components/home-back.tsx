@@ -13,3 +13,12 @@ export function HomeBack({ href = '/', label = 'Back to Home' }: { href?: string
     </div>
   );
 }
+
+export function ReadingEnd({ section }: { section: 'projects' | 'writing' }) {
+  return (
+    <nav aria-label="After reading" className="mt-10 flex max-w-prose flex-wrap justify-between gap-2 border-t border-ink-200 pt-5">
+      <Link className="more" href="/">← Back to home</Link>
+      <Link className="more" href={`/#${section}`}>More {section} →</Link>
+    </nav>
+  );
+}

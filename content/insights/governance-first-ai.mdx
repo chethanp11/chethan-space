@@ -1,44 +1,31 @@
 ---
-title: Governance-First AI Is an Architecture Choice
-summary: Responsible enterprise AI is not only a policy layer. It is a set of execution constraints designed into the system architecture.
+title: What should an AI agent be allowed to do?
+summary: Drafting a message and sending it carry different consequences. A design review should make the boundary explicit.
 date: '2026-02-01'
 tags: [Governance, Enterprise AI, Architecture]
 category: Governance
 featured: true
 featureImage: /images/insights/governance-first-ai-architecture.png
-readingTime: 5 min read
 ---
 
-Enterprise AI governance becomes useful when it shapes how work actually happens. Policies are necessary, but they are not enough. If governance exists only in documentation, it will be bypassed under delivery pressure.
+A team gives an assistant access to a shared mailbox so it can prepare customer replies. During a design review, I’d ask a simple question. Can it send one?
 
-## Governance belongs in the workflow
+The answer should be visible in the tools the application makes available. An instruction in a prompt is a poor place to put the entire responsibility for a consequential action.
 
-A governance-first system answers important questions before output reaches production:
+## Start with a narrow task
 
-- What context was used?
-- Which tools were called?
-- Which policy gates applied?
-- Who reviewed or approved the result?
-- How will quality be measured after release?
+For a drafting assistant, give it access to the specific conversation and approved reference material it needs. Return the proposed reply to a reviewer. If the work ends there, the assistant has no reason to call a sending tool.
 
-These questions should not require forensic investigation. The system should capture them as part of normal execution.
+If the team later wants to automate sending, treat that as a separate decision. Who can approve the recipients? What happens if an attachment changes? How will the team know whether delivery succeeded?
 
-## Architecture implication
+## Test the boundary
 
-Governance should be represented as runtime behavior: typed inputs, scoped permissions, source attribution, approval states, trace logs, evaluations, exception handling, and rollback paths. This is an architectural choice, not only a compliance requirement.
+Try a request from someone who can draft but cannot send. Try an approved message with a newly added recipient. Then interrupt the connection just after sending.
 
-<Callout title="Enterprise realism">
-Governance that slows every workflow without improving trust will be resisted. Governance that is designed into the workflow can improve speed and confidence at the same time.
-</Callout>
+For each case, agree in advance on the allowed outcome. Check what actually happened in the receiving system as well as what the assistant said happened.
 
-## A practical starting point
+## Make the evidence easy to find
 
-Start with one critical workflow. Add traceability, source attribution, review states, and output quality checks. Then generalize the pattern into reusable capabilities. This allows governance to scale through design rather than manual review alone.
+A reviewer investigating a disputed message needs to know which version was approved, who approved it and whether the service accepted it. Retain the minimum evidence needed to answer those questions, with access limited to the people responsible for review.
 
-## What good looks like
-
-A strong AI workflow should make accountability visible. Users should know what the system did, what evidence it used, what it is uncertain about, and when a human decision is required. Leaders should be able to monitor quality and risk over time.
-
-## The outcome
-
-Governance-first AI does not mean saying no to innovation. It means building systems that are safe enough, transparent enough, and measurable enough to be adopted in serious enterprise work.
+[Try the approval and recovery decisions in AppFlow](/frameworks/appflow).

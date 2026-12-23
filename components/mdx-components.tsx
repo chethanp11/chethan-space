@@ -1,3 +1,4 @@
+import { AppFlowDemo, KnowledgeDemo, ContextDemo } from './experiments';
 import type { ComponentProps } from 'react';
 
 export function Callout({ title, children }: { title?: string; children: React.ReactNode }) {
@@ -10,8 +11,8 @@ export function Callout({ title, children }: { title?: string; children: React.R
 }
 
 export const mdxComponents = {
-  Callout,
-  a: (props: ComponentProps<'a'>) => <a className="rounded px-1 transition hover:bg-brand-sky hover:text-brand-navy" target="_blank" rel="noopener noreferrer" {...props} />,
+  Callout, AppFlowDemo, KnowledgeDemo, ContextDemo,
+  a: (props: ComponentProps<'a'>) => <a className="rounded px-1 transition hover:bg-brand-sky hover:text-brand-navy" {...(props.href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props} />,
   h2: (props: ComponentProps<'h2'>) => <h2 className="scroll-mt-24" {...props} />,
   h3: (props: ComponentProps<'h3'>) => <h3 className="scroll-mt-24" {...props} />
 };

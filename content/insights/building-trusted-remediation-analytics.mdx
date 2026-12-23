@@ -1,43 +1,30 @@
 ---
-title: Building Trusted Remediation Analytics
-summary: Remediation analytics depends on data quality, clear ownership, measurement discipline, and decision-ready interpretation.
+title: When does a team get to call an issue resolved?
+summary: A completed task and a verified fix tell different stories. A useful progress report makes room for both.
 date: '2026-01-08'
 tags: [Remediation, Data Quality, Analytics]
 category: Remediation Analytics
 featureImage: /images/insights/trusted-remediation-analytics.png
-readingTime: 5 min read
 ---
 
-Remediation analytics is different from ordinary reporting. The work usually carries urgency, scrutiny, dependency across teams, and a need for disciplined evidence. The analytics must do more than describe progress. It must help the organization understand risk, prioritize action, and build confidence in completion.
+A team has corrected 95 out of 100 records. Can it tell leadership the work is 95% complete?
 
-## Trust is the first deliverable
+I’d ask two questions. How do we know there are only 100 records to correct? How many of the 95 have passed an independent check?
 
-In remediation work, stakeholders often ask the same question in different ways: can we trust this number? Trust comes from clear definitions, reconciled data, documented assumptions, and visible issue handling. If teams disagree about the metric, they will also disagree about progress.
+## Start with the population
 
-The analytics team must be able to explain the path from source to conclusion. That means lineage, business rules, data quality checks, and known limitations should be available before the question is escalated.
+Imagine a billing team fixing an incorrect delivery charge. The first query finds 100 orders. Later the team discovers that orders placed through a partner channel were missing. Another 20 orders qualify.
 
-## Separate facts, assumptions, and interpretation
+The percentage falls even though nobody undid any work. A useful report shows what entered the population, why it changed and who checked the revised count.
 
-A strong remediation analytics product separates three layers:
+## Separate work done from work verified
 
-- Facts: source data, counts, dates, statuses, and ownership
-- Assumptions: business rules, inclusion logic, exclusions, and timing
-- Interpretation: progress, risk, blockers, and recommended actions
+Of the 95 corrected records, suppose 80 passed review, ten await review and five need another correction. With the expanded population, 25 have yet to be worked on.
 
-Mixing these layers creates confusion. Separating them helps stakeholders challenge the right thing and make better decisions.
+Those four groups add up to 120. They also tell the lead where to put the next hour of effort. A single percentage hides that choice.
 
-## Operating cadence matters
+## Make the last step count
 
-Remediation analytics should support a cadence of action. Reports should help teams identify what changed, what is blocked, what needs escalation, and what decision is required. A beautiful dashboard that does not support the operating rhythm will not change outcomes.
+Before closing the issue, I’d ask someone outside the delivery team to follow a sample from the original order to the correction and the final customer outcome. Then I’d check a fresh set of orders to see whether the original problem is still occurring.
 
-## Useful delivery habits
-
-- Establish one agreed measurement frame.
-- Document data quality issues early.
-- Keep ownership visible.
-- Track exceptions and aging.
-- Tie insights to decisions and next actions.
-
-## The outcome
-
-The best remediation analytics improves the remediation itself. It gives leaders confidence, gives teams clarity, and gives governance partners evidence that progress is real and sustainable.
+That last question matters. A team can clear a backlog while the process keeps creating new cases.

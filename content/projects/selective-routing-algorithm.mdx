@@ -11,7 +11,7 @@ repository: selective-routing-algorithm
 
 ## Count the tests before adding a model
 
-Suppose an assistant has four tasks and four models. One model per task gives four combinations to test. Letting every task use every model gives sixteen. Giving only the coding task a second option gives five.
+A team wants to reduce model costs before its next release. I’d start by asking what a single prompt change will cost to retest. Suppose the assistant has four tasks and four models. One model per task gives four combinations to test. Letting every task use every model gives sixteen. Giving only the coding task a second option gives five.
 
 Those counts describe the example. A release still needs tests for the router itself and for the complete workflow.
 
@@ -24,3 +24,25 @@ At runtime the application supplies the task and difficulty. The router picks th
 ## Try a change
 
 Run the offline demo, change the assumed cost of testing, then check which tasks still justify a second route. The release planner also identifies combinations to revisit when a prompt or model changes.
+
+## Reproduce the planning exercise
+
+From a checkout of the repository, run the offline demo with Python 3.10 or later.
+
+```sh
+python -m demo.build
+```
+
+Open the file link the command prints. Start with the same task volumes and quality requirements in both configurations. Change one assumption at a time so you can tell what changed the recommendation.
+
+## A break-even example
+
+Suppose a second model adds ₹2,000 in evaluation work for a release. Each eligible request saves ₹0.20. You would need 10,000 eligible requests in that release cycle just to recover the extra testing cost.
+
+If only one in four requests qualifies, the workload needs 40,000 total requests to reach that point. A prompt change halfway through the cycle could add another round of tests.
+
+These figures are illustrative. In a real comparison I would also measure routing mistakes, retries, maintenance and latency. I would discard any option that fails the quality requirement before comparing cost.
+
+## One failure worth testing
+
+Raise the quality requirement above what either candidate can meet. The router should stop. Falling back to a cheaper, unqualified model would hide the most important failure from the caller.

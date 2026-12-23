@@ -1,44 +1,29 @@
 ---
-title: Analytics Transformation Is Platform Work
-summary: Modern analytics transformation succeeds when dashboards, metrics, data products, and workflows are designed as a coherent platform.
+title: Why two dashboards disagree about the same business
+summary: One team counts orders at checkout. Another counts them at dispatch. The first fix is a shared definition.
 date: '2025-12-18'
 tags: [Analytics Transformation, Data Products, Platform Strategy]
 category: Analytics Transformation
 featured: true
 featureImage: /images/insights/analytics-platform-work.png
-readingTime: 5 min read
 ---
 
-Analytics transformation is often framed as dashboard modernization. That framing is too small. A dashboard can display a number, but a platform helps people trust the number, understand the definition, know the owner, interpret the movement, and take action.
+Two teams bring different order totals to the same meeting. Both queries run correctly. One team counts orders when a customer checks out. The other waits until the warehouse ships them.
 
-## The real system behind analytics
+Moving both charts to a new platform would preserve the disagreement.
 
-A mature analytics environment includes metric definitions, semantic models, data ownership, reporting workflows, decision rituals, quality checks, access controls, and governance. When these parts are disconnected, teams spend more time reconciling than deciding.
+## Ask what the number is for
 
-The visible report is only the last mile. The real transformation happens in the layers underneath: source quality, common definitions, reusable data products, business rules, and operating cadence.
+The first total helps a sales team understand demand. The second helps an operations team plan fulfilment. Both are useful. Calling them both “orders” makes a perfectly reasonable difference look like a data error.
 
-## Why platform thinking matters
+I’d give each measure a clear name, an owner and a short definition. Then I’d ask both teams to work through one order placed late on Friday and dispatched on Monday. Which week gets the order?
 
-Platform thinking asks which capabilities should be reusable instead of rebuilt for every request. It also asks which definitions are authoritative and which workflows create measurable decision value.
+## Keep the example with the definition
 
-A platform approach helps avoid the common pattern where every team builds its own version of the truth. That pattern may feel fast locally, but it creates enterprise drag: duplicated logic, inconsistent metrics, unclear ownership, and low trust.
+Write down the expected result for a cancellation, a delayed dispatch and a partial shipment. Run those examples whenever the underlying logic changes. They are usually easier for business owners to review than a long query.
 
-## What belongs in the platform
+## Bring the definition into the conversation
 
-An analytics platform does not have to mean one large system. It can be a set of disciplined capabilities:
+When a manager asks an AI assistant for last week’s orders, the assistant should explain which measure it used. If the choice changes the decision and the question gives no clue, it should ask.
 
-- Governed metric definitions
-- Trusted data products
-- Reusable transformation logic
-- Quality checks and exception handling
-- Decision-ready reporting patterns
-- Documentation and lineage
-- Feedback loops from business users
-
-## Transformation is also behavioral
-
-Analytics transformation requires changes in how teams request, build, review, and use information. Stakeholders need to move from asking for more reports to clarifying decisions. Analytics teams need to move from one-off delivery to reusable assets. Leaders need to reward trust, adoption, and business impact rather than report volume.
-
-## The outcome
-
-The goal is not more dashboards. The goal is a decision system that is faster, clearer, and more trusted. When analytics is treated as platform work, every new use case can build on stronger foundations instead of starting from scratch.
+I would judge the platform by how easily a new report, dashboard or assistant can reuse that same definition and pass those same examples.

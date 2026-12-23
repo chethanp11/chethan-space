@@ -3,9 +3,10 @@ import { siteConfig } from '@/lib/site';
 import { Icon } from './icons';
 
 const career = [
-  ['2026 – Present', siteConfig.title, 'Senior Vice President at Citi', 'I bring an analytics background to AI engineering. My focus is how to evaluate an agent’s work and make the evidence behind an answer easy to check.'],
+  ['2026 – Present', siteConfig.title, 'Senior Vice President at Citi', 'I work on how teams can use AI agents in analytics and reporting. I focus on how people check the evidence, catch errors and decide when to step in.'],
+  ['Jan 2025 – Dec 2026', 'AI Transformation Workgroup', 'Contributor', 'I helped teams choose where to use AI, decide which steps still needed human review and agree on what a better outcome would look like.'],
   ['2021 – 2026', 'Analytics leadership', 'Citi', 'I led analytics teams and learned how much depends on agreeing what a metric means before anyone starts building a report.'],
-  ['2018 – 2021', 'Model validation', 'Citi', 'Reviewing models taught me to look for the cases where a good average hides a costly mistake.'],
+  ['2018 – 2021', 'Model validation', 'Citi', 'I reviewed how models performed across different groups and how clearly teams could explain their decisions.'],
   ['2012 – 2018', 'Analytics delivery', 'Tata Consultancy Services', 'I brought analysts and engineers together to build software for financial risk analysis.'],
   ['Early career', 'Customer analytics', 'HSBC and Target', 'I started with forecasting, customer segmentation and the challenge of explaining a model to the person making a decision.']
 ];
@@ -39,8 +40,8 @@ export function Interests() {
       <article>
         <Icon name="education" />
         <h3>Mentoring young builders</h3>
-        <p>My favourite part of teaching is watching a young builder find a bug and explain the fix. In my ten-week workshop, learners use AI to turn their own idea into a working demo.</p>
-        <Link className="more" href="/workshop-interest">Explore the workshop →</Link>
+        <p>My favourite part of teaching is watching a young builder find a bug and explain the fix. In my free 10-week workshop, learners use AI to turn their own idea into a working demo.</p>
+        <Link className="more" href="/workshop-interest">Free 10-week workshop →</Link>
       </article>
     </div>
   );

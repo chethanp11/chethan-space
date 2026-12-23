@@ -1,3 +1,4 @@
+import { put } from '@vercel/blob';
 import fs from 'fs/promises';
 import path from 'path';
 import type { WorkshopInterestInput } from './workshop-validation';
@@ -57,6 +58,12 @@ export async function saveWorkshopSubmission(submission: WorkshopInterestInput) 
   const webhookUrl = process.env.WORKSHOP_INTEREST_WEBHOOK_URL;
   if (webhookUrl) {
     await saveToWebhook(record, webhookUrl);
+  } else if (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) {
+    await put(`workshop-interest/${record.id}.json`, JSON.stringify(record), {
+      access: 'private',
+      contentType: 'application/json',
+      addRandomSuffix: false
+    });
   } else if (process.env.VERCEL) {
     throw new Error('Workshop submission storage is not configured.');
   } else {

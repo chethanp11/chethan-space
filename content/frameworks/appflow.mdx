@@ -1,18 +1,41 @@
 ---
 title: AppFlow
-summary: A four-step review for deciding when an agent can act and when it should ask for help.
-tags: [Agents, Human review]
+summary: Decide when an agent can act, when a person needs to approve a change and what to do if a system stops responding.
+date: '2026-12-23'
+tags: [Agents, Human review, Reliability]
 category: Workflow design
-status: Checklist
+status: Decision guide
 ---
 
-## Walk through one action
+A team asks an AI assistant to send a release briefing. The connection drops and the screen says “Try again”. Did the invitation go out?
 
-Imagine an assistant that helps arrange a meeting. Drafting an invitation and sending it have different consequences. I review them separately.
+With a calendar invite, the cost of guessing wrong might be a few confused colleagues. With a customer notification, the same mistake could reach thousands of people.
 
-1. **Request.** What did the person actually ask for? Finding a time gives the agent permission to suggest a slot.
-2. **Evidence.** Are the calendars current? If one is unavailable, mark the suggestion as tentative.
-3. **Approval.** Show the attendees, time zone and message before asking to send the invitation.
-4. **Receipt.** Check the calendar response. If it times out, check whether the event exists before trying again.
+I use **AppFlow** to review actions like this with a team. Before giving an agent a tool, I want to know how it will recover if it loses the result.
 
-A useful test is to interrupt the workflow after each step. Can the next person tell what happened and safely resume?
+## Try the decision
+
+The organiser wants to invite two people for Tuesday at 3 pm IST. Approve the draft, then change the calendar response to a timeout. This simulation runs in your browser and never contacts a calendar.
+
+<AppFlowDemo />
+
+## Four questions for a design review
+
+1. **Request.** Did the organiser ask for a free slot, a draft or a sent invite? “Find a time” ends with a suggestion.
+2. **Evidence.** Can the assistant see both calendars? Record when it checked. A slot can disappear while the draft waits for approval.
+3. **Approval.** Tie the decision to a specific time, time zone, guest list and message. Changing a guest after approval should reopen review.
+4. **Receipt.** Store the request ID before sending. Save the calendar’s event ID when it arrives. A timeout leaves the outcome unknown.
+
+## How I’d test recovery
+
+Give a fake calendar two behaviours. In one run, save the event and drop the response. In another, drop the request before it reaches the calendar. The assistant sees the same timeout in both runs.
+
+On restart, look up the original request ID. If the calendar returns the event, finish without resending. If the service can guarantee duplicate protection, a retry can reuse the same key. If it cannot confirm the outcome or prevent duplicates, pause for manual reconciliation.
+
+The test passes when there is one event and one matching receipt, or when the unresolved request is clearly flagged for review. A friendly “Done” message proves very little.
+
+## Apply it to a different tool
+
+Choose an action such as publishing a report. Write down the exact version being approved, who may approve it, what proves publication and how you would check whether a second click is safe. Then interrupt the workflow at each step.
+
+[Read how I design the human review step](/insights/human-in-the-loop-for-enterprise-ai).

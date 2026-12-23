@@ -1,45 +1,30 @@
 ---
-title: AML Analytics Needs Explainability Before Scale
-summary: Anti-money-laundering analytics succeeds when detection, investigation, governance, and operational review remain explainable.
+title: Can a reviewer explain why an alert appeared?
+summary: A useful review starts with the evidence available at the time of the decision and a clear account of what remains uncertain.
 date: '2025-12-05'
 tags: [AML, Financial Crimes, Explainability]
 category: Financial Crimes
 featureImage: /images/insights/aml-explainability.png
-readingTime: 5 min read
 ---
 
-AML analytics is not just a modeling problem. It is an accountable operating system where scenarios, thresholds, customer context, transaction patterns, alerts, investigations, and regulatory expectations must connect. Scale is important, but scale without explainability can create operational risk instead of reducing it.
+Imagine reviewing an alert several months after it was raised. A customer record has changed, a data correction has arrived and the analytical model has been updated. Running today’s process may give a different answer.
 
-## Why explainability matters
+The question I’d ask is what the reviewer could reasonably have known at the time.
 
-In AML, the user of analytics is not only a data scientist. Investigators, model validators, compliance teams, audit teams, and regulators all need to understand how a signal was produced. They need to know what data contributed, what logic was applied, why a threshold changed, and whether the output can be defended.
+## Keep the decision understandable
 
-A model or scenario that cannot be explained creates downstream friction. Investigators may not trust the alert. Validators may challenge the assumptions. Governance teams may struggle to approve change. Business teams may see volume changes without understanding risk impact.
+In anti-money-laundering analytics, a signal directs attention to something that may need review. It is not a finding about a person. A clear explanation should help an authorised reviewer distinguish the observed facts from the interpretation and the open questions.
 
-## What should be visible
+I would want the reviewer to be able to trace the source records, the date of the assessment and the version of the method used. Access to the underlying information should stay with the people who need it for that review.
 
-Explainable AML analytics should make several elements visible:
+## Test the explanation with a second reader
 
-- Source data and lineage
-- Scenario intent and risk typology
-- Feature or rule contribution
-- Threshold rationale
-- Historical performance trends
-- Investigator feedback
-- Known limitations and compensating controls
+Give another qualified reviewer the same evidence and ask them to explain the reason for the alert in their own words. Where do the accounts differ? Did one reader have to infer something that should have been explicit?
 
-The goal is not to expose every technical detail to every user. The goal is to provide the right level of explanation for each decision point.
+Disagreement can reveal a missing definition, an incomplete record or wording that sounds more certain than the evidence allows.
 
-## Governance and operations are connected
+## Where a language model fits
 
-AML analytics works best when governance is embedded in the operating rhythm. Scenario tuning, model validation, data quality checks, alert productivity, and investigation outcomes should not live in disconnected artifacts. They should inform each other.
+An assistant can help summarise the available material. I’d ask it to point back to each source and flag gaps. A reviewer still needs to check the summary against the original records and own the decision.
 
-For example, investigator feedback should shape future tuning. Data quality issues should be linked to alert reliability. Validation findings should influence change priorities. Governance should improve the system, not simply approve or reject it.
-
-## Better design pattern
-
-A practical AML analytics design keeps detection logic, evidence, review, and measurement connected. It treats explainability as part of delivery. It also recognizes that AML is a human-machine workflow: analytics focuses attention, but accountable professionals make decisions.
-
-## The practical goal
-
-The goal is not maximum alert volume or maximum automation. The goal is trusted detection that improves risk coverage, reduces noise, supports investigation quality, and stands up to review. In financial crimes analytics, explainability is not a nice-to-have. It is the foundation for scale.
+The most useful explanation is one that a second person can examine, question and correct.

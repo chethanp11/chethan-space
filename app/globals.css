@@ -147,3 +147,45 @@ input, textarea, select { min-width: 0; max-width: 100%; }
 @media (max-width: 365px) {
   .actions .action { padding-inline: 9px; font-size: .82rem; gap: 4px; }
 }
+
+.home-link {
+  margin-left: auto;
+  margin-right: clamp(16px, 3vw, 32px);
+  padding-block: 11px;
+  font-size: .925rem;
+  font-weight: 750;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.home-link:hover { text-decoration: underline; }
+@media (max-width: 370px) {
+  .brand:has(+ .home-link) span { display: none; }
+  .home-link { margin-left: 16px; margin-right: auto; }
+}
+.experiment {
+  margin: 28px 0;
+  border: 1px solid #c5d6f7;
+  border-radius: 16px;
+  padding: clamp(16px, 3vw, 28px);
+  background: var(--tint);
+  font-family: 'Manrope Variable', sans-serif;
+  color: var(--ink);
+  font-size: 1rem;
+}
+.experiment h3 { margin: 10px 0 18px; }
+.experiment label { display: block; font-weight: 700; }
+.experiment select {
+  display: block;
+  width: 100%;
+  margin: 6px 0 14px;
+  padding: 10px;
+  border: 1px solid #b7c9ea;
+  border-radius: 8px;
+  background: white;
+  font-weight: 500;
+}
+.experiment .toggle { display: flex; gap: 12px; align-items: flex-start; padding-block: 10px; cursor: pointer; font-weight: 500; }
+.toggle input { width: 19px; height: 19px; flex: none; margin-top: 4px; accent-color: var(--blue); }
+.verdict { margin-top: 12px; padding: 15px 18px; border-left: 3px solid var(--blue); background: white; border-radius: 0 8px 8px 0; }
+.verdict strong { color: var(--blue); font-size: 1.08rem; }
+.verdict p { margin-top: 4px; line-height: 1.6; }

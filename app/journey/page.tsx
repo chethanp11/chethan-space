@@ -9,7 +9,7 @@ export default function JourneyPage() {
   return (
     <>
       <HomeBack />
-      <PageBanner tone="journey" eyebrow="Professional journey" title="From analytics to AI engineering" />
+      <PageBanner tone="journey" eyebrow="Engineer and thought leader" title="From analytics to AI engineering" />
       <section className="wrap band"><Timeline /></section>
       <section className="wrap band">
         <h2 id="education">Education and credentials</h2>

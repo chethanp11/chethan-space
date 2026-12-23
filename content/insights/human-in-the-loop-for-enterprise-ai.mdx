@@ -1,38 +1,34 @@
 ---
-title: Human-in-the-Loop Is a Design Discipline
-summary: Human review works best when responsibility, review states, evidence, and escalation paths are intentionally designed.
+title: What did the reviewer actually approve?
+summary: An approval is only useful if the person can see what will happen and stop it when something changes.
 date: '2026-03-20'
 tags: [Human in the Loop, Responsible AI, Workflow]
 category: Responsible AI
 featureImage: /images/insights/human-in-the-loop-design.png
-readingTime: 5 min read
 ---
 
-Human-in-the-loop should not be a vague safety phrase. It should be a concrete workflow design. Adding a human reviewer at the end of an AI process does not automatically create accountability. The review must be structured, informed, and connected to clear decision rights.
+A manager approves a briefing for two colleagues. Before the assistant sends it, someone adds a distribution list. The screen still says “Approved”.
 
-## What good review includes
+That single word was accurate for the earlier draft. It tells us very little about the message that’s about to go out.
 
-Reviewers need context, source evidence, confidence signals, known limitations, and clear choices. They also need to know what they are accountable for approving. Are they reviewing accuracy, policy compliance, tone, business judgment, or final release? Each requires different information.
+## Make the decision specific
 
-## Design questions
+When I review a workflow, I ask someone to complete this sentence.
 
-A useful human-in-the-loop workflow answers:
+> I’m approving this version of the message for these recipients, with these attachments, to be sent at this time.
 
-- What can the system do automatically?
-- What requires human judgment?
-- What evidence must be shown?
-- What are the reviewer choices?
-- When should work be escalated?
-- How are review decisions logged?
+If the team can’t finish the sentence, we probably need to clarify the decision before building an approval screen.
 
-## Avoid false control
+## Show what changed
 
-Human review can become a false control if the reviewer lacks time, context, or authority. In that case, the workflow creates the appearance of governance without real oversight. Good design reduces cognitive burden and highlights what matters most.
+A reviewer returning to a long document shouldn’t have to compare two versions from memory. Show the changed lines, new recipients and any figures that moved. Keep a link to the evidence behind the figures.
 
-## Review states matter
+I’d agree with the owner which changes require fresh approval. Adding a recipient changes who receives the information. Fixing punctuation usually carries a different risk. The system should apply that distinction consistently.
 
-Simple states such as draft, reviewed, approved, rejected, escalated, and archived can make accountability visible. They also help teams learn from review patterns. If many outputs are rejected for the same reason, the system should improve.
+## Give reviewers a way to disagree
 
-## The outcome
+Alongside approval, offer a way to return the draft with a reason, request missing evidence or stop the action. A person who can only click “Continue” has little authority over the result.
 
-Human review adds value when it is intentional. It should improve quality, preserve accountability, and create feedback loops. In enterprise AI, the goal is not to replace judgment. The goal is to focus human judgment where it matters most.
+I’d test the design by making a change after approval and checking that the previous decision cannot authorise the revised audience. Then I’d interrupt the send itself. Can the reviewer tell whether anything went out?
+
+[Walk through the failure and recovery steps in AppFlow](/frameworks/appflow).

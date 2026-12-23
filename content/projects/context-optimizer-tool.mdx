@@ -1,6 +1,6 @@
 ---
 title: Context Optimizer Tool
-summary: Convert repetitive JSON records to a compact text format just before a model call. Keep the original data and APIs intact.
+summary: Test whether a more compact data format reduces the cost of model calls while preserving the accuracy of answers.
 date: '2026-12-22'
 tags: [Python, JSON, TOON]
 category: Context engineering
@@ -11,7 +11,7 @@ repository: context-optimizer-tool
 
 ## Where the conversion belongs
 
-A JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
+When a reporting team sends thousands of rows to a model, a JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
 
 ## A tiny example
 
@@ -26,3 +26,29 @@ regions[2]{region,orders}:
 ## What to measure
 
 Run the same question with both versions of the table. Count the tokens in each complete prompt using the target model’s tokenizer. Then compare the answers, especially for missing values and nested records. A shorter prompt is useful only if the model still reads the data correctly.
+
+## Reproduce the conversion
+
+From a checkout of the GitHub project, use Python 3.10 or later.
+
+```sh
+python -m pip install .
+context-optimizer examples/context.json
+```
+
+For the exact two rows above, try this in Python after installing the package.
+
+```python
+from context_optimizer_tool import json_to_toon
+
+rows = '{"regions":[{"region":"South","orders":120},{"region":"West","orders":94}]}'
+print(json_to_toon(rows))
+```
+
+## Give both prompts the same test
+
+Ask which region has more orders and by how many. The expected answer is South by 26. Next, remove the West order count and ask again. The model should flag the missing value. Treating it as zero would make the comparison wrong.
+
+I would record the model version, the full input token count and the answer for each run. A difference on this tiny table is a reason to investigate further. It cannot establish savings for another dataset.
+
+[Check the quality of the input evidence](/lab/context-quality-score).

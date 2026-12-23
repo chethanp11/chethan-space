@@ -8,14 +8,14 @@ import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
   'Projects',
-  'Selected projects, frameworks, systems, and experiments from Chethan Puttegowda.',
+  'Engineering tools and decision guides for teams building enterprise AI.',
   '/projects'
 );
 
 const projectSections = [
   { href: '#systems', label: 'Systems' },
   { href: '#frameworks', label: 'Frameworks' },
-  { href: '#lab', label: 'Lab' }
+  { href: '#lab', label: 'Evaluations' }
 ];
 
 export default function ProjectsPage() {
@@ -27,8 +27,8 @@ export default function ProjectsPage() {
     <PageBanner
       tone="projects"
       eyebrow="Projects"
-      title="Independent projects"
-      description="Python tools for agent memory, model routing and context, with source code and examples on GitHub."
+      title="Enterprise AI in practice"
+      description="How much should an agent remember? When does a second model justify the extra testing? These tools and guides help teams work through those decisions."
     >
       <div className="flex flex-wrap gap-2">
         {projectSections.map((section) => (
@@ -50,15 +50,15 @@ export default function ProjectsPage() {
     <section id="frameworks" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Frameworks</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Review checklists</h2>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Decision guides</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">{frameworks.map((item) => <ContentCard key={item.slug} item={item} href={`/frameworks/${item.slug}`} />)}</div>
     </section>
 
     <section id="lab" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Lab</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Experiments</h2>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Evaluations</p>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Evidence review</h2>
       </div>
       <div className="grid gap-5 md:grid-cols-2">{lab.map((item) => <ContentCard key={item.slug} item={item} href={`/lab/${item.slug}`} />)}</div>
     </section>
