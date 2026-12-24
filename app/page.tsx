@@ -1,9 +1,12 @@
+import { Perspectives } from '@/components/perspectives';
+import { Video } from '@/components/video';
+import { videos, type VideoKey } from '@/lib/videos';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ContentCard, ReadingList } from '@/components/cards';
+import { ContentCard } from '@/components/cards';
 import { Frameworks } from '@/components/frameworks';
 import { Icon } from '@/components/icons';
-import { Timeline, Interests } from '@/components/profile';
+import { Education, Timeline, Interests } from '@/components/profile';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
 
@@ -23,19 +26,21 @@ export default function HomePage() {
             sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, 408px" priority />
         </div>
         <div className="hero-copy">
-          <p>I lead AI engineering for analytics and reporting. I’m interested in enterprise AI, with a focus on AI safety and evaluations.</p>
+          <p>I help teams decide where AI is useful and how to tell if it’s working. I write about enterprise AI, safety and evaluations, and share the engineering tools I build along the way.</p>
           <div className="actions">
-            <a className="action primary" href="#projects">View projects <Icon name="arrow" className="h-5 w-5 rotate-90" /></a>
-            <a className="action" href={siteConfig.links.linkedin}><Icon name="linkedin" /> LinkedIn <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
+            <a className="action primary" href="#writing">Read my writing <Icon name="arrow" className="h-5 w-5 rotate-90" /></a>
+            <a className="action" href="#projects">Explore tools</a>
           </div>
         </div>
       </section>
 
-      <section id="projects" className="tint">
+      <Perspectives />
+
+      <section id="projects">
         <div className="wrap band">
           <div className="heading">
             <div><p className="kicker">Enterprise AI</p><h2>Engineering tools</h2></div>
-            <Link className="more" href="/projects">All projects →</Link>
+            <Link className="more" href="/projects">Browse tools →</Link>
           </div>
           <div className="grid gap-5 lg:grid-cols-3">
             {projects.map(item => <ContentCard key={item.slug} item={item} href={`/projects/${item.slug}`} />)}
@@ -43,32 +48,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      <Frameworks />
+      <div className="tint"><Frameworks /></div>
 
-      <section id="writing" className="tint" aria-labelledby="perspectives">
-        <div className="wrap band">
-          <div className="heading">
-            <div>
-              <p className="kicker">Writing</p>
-              <h2 id="perspectives">{siteConfig.writingHeading}</h2>
-            </div>
-            <Link className="more" href="/insights">Search all writing →</Link>
-          </div>
-          <ReadingList items={getCollectionMeta('insights')} />
+      <section id="videos" className="wrap band" aria-labelledby="videos-heading">
+        <div className="heading">
+          <div><p className="kicker">Videos</p><h2 id="videos-heading">AI concepts explained</h2></div>
+          <a className="more" href={siteConfig.links.youtube}>YouTube channel <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
+        </div>
+        <div className="film-grid">
+          {(Object.keys(videos) as VideoKey[]).map(topic => <Video key={topic} topic={topic} listing />)}
         </div>
       </section>
 
-      <section id="journey">
+      <section id="journey" className="tint">
         <div className="wrap band career">
           <div>
             <p className="kicker">Engineer and thought leader</p>
             <h2>{siteConfig.careerHeading}</h2>
-            <p className="mt-5 text-ink-700">A question I keep coming back to is who will spot a mistake before it reaches a customer. It shapes how I design AI systems, test them and think about leadership.</p>
-            <Link className="more mt-4" href="/journey#education">Education and credentials →</Link>
+            <p className="mt-5 text-ink-700">Working in model validation taught me to ask where a model fails. Leading teams added a second question. Who can spot the failure and do something about it?</p>
+            <Link className="more mt-4" href="/journey">Career and credentials →</Link>
           </div>
           <Timeline />
         </div>
       </section>
+      <Education />
       <section className="tint" id="beyond">
         <div className="wrap band">
           <p className="kicker">Beyond work</p>

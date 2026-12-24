@@ -9,7 +9,7 @@ export function Frameworks() {
       <div className="heading">
         <div>
           <p className="kicker">Frameworks</p>
-          <h2 id="guides-heading">Implementation guides</h2>
+          <h2 id="guides-heading">Designing AI workflows</h2>
         </div>
       </div>
       <div className="grid gap-5 lg:grid-cols-3">

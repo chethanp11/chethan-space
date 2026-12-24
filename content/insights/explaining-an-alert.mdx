@@ -1,0 +1,31 @@
+---
+title: What triggered the temperature alert?
+summary: A useful review starts with the evidence available at the time of the decision and a clear account of what remains uncertain.
+date: '2025-12-05'
+tags: [Evaluation, Evidence, Explainability]
+category: AI safety
+---
+
+Imagine a cold store gets an alert about a change in temperature. By the time someone looks into it, a sensor has been replaced, a delayed reading has arrived and the software uses a different threshold.
+
+Running the check again today might produce a different answer. I’d start by asking what the operator could see when the alert appeared.
+
+## Keep the decision understandable
+
+A sensor reading above the threshold is a reason to inspect the cold store. The reading alone can’t tell us whether the door was left open, the cooling unit failed or the sensor was faulty.
+
+I’d keep the original readings, their arrival times and the version of the rule that produced the alert. If a technician corrects an entry later, I’d show that as a separate event.
+
+<Figure />
+
+## Test the explanation with a second reader
+
+Give another qualified reviewer the same evidence and ask them to explain the reason for the alert in their own words. Where do the accounts differ? Did one reader have to infer something that should have been explicit?
+
+Disagreement can reveal a missing definition, an incomplete record or wording that sounds more certain than the evidence allows.
+
+## Where a language model fits
+
+An assistant can help summarise the available material. I’d ask it to point back to each source and flag gaps. A reviewer still needs to check the summary against the original records and own the decision.
+
+The most useful explanation is one that a second person can examine, question and correct.

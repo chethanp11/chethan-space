@@ -2,7 +2,11 @@
 
 [Chethan Space](https://chethan-space.vercel.app) is a personal portfolio for Chethan Puttegowda, Principal AI Engineer in Bengaluru.
 
-The homepage brings projects, checklists, experiments, writing, career history, personal interests and contact links into one continuous scroll. The dedicated pages remain available for search and detail. Shared career and personal copy lives in `components/profile.tsx`. The header links to section IDs on the homepage.
+The homepage brings selected writing, engineering tools, frameworks, videos, career history, education, personal interests and contact links into one continuous scroll. The dedicated pages remain available for search and detail. Shared career and personal copy lives in `components/profile.tsx`. The header links to section IDs on the homepage.
+
+## Videos
+
+Keep the public video IDs, durations and associated article slugs in lib/videos.ts. Place a <Video topic="memory" /> block (or the matching topic) in each associated MDX article. A local poster loads first. The YouTube player loads on request, and a direct link remains available. Verify the homepage and article together when replacing a video.
 
 ## Editorial scope
 
@@ -80,7 +84,7 @@ featureImage: /images/example.png
 
 For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
 
-Publish all writing in `content/insights`. The homepage and searchable writing index show one list ordered by date, with reading times. Set `inDepth: true` on detailed articles to display a small In-depth label in the same list. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their original URLs.
+Publish all writing in `content/insights`. The homepage selects six pieces in components/perspectives.tsx. The lead chart uses the same monthly costs as the routing essay in lib/visuals.ts. The searchable index lists every article by date with reading times. Set `inDepth: true` on detailed articles to display a small In-depth label in the same list. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their original URLs.
 
 Use a unique slug across all collections. Add an entry in `lib/visuals.ts` for the banner and insert one `<Figure />` where the diagram helps explain the example. The social preview at `/share/[slug]` uses the page title, category and accent colour.
 

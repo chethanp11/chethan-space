@@ -15,7 +15,7 @@ export const metadata: Metadata = createPageMetadata(
 export default function InsightsPage() {
   return <>
     <HomeBack />
-    <PageBanner tone="writing" eyebrow="Writing" title={siteConfig.writingHeading} description="How I approach building, testing and using AI at work. The examples are fictional and the views are my own." />
+    <PageBanner tone="writing" eyebrow="Writing" title={siteConfig.writingHeading} description="How I weigh cost, quality and risk when building AI systems. The examples are fictional and the views are my own." />
     <section className="mx-auto max-w-content px-5 py-14 sm:py-16">
       <ContentIndex items={getCollectionMeta('insights')} basePath="/insights" />
     </section>

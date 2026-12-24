@@ -1,3 +1,4 @@
+import { Video } from './video';
 import { RoutingTrace } from './routing-trace';
 import { RoutingDiagram } from './routing-diagram';
 import { RoutingCosts } from './routing-costs';
@@ -15,7 +16,7 @@ export function Callout({ title, children }: { title?: string; children: React.R
 }
 
 export const mdxComponents = {
-  Callout, RoutingDiagram, RoutingTrace, RoutingCosts, OrderComparison, AppFlowDemo, KnowledgeDemo, ContextDemo,
+  Video, Callout, RoutingDiagram, RoutingTrace, RoutingCosts, OrderComparison, AppFlowDemo, KnowledgeDemo, ContextDemo,
   a: (props: ComponentProps<'a'>) => <a className="rounded px-1 transition hover:bg-brand-sky hover:text-brand-navy" {...(props.href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props} />,
   h2: (props: ComponentProps<'h2'>) => <h2 className="scroll-mt-24" {...props} />,
   h3: (props: ComponentProps<'h3'>) => <h3 className="scroll-mt-24" {...props} />

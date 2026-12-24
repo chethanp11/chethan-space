@@ -1,6 +1,6 @@
 ---
-title: When is a second AI model worth the extra work?
-summary: A cheaper model can cut the cost of each reply and still make the service more expensive. Here’s how I’d decide which requests to move.
+title: When is model routing worth the extra testing?
+summary: A cycle shop can halve the price of some AI replies. Change how often it releases updates and the savings disappear.
 date: '2026-12-23'
 tags: [Model routing, Evaluation, Engineering costs]
 category: AI engineering
@@ -14,6 +14,8 @@ My first question would be how often the shop changes its instructions.
 That sounds like an odd place to start a conversation about price. But each time the shop changes its returns policy, adds a product line or rewrites a shared prompt, somebody has to decide whether both models still give customers the right answer. The frequency of those changes can turn a good deal into a bad one.
 
 Here’s how I’d work through it. The shop, prices and volumes are fictional. All amounts are in US dollars. The arithmetic is simple enough to redo with your own numbers.
+
+<Video topic="routing" />
 
 ## Start with three messages
 
@@ -45,7 +47,7 @@ Each release also needs $300 of extra testing. For this example, that covers rer
 
 With one release the shop spends $1,500 on replies, $100 on routing and $300 on extra tests. It comes out $100 ahead. Change a shared instruction in the middle of the month and repeat the same checks, and the shop spends $2,200.
 
-The model prices didn’t move. The customer traffic didn’t move. The release schedule changed the answer.
+The only difference between those two months is how often the team needs to rerun the checks.
 
 ## Work backwards from the decision
 

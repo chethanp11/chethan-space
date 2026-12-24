@@ -19,5 +19,5 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const item = getItem('projects', slug);
   if (!item) notFound();
 
-  return <ContentDetail item={item} backHref="/projects" backLabel="Back to Projects" tone="projects" />;
+  return <ContentDetail item={item} backHref="/projects" backLabel="Back to tools" tone="projects" />;
 }

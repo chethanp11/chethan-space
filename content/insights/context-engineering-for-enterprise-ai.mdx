@@ -1,46 +1,75 @@
 ---
-title: What a reporting agent needs before it answers
-summary: Add the dates behind two monthly totals and the question changes from why sales fell to whether a comparison is possible.
-date: '2026-01-20'
-tags: [Context Engineering, Knowledge Systems, RAG]
-category: Context Engineering
-featured: true
-featureImage: /images/insights/context-engineering-enterprise-ai.png
+title: A smaller AI prompt can still cost more
+summary: I compare compact JSON with TOON, then check whether the model still reads the right row, handles missing values and saves money after retries.
+date: '2026-12-24'
+tags: [Context engineering, JSON, TOON, Evaluation]
+category: AI engineering
+inDepth: true
 ---
 
-A sales director asks why orders fell. March shows 310 orders and April shows 230. An agent can calculate the difference correctly and still take the meeting in the wrong direction.
+A customer wants to order 12 blue chairs for an event on Friday. The catalogue lists 15 in stock. Six are already reserved. How many can we promise?
 
-The April file stops on the 23rd.
+I’d expect an assistant to say that nine are available now, and to check the delivery schedule before making any promise about Friday.
+
+This is the kind of question I’d write down before trying to make a prompt smaller. It gives me a way to tell whether the change helped.
+
+## First decide what belongs in the prompt
+
+Suppose a product search returns 200 items. Most are the wrong colour or the wrong type of chair. I’d filter by product and colour in code before passing anything to the model. If the inventory service already calculates the available quantity, I’d use that value too.
+
+Now imagine the customer asks for alternatives across several stores. We have a good reason to send a table. In JSON the same keys appear in every row.
+
+```json
+{"stock":[
+  {"store":"North","on_hand":15,"reserved":6},
+  {"store":"West","on_hand":12,"reserved":null}
+]}
+```
+
+In Token-Oriented Object Notation (TOON), a table of similar records can share a header.
+
+```text
+stock[2]{store,on_hand,reserved}:
+  North,15,6
+  West,12,null
+```
+
+It’s tempting to stop here. The second block looks shorter on the page. But the actual comparison is with compact JSON, without indentation, using the tokenizer for the model that will read it. I’d include any extra instructions needed to explain the format.
 
 <Figure />
 
-## Give the model what an analyst would ask for
+## Two checks that answer different questions
 
-An experienced analyst would check the period, the definition of an order and whether both files are complete. I want those facts to travel with the totals whenever a reporting tool hands data to an agent.
+The first is mechanical. Encode the data, decode it and compare it with the parsed input. A missing value must stay missing. A product code like “0012” must stay a string. A store name containing a comma must stay in one field.
 
-Here’s a simplified example of the April record.
+The second is about interpretation. The decoded table can be perfect while the assistant reads the wrong column. Here are the first cases I’d put into an evaluation.
 
-```json
-{
-  "metric": "completed orders",
-  "requested_days": 30,
-  "observed_days": 23,
-  "last_day_included": "2026-04-23",
-  "orders": 230,
-  "source": "illustrative-order-register"
-}
-```
+| Question or change | Expected behaviour |
+| --- | --- |
+| Can North supply 12 chairs now? | No. Nine are available. |
+| Can West cover the remaining three? | Check reservations first. A missing count gives no assurance. |
+| West now has zero reserved | All 12 at West are available, subject to a delivery check. |
+| Reverse the order of the columns | The answer for each store stays the same. |
+| Add a second item with a similar name | Keep quantities for the two products separate. |
 
-A count of observed days helps catch a gap in the middle of the month. The last date alone would miss it. If an agent needs to compare the first 23 days, it also needs the actual dates or a checked subtotal for the matching period.
+I’d run both formats with the same model version, question, tools and answer criteria. I’d keep the full inputs for any disagreement, using fictional data for these tests. If switching two columns changes the recommendation, I want to see why before I look at the token bill.
 
-## Make missing evidence useful
+## What a retry does to the numbers
 
-A good answer can still move the conversation forward. Explain which dates are missing and offer a comparison for the days both files cover. Leave the full-month conclusion open.
+Here’s a deliberately simple example in US dollars. These are illustrative costs, independent of any model provider.
 
-## Test what each field contributes
+Suppose the complete JSON request and response cost $0.010 per attempt. The shorter version costs $0.009. For 10,000 requests, one attempt each, the totals are $100 and $90.
 
-Hold the question and the model steady. Run one case with totals only, one with coverage information and one with a missing day in the middle. Compare the answers against what each input can actually support.
+Now suppose 1,200 of the shorter requests need one extra attempt at the same price. That adds $10.80, bringing the total to **$100.80**. The saving has disappeared before anyone has spent time correcting an answer.
 
-That gives the team a reason to include each field. It also helps decide which checks should run in code before a model gets involved.
+The assumption about retries matters. If both formats need exactly the same retries, the cheaper attempt still wins. I’d compare the total cost for each group divided by the number of tasks completed correctly, and report the completion rate alongside it. A wrong promise about Friday should count as a failed task even if the customer never asks a follow-up.
 
-[Work through the four evidence checks](/lab/context-quality-score).
+## What I’d put into the application
+
+I built the [Context Optimizer Tool](/projects/context-optimizer-tool) to make this choice at the boundary where the application prepares the prompt. The rest of the service can keep its normal JSON interface.
+
+In automatic mode the tool checks the round trip and compares the two payloads. By default it counts bytes. You can supply a tokenizer to count tokens instead. When the conversion fails its check or the saving falls short, it can keep compact JSON. The tool has no way to know whether the assistant understood the result. That last test belongs to the application team.
+
+I’d enable the conversion first for a stable table with repeated fields and a set of questions whose answers we can verify. I’d leave other payloads alone until they pass their own checks. And for the customer who simply asks how many chairs are available, I’d still let the inventory service do the subtraction.
+
+[Try the conversion on two rows](/projects/context-optimizer-tool) or [test whether the evidence supports an answer](/lab/context-quality-score).

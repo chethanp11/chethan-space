@@ -11,7 +11,7 @@ repository: context-optimizer-tool
 
 ## Where the conversion belongs
 
-When a reporting team sends thousands of rows to a model, a JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
+When a service sends thousands of rows to a model, a JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
 
 <Figure />
 
@@ -46,6 +46,25 @@ from context_optimizer_tool import json_to_toon
 rows = '{"regions":[{"region":"South","orders":120},{"region":"West","orders":94}]}'
 print(json_to_toon(rows))
 ```
+
+## Let the tool compare both formats
+
+The default command always produces TOON. For an automatic comparison, run the same file with these options.
+
+```sh
+context-optimizer examples/context.json --format auto --stats
+```
+
+The tool checks that decoding the TOON returns the same parsed value. It keeps compact JSON on a tie or if the TOON check fails. The selected payload goes to standard output and a separate stats record goes to standard error.
+
+Check the unit before reading the saving. The default is UTF-8 bytes. To measure tokens for a model that uses the following encoding, install the optional tokenizer and name the encoding explicitly.
+
+```sh
+python -m pip install '.[tokens]'
+context-optimizer examples/context.json --format auto --encoding o200k_base --stats
+```
+
+This counts the payload. It leaves out message framing, extra instructions and the cost of a retry. [Work through the complete cost comparison](/insights/context-engineering-for-enterprise-ai).
 
 ## Give both prompts the same test
 

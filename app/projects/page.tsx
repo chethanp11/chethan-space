@@ -13,7 +13,7 @@ export const metadata: Metadata = createPageMetadata(
 );
 
 const projectSections = [
-  { href: '#systems', label: 'Systems' },
+  { href: '#systems', label: 'Tools' },
   { href: '#frameworks', label: 'Frameworks' }
 ];
 
@@ -22,7 +22,7 @@ export default function ProjectsPage() {
     <HomeBack />
     <PageBanner
       tone="projects"
-      eyebrow="Projects"
+      eyebrow="Tools and frameworks"
       title="Enterprise AI in practice"
       description="How much should an agent remember? When does a second model justify the extra testing? These tools and guides help teams work through those decisions."
     >
@@ -37,8 +37,8 @@ export default function ProjectsPage() {
 
     <section id="systems" className="scroll-mt-28 mx-auto max-w-content px-5 py-14">
       <div className="mb-8">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Systems</p>
-        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Python tools</h2>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-brand-blue dark:text-brand-sand">Enterprise AI</p>
+        <h2 className="text-3xl font-semibold tracking-tight text-brand-navy dark:text-white">Engineering tools</h2>
       </div>
       <ContentIndex items={getCollectionMeta('projects')} basePath="/projects" />
     </section>

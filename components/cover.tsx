@@ -3,6 +3,14 @@ import { ProjectArt } from './project-art';
 
 function Drawing({ symbol }: Pick<Visual, 'symbol'>) {
   switch (symbol) {
+    case 'memory':
+      return <>
+        {[56,28,0].map(offset => <g key={offset} transform={`translate(0 ${offset})`}>
+          <path d="M53 56l107-40 107 40-107 40z" fill="white"/>
+          <path d="M53 63l107 40 107-40"/>
+          <path d="M124 56l36-14 36 14-36 14z" fill="currentColor"/>
+        </g>)}
+      </>;
     case 'calendar':
       return <>
         <rect x="70" y="24" width="180" height="130" rx="12" fill="white"/>

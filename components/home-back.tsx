@@ -18,7 +18,7 @@ export function ReadingEnd({ section }: { section: 'projects' | 'frameworks' | '
   return (
     <nav aria-label="After reading" className="mt-10 flex max-w-prose flex-wrap justify-between gap-2 border-t border-ink-200 pt-5">
       <Link className="more" href="/">← Back to home</Link>
-      <Link className="more" href={`/#${section}`}>More {section} →</Link>
+      <Link className="more" href={section === "writing" ? "/insights" : `/#${section}`}>{section === "projects" ? "More tools" : section === "writing" ? "All writing" : "More frameworks"} →</Link>
     </nav>
   );
 }

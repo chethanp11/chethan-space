@@ -1,9 +1,10 @@
 ---
-title: What did the reviewer actually approve?
+title: When should an AI agent ask for approval again?
 summary: An approval is only useful if the person can see what will happen and stop it when something changes.
 date: '2026-03-20'
-tags: [Human in the Loop, Responsible AI, Workflow]
-category: Responsible AI
+tags: [Human in the Loop, Responsible AI, Workflow, RAPID, Audit]
+inDepth: true
+category: AI safety
 featureImage: /images/insights/human-in-the-loop-design.png
 ---
 
@@ -21,6 +22,31 @@ If the team can’t finish the sentence, we probably need to clarify the decisio
 
 <Figure />
 
+## Follow an audit request through to approval
+
+In this short RAPID walkthrough, follow a request for information from the initial question through review. As you watch, consider what the reviewer would need to see if someone replaced an attachment five minutes later.
+
+<Video topic="review" />
+
+Here’s how I’d test that question in a fictional example. An auditor requests the maintenance records for two machines at a factory. An assistant finds both service certificates, drafts a response and sends it to the maintenance lead for review.
+
+The lead checks the serial numbers and approves the package. A colleague then notices that one certificate was scanned sideways and uploads a corrected copy. The new file also contains a page from another customer’s job.
+
+The email hasn’t changed. The file name hasn’t changed. The original approval screen would look exactly the same. The evidence going out is different.
+
+## Decide what the approval covers
+
+I’d store a small record of the action the reviewer saw. For this example, it would contain the request identifier, the response version, the exact recipients, the version of each attachment, the reviewer and the approval time. The delivery step must use that reviewed package.
+
+A link to the latest file is convenient for drafting. It’s a poor choice for sending, because the file can change between the final check and delivery. I’d have the application send the exact reviewed version and pause if it can no longer retrieve it.
+
+| Change after review | What I’d do |
+| --- | --- |
+| A private note is added to the request | Keep approval if the note stays internal and the package is unchanged. |
+| A service certificate is replaced | Show the new page count and the changed pages. Ask for another review. |
+| A distribution list gains a member | Confirm the actual recipient list before releasing the package. |
+| The request is withdrawn | Cancel the pending action even if the package still matches. |
+
 ## Show what changed
 
 A reviewer returning to a long document shouldn’t have to compare two versions from memory. Show the changed lines, new recipients and any figures that moved. Keep a link to the evidence behind the figures.
@@ -33,4 +59,12 @@ Alongside approval, offer a way to return the draft with a reason, request missi
 
 I’d test the design by making a change after approval and checking that the previous decision cannot authorise the revised audience. Then I’d interrupt the send itself. Can the reviewer tell whether anything went out?
 
-[Walk through the failure and recovery steps in AppFlow](/frameworks/appflow).
+## Check what happens after the click
+
+Suppose the delivery service times out after it accepts the message. If the assistant simply tries again, the auditor might receive the package twice. If it marks the request complete, the team could miss a failed delivery.
+
+I’d give the approved action one identifier, ask the delivery service for the result of that attempt and keep the request visible as awaiting confirmation. If I can’t recover a receipt or guarantee that a retry is safe, I’d give a named person the decision about what to do next.
+
+The distinction I want on the screen is simple. “Approved by the maintenance lead” tells me a person reviewed a particular package. “Delivered” needs separate evidence from the service that sent it. Keeping the two events separate also makes it possible to explain a delay without asking the reviewer to approve the same document twice.
+
+[Try the timeout and recovery steps in AppFlow](/frameworks/appflow) or [test whether a review catches mistakes](/insights/does-human-review-catch-mistakes).

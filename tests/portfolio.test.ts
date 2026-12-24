@@ -44,7 +44,7 @@ test('every article, project and implementation guide has a cover and an inline 
 });
 
 test('illustrative figures reconcile to the worked examples', () => {
-  assert.equal(visuals['building-trusted-remediation-analytics'].values?.reduce((a, b) => a + b), 120);
+  assert.equal(visuals['when-is-a-fix-verified'].values?.reduce((a, b) => a + b), 120);
   assert.deepEqual(visuals['selective-routing-algorithm'].values, [100, 200, 400]);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
@@ -118,4 +118,44 @@ test('routing starts with a diagram and keeps the code optional', () => {
   assert.ok(body.indexOf('<RoutingDiagram') < body.indexOf('<nav'));
   assert.ok(body.includes('<RoutingTrace />') && body.includes('<RoutingCosts />'));
   assert.match(body, /<details[^>]*>\s*<summary>Show the commands[^]*?```python[^]*?<\/details>/);
+});
+
+import { videos } from '../lib/videos.ts';
+
+test('the home menu leads with writing and separates videos and education', () => {
+  assert.deepEqual(navItems.map(item => item.href), [
+    '/#writing', '/#projects', '/#frameworks', '/#videos', '/#journey', '/#education', '/#beyond', '/#contact'
+  ]);
+});
+
+test('each public video links to an in-depth article with the matching player', () => {
+  assert.equal(new Set(Object.values(videos).map(video => video.id)).size, 3);
+  for (const [topic, video] of Object.entries(videos)) {
+    assert.match(video.id, /^[a-zA-Z0-9_-]{11}$/);
+    const article = getItem('insights', video.article);
+    assert.ok(article?.inDepth);
+    assert.equal(article.body.split(`<Video topic="${topic}" />`).length, 2);
+  }
+  for (const item of [...getCollection('projects'), ...getCollection('insights')]) {
+    for (const match of item.body.matchAll(/<Video topic="([^"]+)"/g)) assert.ok(Object.hasOwn(videos, match[1]));
+  }
+});
+
+test('links between perspectives, tools and frameworks reach existing pages', () => {
+  const pages = (['insights', 'projects', 'frameworks', 'lab'] as const).flatMap(getCollection);
+  const paths = new Set(pages.map(item => `/${item.kind}/${item.slug}`));
+  for (const item of pages) {
+    for (const [, path] of item.body.matchAll(/\]\((\/(?:insights|projects|frameworks|lab)\/[^)#]+)/g)) {
+      assert.ok(paths.has(path), `${item.slug} links to ${path}`);
+    }
+  }
+});
+
+test('the writing archive uses four consistent topic filters and independent examples', () => {
+  const articles = getCollection('insights');
+  assert.deepEqual([...new Set(articles.map(item => item.category))].sort(),
+    ['AI engineering', 'AI safety', 'Engineering leadership', 'Knowledge and data']);
+  for (const article of articles) {
+    assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
+  }
 });

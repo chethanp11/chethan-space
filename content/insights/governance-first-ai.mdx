@@ -1,33 +1,65 @@
 ---
-title: What should an AI agent be allowed to do?
-summary: Drafting a message and sending it carry different consequences. A design review should make the boundary explicit.
-date: '2026-02-01'
-tags: [Governance, Enterprise AI, Architecture]
-category: Governance
-featured: true
-featureImage: /images/insights/governance-first-ai-architecture.png
+title: Who decides what an AI agent can do?
+summary: Two teams want to send customer emails. I’d give them a shared way to send safely and let each team make its own case for automation.
+date: '2026-12-24'
+tags: [Enterprise AI, Architecture, Leadership, AI safety]
+category: Engineering leadership
+inDepth: true
 ---
 
-A team gives an assistant access to a shared mailbox so it can prepare customer replies. During a design review, I’d ask a simple question. Can it send one?
+Suppose two teams at a furniture company ask for the same thing. They both want an AI assistant that can send email.
 
-The answer should be visible in the tools the application makes available. An instruction in a prompt is a poor place to put the entire responsibility for a consequential action.
+The first team confirms showroom appointments. The second handles complaints about damaged furniture. If I were deciding what to fund, I’d ask each team to bring one message they would be comfortable sending automatically and one they would want to read first.
 
-## Start with a narrow task
+The showroom team brings these two.
 
-For a drafting assistant, give it access to the specific conversation and approved reference material it needs. Return the proposed reply to a reviewer. If the work ends there, the assistant has no reason to call a sending tool.
+> Your appointment is booked for Saturday at 11 am.
 
-If the team later wants to automate sending, treat that as a separate decision. Who can approve the recipients? What happens if an attachment changes? How will the team know whether delivery succeeded?
+> We’ll have the walnut dining table here for you to see on Saturday at 11 am.
+
+The first message repeats a confirmed booking. The second makes a promise about stock. The calendar alone can’t support it.
+
+The complaints team can acknowledge that it received a photograph of a damaged chair. Offering a replacement is a different decision. Someone needs to check the terms, confirm there’s a suitable chair available and take responsibility for the offer.
+
+That’s enough to make a first funding decision. I’d build one way to check and deliver a message. I’d keep the decision about which promises the company can make with the people responsible for those promises.
 
 <Figure />
 
-## Test the boundary
+## What I’d ask the central team to own
 
-Try a request from someone who can draft but cannot send. Try an approved message with a newly added recipient. Then interrupt the connection just after sending.
+The shared service should answer a few questions consistently. Who is asking to send this message? Is the action allowed for this workflow? Which recipients and attachments have been authorised? If we’ve already attempted delivery, do we have a receipt?
 
-For each case, agree in advance on the allowed outcome. Check what actually happened in the receiving system as well as what the assistant said happened.
+A drafting assistant can work without access to the sending tool. When a team needs delivery, it can request a specific permission, such as sending a confirmed appointment to the customer on the booking. Access to a shared mailbox would give the assistant far more freedom than the task requires.
 
-## Make the evidence easy to find
+I’d also ask for a way to turn off sending for one workflow while leaving drafts available. If the showroom calendar starts returning stale bookings, the complaints team should still be able to acknowledge a photograph.
 
-A reviewer investigating a disputed message needs to know which version was approved, who approved it and whether the service accepted it. Retain the minimum evidence needed to answer those questions, with access limited to the people responsible for review.
+## What I’d leave with the teams
 
-[Try the approval and recovery decisions in AppFlow](/frameworks/appflow).
+The showroom manager knows which stock records can support a promise. The complaints lead knows when a replacement needs review. I’d ask them to own examples like these and keep them current as the service changes.
+
+| Situation | Evidence needed | Action I’d allow |
+| --- | --- | --- |
+| Appointment booked | Confirmed time and matching customer | Send the existing confirmation template. |
+| Specific table requested | A booking but no stock reservation | Confirm the time only and flag the stock question. |
+| Damage photo received | A receipt for the uploaded file | Acknowledge receipt without promising a replacement. |
+| Replacement requested | Terms unclear or disputed | Prepare the case for a person to decide. |
+
+The shared service needs to enforce those choices. A helpful prompt can explain the rule to the model, but the sending tool still needs to check the permission before it acts.
+
+## When would I invest in a shared service?
+
+For the first team alone, I’d look at what the booking software already provides. If it sends a reliable confirmation, I’d leave that job there. I might use AI to pick out the extra question about the dining table and pass it to a colleague.
+
+The second team gives me a better test of what’s worth sharing. I’d ask an engineer to take the delivery checks from the first workflow and apply them to the second. Can we reuse the receipt lookup and the check for a changed recipient? How much do we have to rewrite? Which questions still need a business owner?
+
+I’d fund the parts we can demonstrate twice. I’d be reluctant to fund a common decision engine that has to know how to reserve furniture and settle a complaint before either team can release a change.
+
+## How I’d know whether that decision helped
+
+I’d ask the next team to record the time it spends integrating the shared checks, the time it waits for central changes and the number of cases it has to handle outside the service. Then I’d compare that with the effort to build and maintain those checks locally.
+
+I’d also run a failure exercise. Add a recipient after approval, interrupt delivery after the mail service has accepted the request and withdraw permission while a message is waiting. Can each team see what happened and recover without sending the message twice?
+
+If every change to a returns policy needs a release by the central team, I’d revisit the split. If each team has written its own way of recovering from a timeout, I’d revisit it for a different reason.
+
+[Try the approval and recovery decisions in AppFlow](/frameworks/appflow). The [RAPID walkthrough](/insights/human-in-the-loop-for-enterprise-ai) follows one request through a review and asks what should happen if an attachment changes.

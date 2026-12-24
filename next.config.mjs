@@ -13,6 +13,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/insights/aml-analytics-needs-explainability", destination: "/insights/explaining-an-alert", permanent: true },
+      { source: "/share/aml-analytics-needs-explainability", destination: "/share/explaining-an-alert", permanent: true },
+      { source: "/insights/building-trusted-remediation-analytics", destination: "/insights/when-is-a-fix-verified", permanent: true },
+      { source: "/share/building-trusted-remediation-analytics", destination: "/share/when-is-a-fix-verified", permanent: true },
       { source: "/insights/ai-transformation-is-operating-model-work", destination: "/insights/how-long-does-review-take", permanent: true },
       { source: "/share/ai-transformation-is-operating-model-work", destination: "/share/how-long-does-review-take", permanent: true },
       { source: "/insights/analytics-transformation-is-platform-work", destination: "/insights/when-two-dashboards-disagree", permanent: true },

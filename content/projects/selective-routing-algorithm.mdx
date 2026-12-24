@@ -1,6 +1,6 @@
 ---
 title: Selective Routing Algorithm
-summary: Should an agent route between models? I compare the cost of testing individual tasks, routing decisions and complete workflows before adding a route.
+summary: Compare fixed and selective routing for a four-step agent. Change the request volume and testing cost to see when a second model pays off.
 date: '2026-12-22'
 tags: [Python, Model routing, AI evaluation]
 category: Model routing
@@ -30,6 +30,10 @@ I’m assuming 100 examples per task–model pair. Four tasks times four models 
 I wouldn’t write 256 tests just because the maths works out that way. I’d check which paths can happen, how often they occur and what a mistake would cost. Even a fixed workflow needs end-to-end tests.
 
 Imagine the tool returns 12,500 cents. The query is correct. The final report says $12,500. The person reading it should have seen $125. I need a test that follows the units all the way to the report. I also need to check the router itself, especially requests close to the boundary between routine and complex work.
+
+<Video topic="routing" />
+
+For a worked example of how release frequency affects the decision, see [when model routing is worth the extra testing](/insights/when-is-a-second-model-worth-it).
 
 <h2 id="decision">Which step earns a choice?</h2>
 

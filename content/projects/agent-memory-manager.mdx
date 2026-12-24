@@ -11,11 +11,13 @@ repository: agent-memory-manager
 
 ## What should an agent forget?
 
-A reporting agent learns that a data feed is late. That matters for today’s report. Carrying the same warning into next month’s review could mislead the reader. A team’s approved reporting currency, on the other hand, may be worth retaining.
+A courier is running an hour late today. Tomorrow, an assistant that remembers the delay could give the customer the wrong advice. A preference the customer has explicitly saved for future deliveries is worth keeping.
 
 I built a Python library that keeps observations and checkpoints in a session. The agent can select relevant records within a size limit and recover the original evidence by ID and version. Keeping something for later requires an explicit decision.
 
 <Figure />
+
+<Video topic="memory" />
 
 ## Try the boundary
 
@@ -37,8 +39,8 @@ Open the local address printed by the demo. Use fictional observations for this 
 
 ## Test evidence recovery
 
-Try two versions of the same observation. The first says the feed will arrive at 8 am and the correction says 9 am. Ask for the latest expected arrival, then trace an earlier answer back to its original record ID and version. The latest answer should use the correction while the earlier answer should remain explainable for as long as the record is retained.
+Try two versions of the same observation. The first says the courier will arrive at 8 am and the correction says 9 am. Ask for the latest expected arrival, then trace an earlier answer back to its original record ID and version. The latest answer should use the correction while the earlier answer should remain explainable for as long as the record is retained.
 
 This is where a summary alone falls short. It can preserve the conclusion while discarding the evidence needed to explain a change.
 
-[Try the version-selection exercise in KnowledgeFlow](/frameworks/knowledgeflow).
+[See what happens when the same customer places a second order](/insights/what-should-an-agent-remember) or [try the version-selection exercise in KnowledgeFlow](/frameworks/knowledgeflow).

@@ -59,12 +59,17 @@ export const visuals: Record<string, Visual> = {
     rows: [['Draft only', 'Read the relevant thread and return a proposed response. No sending tool is available.'], ['Send after approval', 'Verify the recipients, content and approval. Record the delivery receipt.']],
     takeaway: 'Give each workflow only the tools needed for its job.'
   },
-  'context-engineering-for-enterprise-ai': {
-    ink: 'plum', symbol: 'calendar', layout: 'compare', heading: 'The same numbers with two levels of context',
-    rows: [['Totals alone', '310 orders in March and 230 in April. The apparent drop is 25.8%.'], ['Totals plus dates', 'April covers just 23 days. Ask for the matching March dates before comparing.']],
-    takeaway: 'Coverage changes which question the agent can answer.'
+  'what-should-an-agent-remember': {
+    ink: 'teal', symbol: 'memory', layout: 'flow', heading: 'Where does the instruction belong?',
+    rows: [['Chat', 'Keep the reason for the change within this task.'], ['Order', 'Save the confirmed handoff point for Monday’s parcel.'], ['Preference', 'Ask before using reception for future deliveries.']],
+    takeaway: 'Closing a conversation should clear temporary notes without undoing a confirmed delivery change.'
   },
-  'building-trusted-remediation-analytics': {
+  'context-engineering-for-enterprise-ai': {
+    ink: 'plum', symbol: 'columns', layout: 'compare', heading: 'Can either store promise 12 chairs?',
+    rows: [['North · Nine available', 'Of the 15 in stock, six are reserved.'], ['West · Unknown', 'There are 12 in stock. The reservation count is missing.']],
+    takeaway: 'Both formats need to preserve the difference between zero reservations and an unknown count.'
+  },
+  'when-is-a-fix-verified': {
     ink: 'teal', symbol: 'columns', layout: 'stack', heading: 'Where all 120 records stand',
     rows: [['Verified', 'Passed review'], ['Awaiting review', 'Corrected'], ['Rework', 'Needs another fix'], ['Unworked', 'Still in the queue']],
     values: [80, 10, 5, 25],
@@ -75,14 +80,14 @@ export const visuals: Record<string, Visual> = {
     rows: [['Friday · Checkout', 'Sales counts demand in the week the customer placed the order.'], ['Monday · Dispatch', 'Operations counts fulfilment in the week the warehouse shipped it.']],
     takeaway: 'Both totals can be correct. Name the event and date behind each measure.'
   },
-  'aml-analytics-needs-explainability': {
+  'explaining-an-alert': {
     ink: 'plum', symbol: 'review', layout: 'flow', heading: 'Reconstructing an earlier review',
     rows: [['Evidence', 'Use the records available on the assessment date.'], ['Method', 'Identify the version that produced the signal.'], ['Judgment', 'Separate observations from questions still open.']],
     takeaway: 'A second reviewer should be able to trace the original assessment without relying on later corrections.'
   },
   'agent-memory-manager': {
     ink: 'blue', symbol: 'memory', layout: 'fork', heading: 'Should this observation survive the task?',
-    rows: [['Session only', 'Today’s feed is late. Expire the warning when this task ends.'], ['Approved for reuse', 'The team’s reporting currency can carry forward within its approved scope.']],
+    rows: [['Session only', 'The courier is late today. Clear this note when the session ends.'], ['Approved for reuse', 'Save the customer’s delivery preference for the address they chose.']],
     takeaway: 'Keep the original source and version so an earlier answer remains explainable.'
   },
   'selective-routing-algorithm': {
