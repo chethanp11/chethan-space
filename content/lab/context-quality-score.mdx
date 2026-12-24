@@ -1,36 +1,36 @@
 ---
 title: Context Quality Score
-summary: Decide whether a monthly report has enough evidence to support a comparison before it reaches a leadership meeting.
+summary: Check the evidence behind a change in insurance claim volumes before asking an AI agent for an explanation.
 date: '2026-12-23'
-tags: [Retrieval, Evaluation, Analytics]
+tags: [Retrieval, Evaluation, Insurance]
 category: Context engineering
 status: Evaluation guide
 ---
 
-A sales director sees 310 orders in March and 230 in April. Before asking the team to explain a drop in demand, what should the director check?
+A fictional insurer received 310 motor claims in March. The April extract shows 230. Would you ask an assistant to explain the apparent decline?
 
-The April file ends on the 23rd. Dividing the difference by March’s total gives a decline of about 26%. That calculation compares 31 days with 23. The arithmetic is fine and the comparison is misleading.
+The April file ends on the 23rd. The calculation compares 31 days with 23.
 
 ## Test the evidence
 
-The example uses fictional order data. Turn on coverage to simulate receiving the missing days. Then remove authority. Both incomplete cases score three out of four, but each needs a different fix.
+Switch on coverage to simulate receiving the missing days. Then switch off authority. Both incomplete cases score three out of four, but they need different fixes.
 
 <ContextDemo />
 
-## What should the agent say?
+## What should the assistant say?
 
-Suppose the team recorded ten orders every day. With the original file, a useful answer would be “Both months recorded 230 orders in their first 23 days. April is missing seven days, so I can’t compare full months yet.”
-
-Restore the last seven days. April now has 300 orders, about 3.2% fewer than March. The daily rate is still ten. A change in monthly totals tells us little about demand without the calendar.
+Suppose ten claims arrived every day. The first 23 days of both months show 230 claims. Restore the last seven days and April has 300, about 3.2% fewer than March. The daily rate is unchanged.
 
 <Figure />
 
-## What this score measures
+## What the score measures
 
-I use one point per check to make omissions visible. The score records a reviewer’s assessment of the evidence. It cannot estimate the probability that the answer is correct. For this question all four checks are required before comparing complete months.
+I use one point per check to make gaps visible. This score records a reviewer’s assessment of the evidence. It cannot estimate the probability that an answer is correct. For a comparison of two complete months I’d require all four checks.
 
-## How I’d evaluate the checklist
+I’d also test an extract containing the same date twice. A row count alone can pass even when a day is missing. Write down the comparisons that should still be possible before running the assistant. Count unsupported answers and unnecessary refusals separately.
 
-Create paired test cases by removing one piece of evidence at a time. Before running the agent, write down which comparisons are still valid. Count how often the agent makes an unsupported comparison and how often it refuses a valid one. Keep both counts visible so that a system which always refuses cannot appear to perform well.
+## Could a shorter input lose a critical detail?
 
-[Read the full reporting agent test](/insights/testing-an-agent-with-missing-data).
+In the [payments example](/projects/context-optimizer-tool#compare), 12 ACH items arrived and the hold count is missing. Changing format saves six tokens with o200k_base. If the assistant now treats the blank as zero, it fails the test.
+
+The [insurance claim example](/insights/context-engineering-for-enterprise-ai) has a similar trap. Two documents have arrived, but the review is incomplete. A useful answer preserves that distinction in either format.

@@ -21,6 +21,11 @@ export function ContentCard({ item, href }: { item: ContentMeta; href: string })
       <div className="card-body">
         <h3><Link href={href}>{item.title}</Link></h3>
         <p>{item.summary}</p>
+        {item.slug === 'context-optimizer-tool' &&
+          <Link className="sample-link" href={`${href}#compare`}>
+            <b>50 desks · 655 → 410 tokens</b>
+            Compare six examples →
+          </Link>}
         <div className="mt-auto pt-5"><TagList tags={item.tags} /></div>
         <div className="flex flex-wrap justify-between gap-x-3 pt-3">
           <Link className="more" href={href} aria-label={`Read about ${item.title}`}>Read more →</Link>

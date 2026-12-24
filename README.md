@@ -109,3 +109,9 @@ On first use, the invitation and new password are submitted to the canonical sit
 Admin reads Vercel Web Analytics only after session verification. Public page views are restricted to known routes and stripped of query strings and fragments. No workshop fields, custom events or admin URLs are tracked. Reporting periods include today in IST. Vercel rotates visitor identifiers daily, so longer ranges can count a returning person more than once. The totals come directly from the count endpoint.
 
 Keep `WEB_ANALYTICS_TOKEN` in a secret production-only environment variable scoped to this project. Rotate before its 90-day expiry and redeploy. The production build checks the count and breakdown endpoints, logging only availability. The registration list remains accessible if analytics fails.
+
+## Interactive Perspectives
+
+Each article includes one `<Decision />`. Add a matching entry in `lib/perspectives.ts` with a question, alternative inputs, the decision for each input and a link to the relevant project or framework. The same link drives the article companion, related reading and social preview.
+
+Use fictional examples only. To check the recorded measurements in `lib/format-examples.ts` and `lib/tool-samples.ts`, run [the optimizer comparison](https://github.com/chethanp11/context-optimizer-tool/blob/main/docs/EXAMPLES.md) and [the memory example](https://github.com/chethanp11/agent-memory-manager/blob/main/examples/delivery.py). Keep the website diagrams in `public/images/tools` in sync with their source repositories. Before publishing, run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.

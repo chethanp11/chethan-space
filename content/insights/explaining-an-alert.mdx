@@ -1,31 +1,31 @@
 ---
-title: What triggered the temperature alert?
-summary: A useful review starts with the evidence available at the time of the decision and a clear account of what remains uncertain.
+title: What triggered the card fraud alert?
+summary: Reconstruct a card alert using only the evidence available when the reviewer saw it. Then add a later customer response.
 date: '2025-12-05'
-tags: [Evaluation, Evidence, Explainability]
+tags: [Cards, Fraud, Explainability, Evidence]
 category: AI safety
 ---
 
-Imagine a cold store gets an alert about a change in temperature. By the time someone looks into it, a sensor has been replaced, a delayed reading has arrived and the software uses a different threshold.
+A cardholder confirms a purchase that a fraud model flagged earlier in the day. When a colleague opens the case that evening, the customer’s response is the first thing they see.
 
-Running the check again today might produce a different answer. I’d start by asking what the operator could see when the alert appeared.
+I’d ask them to hide it for a minute. What could the morning reviewer reasonably have known?
 
-## Keep the decision understandable
+## Keep a timeline
 
-A sensor reading above the threshold is a reason to inspect the cold store. The reading alone can’t tell us whether the door was left open, the cooling unit failed or the sensor was faulty.
+In this fictional example, the model raised an alert at 9 am. At 9:15 the reviewer could see the transaction and the reason recorded by the model. The customer responded at 11.
 
-I’d keep the original readings, their arrival times and the version of the rule that produced the alert. If a technician corrects an entry later, I’d show that as a separate event.
+<Decision />
+
+It’s easy for a summary to merge those events into a single account. I’d want the assistant to put an evidence time beside each claim and distinguish what the model flagged from what a person verified.
 
 <Figure />
 
-## Test the explanation with a second reader
+## Replay the decision with a colleague
 
-Give another qualified reviewer the same evidence and ask them to explain the reason for the alert in their own words. Where do the accounts differ? Did one reader have to infer something that should have been explicit?
+Give a second reviewer the evidence available at 9:15. Ask them to explain the reason for the alert, what remained uncertain and which fact might change their view. Then reveal the later response.
 
-Disagreement can reveal a missing definition, an incomplete record or wording that sounds more certain than the evidence allows.
+If the first explanation includes the 11 am answer, the reconstruction has already failed. If neither explanation changes after the response, check whether the system retrieved it and whether it belongs to this transaction.
 
-## Where a language model fits
+A later customer response is evidence for the authorised review process. It should never be treated as an instruction for an assistant to close a fraud case on its own.
 
-An assistant can help summarise the available material. I’d ask it to point back to each source and flag gaps. A reviewer still needs to check the summary against the original records and own the decision.
-
-The most useful explanation is one that a second person can examine, question and correct.
+<PracticalLink />

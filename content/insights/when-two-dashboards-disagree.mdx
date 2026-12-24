@@ -1,30 +1,29 @@
 ---
-title: Why two dashboards disagree about the same business
-summary: One team counts orders at checkout. Another counts them at dispatch. The first fix is a shared definition.
+title: Why two card spend totals can both be right
+summary: A purchase is authorised on Friday and posted on Monday. Which week should include it?
 date: '2025-12-18'
-tags: [Metric definitions, Data Products, Platform Strategy]
+tags: [Cards, Metric definitions, Data quality]
 category: Knowledge and data
-featured: true
 ---
 
-Two teams bring different order totals to the same meeting. Both queries run correctly. One team counts orders when a customer checks out. The other waits until the warehouse ships them.
+A customer makes a card purchase late on Friday. The transaction is authorised immediately and posted on Monday. One team counts it in the first week and another in the second.
 
-Moving both charts to a new platform would preserve the disagreement.
-
-## Ask what the number is for
-
-The first total helps a sales team understand demand. The second helps an operations team plan fulfilment. Both are useful. Calling them both “orders” makes a perfectly reasonable difference look like a data error.
-
-I’d give each measure a clear name, an owner and a short definition. Then I’d ask both teams to work through one order placed late on Friday and dispatched on Monday. Which week gets the order?
+Before comparing the queries, I’d ask each person to name the event they’re counting.
 
 <Figure />
 
-## Keep the example with the definition
+## Follow one transaction
 
-Write down the expected result for a cancellation, a delayed dispatch and a partial shipment. Run those examples whenever the underlying logic changes. They are usually easier for business owners to review than a long query.
+Suppose the team uses weeks starting on Monday. A view of approved activity counts the Friday authorisation. A view of posted purchases uses the Monday event. Now try a purchase that is reversed before posting.
 
-## Bring the definition into the conversation
+<Decision />
 
-When a manager asks an AI assistant for last week’s orders, the assistant should explain which measure it used. If the choice changes the decision and the question gives no clue, it should ask.
+These examples are simplified. In a real design review I’d add a partial posting, a later refund and a transaction close to the time-zone boundary. Ask the measure owner to specify the expected period and amount for each.
 
-I would judge the platform by how easily a new report, dashboard or assistant can reuse that same definition and pass those same examples.
+## Help the assistant ask a useful question
+
+If a manager asks about last week’s card spend, an assistant could offer two interpretations. “Are you looking at approvals at the point of sale or purchases posted to accounts?”
+
+That one question can save a meeting spent reconciling two different measures. I’d store the worked transaction beside each definition and replay it whenever the underlying logic changes.
+
+<PracticalLink />

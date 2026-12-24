@@ -13,9 +13,9 @@ export type Visual = {
 
 export const visuals: Record<string, Visual> = {
   'does-human-review-catch-mistakes': {
-    ink: 'teal', symbol: 'review', layout: 'fork', heading: 'What happened to the ten flawed proofs?',
-    rows: [['Six caught', 'The reviewer stopped the job before it reached the printer.'], ['Four missed', 'The reviewer approved a proof with a material error.']],
-    takeaway: 'Review caught 60% of the planted errors. All 100 proofs received a decision.'
+    ink: 'teal', symbol: 'review', layout: 'fork', heading: "What happened to ten flawed letters?",
+    rows: [["Six caught", "Reviewers held six before release."], ["Four missed", "Four would have gone out with an error."]],
+    takeaway: "All 100 letters received a decision. Review caught 60% of the planted errors."
   },
   'when-is-a-second-model-worth-it': {
     ink: 'plum', symbol: 'decision', layout: 'bars', heading: 'What a second model costs per month',
@@ -24,20 +24,19 @@ export const visuals: Record<string, Visual> = {
     takeaway: 'Illustrative monthly costs in US dollars. At the same volume, a second release turns a $100 saving into $200 of extra cost.'
   },
   'testing-an-agent-with-missing-data': {
-    ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: 'The missing week',
-    rows: [['March', '31 days · 310 orders'], ['April', '23 days · 230 orders']],
-    values: [31, 23],
-    takeaway: 'The last seven days of April are missing. On the first 23 days of each month, both totals are 230.'
+    ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: "The missing week",
+    rows: [["March", "31 days · 310 claims"], ["April", "23 days · 230 claims"]], values: [31, 23],
+    takeaway: "The final seven days of April are missing. On the first 23 days of both months, each count is 230."
   },
   'teaching-teams-to-question-ai': {
-    ink: 'teal', symbol: 'people', layout: 'flow', heading: 'Turn one correction into a team habit',
-    rows: [['Analyst', 'Question a promised delivery date.'], ['Reviewer', 'Check the stock record and the courier schedule.'], ['Team', 'Test a Friday order before the next release.']],
-    takeaway: 'The next person to review a reply can catch the same mistake earlier.'
+    ink: 'teal', symbol: 'people', layout: 'flow', heading: "Teach a colleague to check the claim",
+    rows: [["Draft", "Underline the sentence promising approval."], ["Evidence", "Open the decision record for that loan."], ["Replay", "Change the status and check the new wording."]],
+    takeaway: "A useful test catches the same unsupported promise on the next case."
   },
   'knowledge-systems-for-ai-workflows': {
-    ink: 'plum', symbol: 'documents', layout: 'compare', heading: 'One day apart, two different answers',
-    rows: [['31 Dec purchase', 'Use the December terms, even if the customer calls in January.'], ['1 Jan purchase', 'Use the revised terms that took effect on 1 January.']],
-    takeaway: 'In this example, the purchase date determines the answer. Uploading an old file today should change neither result.'
+    ink: 'plum', symbol: 'documents', layout: 'compare', heading: "Same renewal date, different reminder schedules",
+    rows: [["2025 edition", "Send the reminder 30 days before renewal."], ["2026 edition", "Send it 14 days before renewal."]],
+    takeaway: "These illustrative service rules use the issue date. The upload date has no bearing on the applicable edition."
   },
   'human-in-the-loop-for-enterprise-ai': {
     ink: 'blue', symbol: 'review', layout: 'fork', heading: 'Does the approved audience still match?',
@@ -45,49 +44,48 @@ export const visuals: Record<string, Visual> = {
     takeaway: 'Approval belongs to the version the reviewer saw.'
   },
   'from-dashboards-to-decision-systems': {
-    ink: 'rust', symbol: 'columns', layout: 'flow', heading: 'From a red indicator to a decision',
-    rows: [['Check', 'Is the queue really growing, or is the feed late?'], ['Act', 'Move two people for the afternoon if demand warrants it.'], ['Review', 'Compare wait times in both queues.']],
-    takeaway: 'Look for a delay that moved from one queue to another.'
+    ink: 'rust', symbol: 'columns', layout: 'flow', heading: "One staffing decision, two queues",
+    rows: [["Check", "Are both fraud queues current?"], ["Act", "The lead assigns two trained reviewers for the afternoon."], ["Review", "Compare the oldest wait in both queues."]],
+    takeaway: "A shorter wait in one queue can hide a longer wait in the other."
   },
   'how-long-does-review-take': {
-    ink: 'blue', symbol: 'clock', layout: 'flow', heading: 'Where the time goes',
-    rows: [['First draft', 'Start the clock when the customer writes in.'], ['Review and rework', 'Count fact checks, corrections and handovers.'], ['Final approval', 'Stop when the reply is ready to send.']],
-    takeaway: 'Compare total elapsed time and staff minutes separately. Shorter waiting time can still mean more work.'
+    ink: 'blue', symbol: 'clock', layout: 'flow', heading: "Timing a term deposit enquiry",
+    rows: [["Request", "Start the clock when the customer asks about renewal."], ["Checks", "Find the relevant terms and confirm the recorded instruction."], ["Ready", "Stop when the checked reply is ready to send."]],
+    takeaway: "Compare elapsed time and staff effort separately."
   },
   'governance-first-ai': {
-    ink: 'teal', symbol: 'message', layout: 'fork', heading: 'What can the assistant do with a reply?',
-    rows: [['Draft only', 'Read the relevant thread and return a proposed response. No sending tool is available.'], ['Send after approval', 'Verify the recipients, content and approval. Record the delivery receipt.']],
-    takeaway: 'Give each workflow only the tools needed for its job.'
+    ink: 'teal', symbol: 'message', layout: 'fork', heading: "What does the service authorise?",
+    rows: [["Draft", "Prepare a message and cite the evidence for review."], ["Send", "Verify the exact recipient, authorised content and delivery request."]],
+    takeaway: "Receiving a file gives the bank evidence of receipt. Settlement needs its own confirmation."
   },
   'what-should-an-agent-remember': {
-    ink: 'teal', symbol: 'memory', layout: 'flow', heading: 'Where does the instruction belong?',
-    rows: [['Chat', 'Keep the reason for the change within this task.'], ['Order', 'Save the confirmed handoff point for Monday’s parcel.'], ['Preference', 'Ask before using reception for future deliveries.']],
-    takeaway: 'Closing a conversation should clear temporary notes without undoing a confirmed delivery change.'
+    ink: 'teal', symbol: 'memory', layout: 'flow', heading: "Which system should remember what?",
+    rows: [["Chat", "Keep the temporary arrival estimate in this session."], ["Card service", "Record the confirmed pickup for card C42."], ["Preference", "Save only the notification choice the customer approved."]],
+    takeaway: "Closing the chat clears working notes. The accepted service request still stands."
   },
   'context-engineering-for-enterprise-ai': {
-    ink: 'plum', symbol: 'columns', layout: 'compare', heading: 'Can either store promise 12 chairs?',
-    rows: [['North · Nine available', 'Of the 15 in stock, six are reserved.'], ['West · Unknown', 'There are 12 in stock. The reservation count is missing.']],
-    takeaway: 'Both formats need to preserve the difference between zero reservations and an unknown count.'
+    ink: 'plum', symbol: 'columns', layout: 'compare', heading: "What can we say about these payments?",
+    rows: [["Wire · 9 outside hold", "15 received and 6 held."], ["ACH · unknown", "12 received. The hold count is missing."]],
+    takeaway: "Neither row confirms settlement. That needs separate payment status evidence."
   },
   'when-is-a-fix-verified': {
-    ink: 'teal', symbol: 'columns', layout: 'stack', heading: 'Where all 120 records stand',
-    rows: [['Verified', 'Passed review'], ['Awaiting review', 'Corrected'], ['Rework', 'Needs another fix'], ['Unworked', 'Still in the queue']],
-    values: [80, 10, 5, 25],
-    takeaway: '95 records have been worked on. Only 80 of the 120 have passed review.'
+    ink: 'teal', symbol: 'columns', layout: 'stack', heading: "Where the 120 facility files stand",
+    rows: [["Verified", "Passed review"], ["Pending", "Awaiting review"], ["Rework", "Needs another check"], ["Unexamined", "Still in the queue"]], values: [80, 10, 5, 25],
+    takeaway: "95 files have been examined. Only 80 have passed verification."
   },
   'when-two-dashboards-disagree': {
-    ink: 'blue', symbol: 'decision', layout: 'compare', heading: 'Which week gets the order?',
-    rows: [['Friday · Checkout', 'Sales counts demand in the week the customer placed the order.'], ['Monday · Dispatch', 'Operations counts fulfilment in the week the warehouse shipped it.']],
-    takeaway: 'Both totals can be correct. Name the event and date behind each measure.'
+    ink: 'blue', symbol: 'decision', layout: 'compare', heading: "Two dates for one card purchase",
+    rows: [["Friday · Authorised", "Count the approval in the first week."], ["Monday · Posted", "Count the posted purchase in the next week."]],
+    takeaway: "Choose a measure that names its event and date."
   },
   'explaining-an-alert': {
-    ink: 'plum', symbol: 'review', layout: 'flow', heading: 'Reconstructing an earlier review',
-    rows: [['Evidence', 'Use the records available on the assessment date.'], ['Method', 'Identify the version that produced the signal.'], ['Judgment', 'Separate observations from questions still open.']],
-    takeaway: 'A second reviewer should be able to trace the original assessment without relying on later corrections.'
+    ink: 'plum', symbol: 'review', layout: 'flow', heading: "Reconstruct the alert in order",
+    rows: [["Alert", "Capture the signal and its timestamp."], ["Review", "Separate known facts from open questions."], ["Update", "Add the later response with its own timestamp."]],
+    takeaway: "New evidence can change the interpretation without changing what was available earlier."
   },
   'agent-memory-manager': {
     ink: 'blue', symbol: 'memory', layout: 'fork', heading: 'Should this observation survive the task?',
-    rows: [['Session only', 'The courier is late today. Clear this note when the session ends.'], ['Approved for reuse', 'Save the customer’s delivery preference for the address they chose.']],
+    rows: [['Session only', 'The card is due at 9 am. Clear the temporary estimate at close.'], ['Approved for reuse', 'Copy an approved preference for card updates.']],
     takeaway: 'Keep the original source and version so an earlier answer remains explainable.'
   },
   'selective-routing-algorithm': {
@@ -102,13 +100,13 @@ export const visuals: Record<string, Visual> = {
     takeaway: 'A smaller input only helps if the model still handles the values and the gaps correctly.'
   },
   appflow: {
-    ink: 'blue', symbol: 'message', layout: 'fork', heading: 'The send timed out. Does the event exist?',
-    rows: [['Event found', 'Match the request ID to the calendar event. Save the receipt and stop.'], ['Outcome unknown', 'Retry only with guaranteed duplicate protection. Otherwise pause for review.']],
-    takeaway: 'A timeout describes what the caller heard. The calendar may already have saved the event.'
+    ink: 'blue', symbol: 'message', layout: 'fork', heading: 'The send timed out. Did the notice arrive?',
+    rows: [['Receipt found', 'Match the request ID to the delivery receipt. Save the receipt and stop.'], ['Outcome unknown', 'Retry only with guaranteed duplicate protection. Otherwise pause for review.']],
+    takeaway: 'A timeout describes what the caller heard. The service may already have accepted the notice.'
   },
   knowledgeflow: {
     ink: 'plum', symbol: 'documents', layout: 'flow', heading: 'Which sources can support an answer?',
-    rows: [['Scope', 'Select authorised policies for this product and market.'], ['Effective date', 'Use the edition in force when the order was placed.'], ['Conflict check', 'If equally valid terms disagree, ask the policy owner.']],
+    rows: [['Scope', 'Select authorised policies for this product and market.'], ['Effective date', 'Use the edition in force when the insurance policy was issued.'], ['Conflict check', 'If equally valid terms disagree, ask the policy owner.']],
     takeaway: 'Rank passages by relevance only after checking which editions apply.'
   },
   'context-quality-score': {

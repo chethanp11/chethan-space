@@ -1,32 +1,29 @@
 ---
-title: Which policy applies when two versions disagree?
-summary: A customer bought an item in December and called in January. The right answer depends on which date the policy uses.
+title: Which insurance policy edition applies?
+summary: Two editions describe different reminder dates. An assistant needs the right issue date and an authoritative source before it answers.
 date: '2026-04-05'
-tags: [Knowledge Systems, AI Workflows, Reuse]
+tags: [Insurance, Retrieval, Policy versions]
 category: Knowledge and data
-featureImage: /images/insights/knowledge-systems-ai-workflows.png
 ---
 
-A customer buys an item in December. The returns policy changes in January. When the customer calls, the assistant quotes the latest policy and includes a link. The link works. The answer may still be wrong.
+A policyholder asks when to expect a renewal reminder. One service guide says 30 days before renewal. Another says 14. Both search results include a valid link.
 
-I’d ask the policy owner a question before asking the engineering team to change the search algorithm. Which date determines the terms of a return?
-
-## Give the team an answer it can test
-
-Suppose the purchase date determines the terms. An order placed on 31 December should use the earlier edition. An order placed one day later should use the new one. Keep everything else about the two orders the same.
-
-Now upload a fresh copy of the older policy. If the answers change, the system may be confusing the date someone uploaded a file with the date a rule took effect.
+These are fictional reminder schedules. In this example the service agreement uses the issue date of the policy to select the edition. That is the first assumption I’d confirm with the product owner.
 
 <Figure />
 
-## Agree on who can resolve a conflict
+## Change just one date
 
-The assistant needs enough information to identify the source, the market it covers, who owns it and when it applies. A link to the original clause gives the person handling the call a way to check the answer.
+Suppose renewal is 21 days away. Keep the same product and market. Change the issue year, then give the assistant two conflicting documents for the newer edition.
 
-What if two current policies disagree? My preference is to show the conflicting clauses and hand the case to a named owner. The customer should never have to reconcile two versions of a company’s own rules.
+<Decision />
 
-## Keep the history useful
+The first two cases test whether the assistant can use an effective date. The third tests whether it recognises that a confident answer would have no basis.
 
-Each time the owner changes a rule, I’d ask for one example that changes and one that stays the same. Add both to the release tests. Over time those examples become a practical record of what each policy change meant for customers.
+## Try an upload that should change nothing
 
-[Try the two purchase dates in KnowledgeFlow](/frameworks/knowledgeflow).
+Upload a new scan of the older guide after the newer one. Repeat both questions. If the answer changes, the system may be treating the upload date as the date a rule took effect.
+
+I’d save the issue date, product, source edition and exact clause with the test. If the right edition never reached the model, fix retrieval. If the model saw it and cited the wrong passage, inspect how it compared the evidence.
+
+<PracticalLink />

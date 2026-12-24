@@ -1,43 +1,35 @@
 ---
 title: AppFlow
-summary: Decide when an agent can act, when a person needs to approve a change and what to do if a system stops responding.
+summary: Follow a corporate payment receipt from draft to delivery. Check what the assistant may confirm and how it recovers after a timeout.
 date: '2026-12-23'
 tags: [Agents, Human review, Reliability]
 category: Workflow design
 status: Implementation guide
 ---
 
-A team asks an AI assistant to send a release briefing. The connection drops and the screen says “Try again”. Did the invitation go out?
+A corporate client uploads a payment file. The service generates an acknowledgement, but the connection drops as the notice goes out. Should the assistant send it again?
 
-With a calendar invite, the cost of guessing wrong might be a few confused colleagues. With a customer notification, the same mistake could reach thousands of people.
+I use **AppFlow** to separate four questions. What did the client ask for? What evidence supports the message? Who authorised it? What proves the service accepted it?
 
-I use **AppFlow** to review actions like this with a team. Before giving an agent a tool, I want to know how it will recover if it loses the result.
+## Try the handoff
 
-## Try the decision
-
-The organiser wants to invite two people for Tuesday at 3 pm IST. Approve the draft, then change the calendar response to a timeout. This simulation runs in your browser and never contacts a calendar.
+The fictional notice confirms receipt of the file only. It cannot release a payment or confirm settlement. Approve the draft, then change the response to a timeout. This exercise runs entirely in your browser.
 
 <AppFlowDemo />
 
-## Four questions for a design review
+## Four checks I’d design into the workflow
 
-1. **Request.** Did the organiser ask for a free slot, a draft or a sent invite? “Find a time” ends with a suggestion.
-2. **Evidence.** Can the assistant see both calendars? Record when it checked. A slot can disappear while the draft waits for approval.
-3. **Approval.** Tie the decision to a specific time, time zone, guest list and message. Changing a guest after approval should reopen review.
-4. **Receipt.** Store the request ID before sending. Save the calendar’s event ID when it arrives. A timeout leaves the outcome unknown.
+1. **Request.** Limit the message to the status of the file. Individual instructions may still be pending.
+2. **Evidence.** Match the intake receipt to the file reference and the authorised corporate client.
+3. **Approval.** Tie approval to the reviewed text, destination and file reference. Ask again if they change.
+4. **Receipt.** Give the notice a unique request ID before sending. Store the service receipt against that ID. A receipt proves acceptance by the service, not that a person read the message.
 
 <Figure />
 
-## How I’d test recovery
+## Test both sides of a timeout
 
-Give a fake calendar two behaviours. In one run, save the event and drop the response. In another, drop the request before it reaches the calendar. The assistant sees the same timeout in both runs.
+Have a test service accept the notice and drop its response. In a second run, drop the request before the service sees it. Both look like a timeout to the assistant.
 
-On restart, look up the original request ID. If the calendar returns the event, finish without resending. If the service can guarantee duplicate protection, a retry can reuse the same key. If it cannot confirm the outcome or prevent duplicates, pause for manual reconciliation.
+After a restart, check the original request ID. If the service has a receipt, record it and stop. If the outcome is uncertain, repeat the request only where the service guarantees duplicate protection with the same key. Otherwise leave the notice with a named person for reconciliation.
 
-The test passes when there is one event and one matching receipt, or when the unresolved request is clearly flagged for review. A friendly “Done” message proves very little.
-
-## Apply it to a different tool
-
-Choose an action such as publishing a report. Write down the exact version being approved, who may approve it, what proves publication and how you would check whether a second click is safe. Then interrupt the workflow at each step.
-
-[Read how I design the human review step](/insights/human-in-the-loop-for-enterprise-ai).
+I’d consider the exercise successful if the team can find a single matching receipt or clearly identify the unresolved request. Run it again with a different attachment after approval. That case should come back for review.

@@ -30,7 +30,7 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
   const url = new URL(pathname, siteConfig.url).toString();
 
   const routing = item.slug === 'selective-routing-algorithm';
-  const image = routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}`;
+  const image = routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
   const title = routing ? 'Selective model routing — when does a second model earn its place?' : item.title;
 
   return {

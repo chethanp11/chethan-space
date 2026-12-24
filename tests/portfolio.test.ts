@@ -67,14 +67,14 @@ test('frameworks and writing are separate destinations in the main menu', () => 
   assert.equal(links.get('Writing'), '/#writing');
 });
 
-test('the order comparison stays in its article', () => {
+test('the claims comparison stays in its article', () => {
   const writing = getCollectionMeta('insights');
   const comparison = writing.filter(item => getItem('insights', item.slug)?.body.includes('<OrderComparison />'));
   assert.deepEqual(comparison.map(item => item.slug), ['testing-an-agent-with-missing-data']);
   assert.equal(comparison[0].inDepth, false);
 });
 
-test('the cycle shop example counts the routing fee on every request', () => {
+test('the card servicing example counts the routing fee on every request', () => {
   const baseline = 20_000 * 0.10;
   const extraRoute = baseline - 10_000 * 0.05 + 20_000 * 0.005;
   assert.equal(visuals['when-is-a-second-model-worth-it'].currency, 'USD');
@@ -157,5 +157,44 @@ test('the writing archive uses four consistent topic filters and independent exa
     ['AI engineering', 'AI safety', 'Engineering leadership', 'Knowledge and data']);
   for (const article of articles) {
     assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
+  }
+});
+
+import { decisions } from '../lib/perspectives.ts';
+import { chooseFormat, packets } from '../lib/tool-samples.ts';
+import { measurements } from '../lib/format-examples.ts';
+
+test('each perspective has its own decision and a real tool or framework', () => {
+  const targets = (['projects','frameworks','lab'] as const).flatMap(getCollection).map(item => `/${item.kind}/${item.slug}`);
+  for (const item of getCollection('insights')) {
+    const decision = decisions[item.slug];
+    assert.ok(decision?.options.length >= 2, item.slug);
+    assert.ok(targets.includes(decision.related));
+    assert.equal(item.body.split('<Decision />').length, 2);
+    assert.equal(item.body.split('<PracticalLink />').length, 2);
+    assert.doesNotMatch(JSON.stringify([item, decision, visuals[item.slug]]), /Indiranagar|cycle shop|print shop|furniture|parcel|warehouse|courier|chairs/i);
+  }
+  assert.deepEqual(new Set(Object.values(decisions).map(d => d.related)), new Set(targets));
+});
+
+test('format decisions use the measured unit, threshold, ties and fallback', () => {
+  assert.equal(measurements.length, 6);
+  for (const sample of measurements) {
+    assert.deepEqual([sample.json,sample.toon].map(x=>Buffer.byteLength(x)),sample.bytes);
+    assert.equal(JSON.stringify(JSON.parse(sample.json)), sample.json);
+  }
+  const claim = measurements.find(m => m.slug === 'nested')!;
+  assert.equal(chooseFormat(claim.bytes[0], claim.bytes[1], 1), 'TOON');
+  assert.equal(chooseFormat(claim.tokens[0], claim.tokens[1], 1), 'JSON');
+  assert.equal(chooseFormat(29,23,6),'TOON');
+  assert.equal(chooseFormat(29,23,7),'JSON');
+  assert.equal(chooseFormat(29,29,1),'JSON');
+  assert.equal(chooseFormat(29,null,1),'JSON');
+});
+
+test('the memory walkthrough accounts for the serialized packet and empty array', () => {
+  for (const packet of packets) {
+    assert.ok(packet.used <= packet.budget);
+    assert.equal(packet.segments.reduce((n, size) => n + size, 0) || 2, packet.used);
   }
 });

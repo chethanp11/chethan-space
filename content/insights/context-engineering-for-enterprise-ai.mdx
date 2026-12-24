@@ -1,75 +1,64 @@
 ---
-title: A smaller AI prompt can still cost more
-summary: I compare compact JSON with TOON, then check whether the model still reads the right row, handles missing values and saves money after retries.
+title: When does a smaller AI prompt actually cost less?
+summary: Six examples from payments, fraud, cards and insurance show why I check the answer as carefully as I count the tokens.
 date: '2026-12-24'
-tags: [Context engineering, JSON, TOON, Evaluation]
+tags: [Context engineering, JSON, TOON, Evaluation, Banking]
 category: AI engineering
 inDepth: true
 ---
 
-A customer wants to order 12 blue chairs for an event on Friday. The catalogue lists 15 in stock. Six are already reserved. How many can we promise?
+A treasury client asks how many payments are outside the hold queue. An operations specialist has two rows of data. The first shows 15 wire instructions received and six held. The second shows 12 ACH instructions received and a blank under “held”.
 
-I’d expect an assistant to say that nine are available now, and to check the delivery schedule before making any promise about Friday.
+The first answer is nine. The second is a question for the source system.
 
-This is the kind of question I’d write down before trying to make a prompt smaller. It gives me a way to tell whether the change helped.
+That blank is the first thing I’d test if someone proposed a more compact format for sending payment data to an AI assistant.
 
-## First decide what belongs in the prompt
+## What does the blank mean?
 
-Suppose a product search returns 200 items. Most are the wrong colour or the wrong type of chair. I’d filter by product and colour in code before passing anything to the model. If the inventory service already calculates the available quantity, I’d use that value too.
-
-Now imagine the customer asks for alternatives across several stores. We have a good reason to send a table. In JSON the same keys appear in every row.
-
-```json
-{"stock":[
-  {"store":"North","on_hand":15,"reserved":6},
-  {"store":"West","on_hand":12,"reserved":null}
-]}
-```
-
-In Token-Oriented Object Notation (TOON), a table of similar records can share a header.
-
-```text
-stock[2]{store,on_hand,reserved}:
-  North,15,6
-  West,12,null
-```
-
-It’s tempting to stop here. The second block looks shorter on the page. But the actual comparison is with compact JSON, without indentation, using the tokenizer for the model that will read it. I’d include any extra instructions needed to explain the format.
+In this fictional extract, each held instruction is part of the same set received that day. Each instruction appears once. Being outside the hold queue doesn’t establish whether a payment has settled.
 
 <Figure />
 
-## Two checks that answer different questions
+<Decision />
 
-The first is mechanical. Encode the data, decode it and compare it with the parsed input. A missing value must stay missing. A product code like “0012” must stay a string. A store name containing a comma must stay in one field.
+## Where a smaller prompt comes from
 
-The second is about interpretation. The decoded table can be perfect while the assistant reads the wrong column. Here are the first cases I’d put into an evaluation.
+JSON names the fields in every row. A table can name the columns once and put the values underneath. Here’s what the same two records look like in Token-Oriented Object Notation, usually called TOON.
 
-| Question or change | Expected behaviour |
-| --- | --- |
-| Can North supply 12 chairs now? | No. Nine are available. |
-| Can West cover the remaining three? | Check reservations first. A missing count gives no assurance. |
-| West now has zero reserved | All 12 at West are available, subject to a delivery check. |
-| Reverse the order of the columns | The answer for each store stays the same. |
-| Add a second item with a similar name | Keep quantities for the two products separate. |
+```text
+queues[2]{desk,received,held}:
+  Wire,15,6
+  ACH,12,null
+```
 
-I’d run both formats with the same model version, question, tools and answer criteria. I’d keep the full inputs for any disagreement, using fictional data for these tests. If switching two columns changes the recommendation, I want to see why before I look at the token bill.
+For a single question about one payment, I’d first ask whether we can fetch the authorised status directly. A smaller table is most useful when the task genuinely needs a comparison across many rows.
 
-## What a retry does to the numbers
+## I tried six kinds of input
 
-Here’s a deliberately simple example in US dollars. These are illustrative costs, independent of any model provider.
+I ran these fictional examples through [Context Optimizer](/projects/context-optimizer-tool#compare). I measured the data with the same tokenizer, o200k_base, in both formats. These are input measurements. I didn’t call a model or measure its accuracy.
 
-Suppose the complete JSON request and response cost $0.010 per attempt. The shorter version costs $0.009. For 10,000 requests, one attempt each, the totals are $100 and $90.
+<FormatResults />
 
-Now suppose 1,200 of the shorter requests need one extra attempt at the same price. That adds $10.80, bringing the total to **$100.80**. The saving has disappeared before anyone has spent time correcting an answer.
+**Corporate payments.** In a file covering 50 desks, using one header saved 245 of 655 tokens, about 37%. The next question I’d ask is whether the assistant can locate desk D37 and subtract the correct two fields. Several desks have the same net count. I’d want to see the desk ID and the supporting numbers too.
 
-The assumption about retries matters. If both formats need exactly the same retries, the cheaper attempt still wins. I’d compare the total cost for each group divided by the number of tasks completed correctly, and report the completion rate alongside it. A wrong promise about Friday should count as a failed task even if the customer never asks a follow-up.
+**Fraud operations.** A short sequence of alert counts already fits in seven JSON tokens. Rewriting it takes nine. Three different event fields cost six extra tokens in TOON. When records have little in common, a shared table heading buys us very little.
 
-## What I’d put into the application
+**Debit and credit cards.** One product has code “0012”, the name “Card, debit” and zero holds. Another has code “0013” and an unknown count. The assistant should return the exact code “0012” when asked which product has zero holds. Dropping the leading zeros, splitting the name at the comma or treating the blank as zero would change the answer.
 
-I built the [Context Optimizer Tool](/projects/context-optimizer-tool) to make this choice at the boundary where the application prepares the prompt. The rest of the service can keep its normal JSON interface.
+**Insurance claims.** A claim contains two files and an incomplete review. Its encoded size falls from 127 to 108 bytes. The token count goes up from 39 to 40. A team optimising file size and a team paying for input tokens would make different choices.
 
-In automatic mode the tool checks the round trip and compares the two payloads. By default it counts bytes. You can supply a tokenizer to count tokens instead. When the conversion fails its check or the saving falls short, it can keep compact JSON. The tool has no way to know whether the assistant understood the result. That last test belongs to the application team.
+## What a retry does to the economics
 
-I’d enable the conversion first for a stable table with repeated fields and a set of questions whose answers we can verify. I’d leave other payloads alone until they pass their own checks. And for the customer who simply asks how many chairs are available, I’d still let the inventory service do the subtraction.
+Suppose a complete request and response cost $0.010 per attempt in the existing service and $0.009 in a proposed version. These are invented prices for a separate illustration. They aren’t estimates from the six measurements.
 
-[Try the conversion on two rows](/projects/context-optimizer-tool) or [test whether the evidence supports an answer](/lab/context-quality-score).
+Across 10,000 requests, one attempt each, the totals are $100 and $90. If the shorter version needs 1,200 additional attempts at the same price, they add $10.80. That brings the total to **$100.80** before anyone spends time correcting an answer.
+
+I’d compare both groups over the same kinds of requests and count retries on both sides. I’d also record how many tasks ended with a correct answer. A payment described as settled without evidence counts as a failure even if nobody asks a follow-up question.
+
+## Where I’d start
+
+I’d try the repeated desk table first. Give both versions the same questions, change one hold count from missing to zero and swap two neighbouring rows. Check the desk, the arithmetic and the limits of the conclusion each time. Then include instructions, output and retries in the cost comparison.
+
+For the short alert list I’d keep JSON. For a question about whether a claim is ready for payment, I’d start with [the evidence checks](/lab/context-quality-score). No change in format can supply a missing approval.
+
+<PracticalLink />

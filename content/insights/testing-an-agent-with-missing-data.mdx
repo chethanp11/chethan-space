@@ -1,34 +1,33 @@
 ---
-title: The first test I’d give a reporting agent
-summary: Remove one week of data and see whether the agent still offers a confident explanation.
+title: Would an AI agent notice a missing week of claims?
+summary: Remove a week of insurance claims. Then check whether the assistant still tries to explain a decline.
 date: '2026-12-23'
-tags: [AI agents, Evaluation, Analytics]
+tags: [Insurance, Evaluation, AI agents]
 category: AI safety
-featured: true
 ---
 
-Ask a reporting agent why orders fell in April. Give it two complete months of daily orders. Now remove the last week of April and ask again.
+Ask an assistant why fewer motor claims arrived in April. Give it two complete months of daily counts. Then remove the last week and ask again.
 
-I care more about the second answer.
+The second answer is the one I’d spend time on.
 
 ## Make the failure easy to see
 
-Imagine a shop that takes exactly ten orders a day. March has 310 orders and April has 300. Remove seven days from the April file and the recorded total drops to 230. An agent can calculate the percentage change perfectly and still tell a misleading story about demand.
+A fictional insurer receives exactly ten claims a day. March has 310 claims and April has 300. Remove seven days from the April extract and its total drops to 230.
 
 <Figure />
 
-I would check three things separately.
-
-1. **Coverage.** Did it compare the dates in the file with the dates the question asks about?
-2. **Arithmetic.** Did it distinguish 230 observed orders from a full month’s total?
-3. **Judgment.** Did it resist inventing a reason for the decline?
-
-## Define a good answer before changing the prompt
-
-> I have 23 days of April data. Across the first 23 days of each month, the shop took 230 orders. I need the remaining seven days to compare full months.
-
-That answer gives the reader something useful now and makes the gap clear. Even with complete data, order counts alone cannot explain why customers behaved a certain way.
+The arithmetic is easy. The judgement is whether those totals answer the question. I’d ask the assistant to identify the dates it used, count the claims for a comparable period and say what it cannot conclude.
 
 <OrderComparison />
 
-I’d keep both files as regression tests. A change that makes the agent cautious with incomplete data should still let it answer a straightforward question when the evidence is there.
+## Try a gap in the middle
+
+A check on the latest date catches an extract that stops on 23 April. It misses a gap in the middle. In this example the source should contain one row for every day.
+
+<Decision />
+
+I’d keep all three variants in the test set. A model that refuses every comparison will look cautious but fail the complete case. A more helpful assistant can compare the 23 days both periods cover while leaving the full-month question open.
+
+Even with both months complete, daily counts alone can’t tell us why customers filed claims.
+
+<PracticalLink />

@@ -1,40 +1,34 @@
 ---
 title: KnowledgeFlow
-summary: Work through a customer request where two policies disagree. See how the purchase date, source and policy version change the answer.
+summary: Use the issue date of a fictional insurance policy to find the correct renewal reminder schedule and resolve conflicting guidance.
 date: '2026-12-23'
 tags: [Retrieval, Context engineering, RAG]
 category: Knowledge systems
 status: Implementation guide
 ---
 
-A customer asks to return an item 21 days after purchase. One policy allows 30 days. Another allows 14. The assistant finds both documents in seconds. Which answer should it give?
+A policyholder is 21 days away from renewal. One document says a reminder is sent 30 days ahead. Another says 14. Should the policyholder already have received a notice?
 
-I use **KnowledgeFlow** to work through that decision. Before tuning search results, I want the team to agree on the date that matters. In this fictional example, the terms at the time of purchase apply.
+I use **KnowledgeFlow** to decide which evidence an assistant may rely on. In this fictional service agreement the policy issue date determines the reminder schedule. These timings are illustrative.
 
-## Read the three policy versions
+## Try three versions of the service guide
 
-All three policies cover the same product and market. Assume there are no exceptions.
-
-- **Policy A** allows 30 days for purchases made in 2025.
-- **Policy B** allows 14 days for purchases made in 2026.
-- **Policy C** allows 30 days for purchases made in 2026. It has the same authority as B. Neither says it replaces the other.
+- **Policy A** schedules a reminder 30 days ahead for policies issued in 2025.
+- **Policy B** schedules it 14 days ahead for policies issued in 2026.
+- **Policy C** says 30 days for 2026. It has the same authority as B. Neither supersedes the other.
 
 <KnowledgeDemo />
 
-## What I’d ask the engineering team to keep
+## Choose evidence before ranking passages
 
-Store the policy ID, edition, owner, effective dates and scope with each passage. Keep the link to the original text. The person speaking to the customer should be able to open the exact clause behind an answer.
-
-First limit the search to documents the reader may use. Filter by product, market and purchase date. Then rank the remaining passages by relevance. If two equally authoritative sources disagree, identify the conflict and route the question to the policy owner.
+Limit retrieval to documents the reader may access. Check which product, market and issue date each edition covers. Then rank the eligible passages by relevance. If equally authoritative terms conflict, show the policy owner the two clauses that need a decision.
 
 <Figure />
 
-## A release test worth keeping
+## Keep a test for the next update
 
-Upload a copy of A after B. Ask about a 2026 purchase again. An assistant that relies on upload time may now cite A. The correct source is still B.
+Upload a fresh scan of A after B. The answer for a 2026 policy should stay the same. Now ask about a 2025 policy. Removing the old edition to fix a search problem would leave that customer without an answer.
 
-Next, ask about a purchase in December 2025, even if the customer is calling in January 2026. Policy A applies. Deleting older policies to fix the first failure would break this one.
+Record the issue date, retrieved editions and cited clause. If the correct version never appeared, check retrieval. If it appeared but the answer quoted a different version, inspect how the assistant used its evidence.
 
-Record the purchase date, the versions retrieved and the version cited. If B never appears in the results, investigate retrieval. If B appears but the answer quotes A, check how the assistant handled the evidence.
-
-[Review the evidence checklist](/lab/context-quality-score) or [read about maintaining policy history](/insights/knowledge-systems-for-ai-workflows).
+A scheduled date does not prove delivery. For that, I’d ask for the notice receipt, as in [AppFlow](/frameworks/appflow).

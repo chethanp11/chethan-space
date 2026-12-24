@@ -2,6 +2,7 @@ import { RoutingShare } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
+import { decisions } from '@/lib/perspectives';
 import { visuals } from '@/lib/visuals';
 
 export const dynamic = 'force-static';
@@ -16,11 +17,13 @@ export function generateStaticParams() {
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const item = kinds.flatMap(getCollectionMeta).find(page => page.slug === slug);
+  const pages = kinds.flatMap(getCollectionMeta);
+  const item = pages.find(page => page.slug === slug);
   if (!item) return new Response(null, { status: 404 });
   if (slug === 'selective-routing-algorithm') {
     return new ImageResponse(<RoutingShare />, { width: 1200, height: 630 });
   }
+  const companion = pages.find(page => `/${page.kind}/${page.slug}` === decisions[slug]?.related);
   const accent = accents[visuals[slug]?.ink ?? 'blue'];
 
   return new ImageResponse(
@@ -29,7 +32,14 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
         <div style={{ width: 56, height: 4, marginRight: 20, background: accent }} />
         {item.category.toUpperCase()}
       </div>
-      <div style={{ fontSize: item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <div style={{ fontSize: item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>
+        {companion && (
+          <div style={{ display: 'flex', marginTop: 28, color: accent, fontSize: 32 }}>
+            {`${companion.kind === 'projects' ? 'Engineering tool' : 'Framework'}  ·  ${companion.title}`}
+          </div>
+        )}
+      </div>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 32 }}>
         <span>{siteConfig.author}</span>
         <span style={{ color: accent, fontSize: 26 }}>{new URL(siteConfig.url).host}</span>

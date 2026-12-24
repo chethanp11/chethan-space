@@ -1,70 +1,54 @@
 ---
 title: When should an AI agent ask for approval again?
-summary: An approval is only useful if the person can see what will happen and stop it when something changes.
+summary: An audit response changes after sign-off. Which changes need fresh review, and what evidence confirms delivery?
 date: '2026-03-20'
-tags: [Human in the Loop, Responsible AI, Workflow, RAPID, Audit]
-inDepth: true
+tags: [Human review, Corporate banking, Workflow, RAPID, Audit]
 category: AI safety
-featureImage: /images/insights/human-in-the-loop-design.png
+inDepth: true
 ---
 
-A manager approves a briefing for two colleagues. Before the assistant sends it, someone adds a distribution list. The screen still says “Approved”.
+An auditor asks for evidence of two corporate payment approvals. A colleague checks the proposed response and approves the package. Five minutes later, someone replaces an attachment with a clearer scan.
 
-That single word was accurate for the earlier draft. It tells us very little about the message that’s about to go out.
+The message still says “Approved”. Does that approval cover the file about to leave the team?
 
 ## Make the decision specific
 
-When I review a workflow, I ask someone to complete this sentence.
+I’d ask the reviewer to finish this sentence before we design the screen.
 
-> I’m approving this version of the message for these recipients, with these attachments, to be sent at this time.
+> I’m approving this version of the response for these recipients with these attachments.
 
-If the team can’t finish the sentence, we probably need to clarify the decision before building an approval screen.
+Even an unchanged file can reach a different audience if somebody expands a distribution list. The approval should tell us which recipients were reviewed.
 
 <Figure />
 
-## Follow an audit request through to approval
+## Follow a request through RAPID
 
-In this short RAPID walkthrough, follow a request for information from the initial question through review. As you watch, consider what the reviewer would need to see if someone replaced an attachment five minutes later.
+This short walkthrough follows an audit request from submission to approval. As you watch, consider which information the reviewer would need if the package changed.
 
 <Video topic="review" />
 
-Here’s how I’d test that question in a fictional example. An auditor requests the maintenance records for two machines at a factory. An assistant finds both service certificates, drafts a response and sends it to the maintenance lead for review.
+For the fictional payment example, suppose the new scan includes one extra page from an unrelated payment. The name of the file stays the same. A check against filenames alone would miss the change.
 
-The lead checks the serial numbers and approves the package. A colleague then notices that one certificate was scanned sideways and uploads a corrected copy. The new file also contains a page from another customer’s job.
+## Show the difference
 
-The email hasn’t changed. The file name hasn’t changed. The original approval screen would look exactly the same. The evidence going out is different.
+I’d show the reviewer the two file versions, the changed page count and the extra page. If the audience changed, I’d display the added names and ask whether each recipient is authorised for the evidence.
 
-## Decide what the approval covers
+<Decision />
 
-I’d store a small record of the action the reviewer saw. For this example, it would contain the request identifier, the response version, the exact recipients, the version of each attachment, the reviewer and the approval time. The delivery step must use that reviewed package.
+## Give the approval a clear boundary
 
-A link to the latest file is convenient for drafting. It’s a poor choice for sending, because the file can change between the final check and delivery. I’d have the application send the exact reviewed version and pause if it can no longer retrieve it.
+The record should identify the request, response version, actual recipients, attachment versions, reviewer and time. A link to the latest file is convenient when drafting. During delivery it can point somewhere different from what the reviewer saw.
 
-| Change after review | What I’d do |
-| --- | --- |
-| A private note is added to the request | Keep approval if the note stays internal and the package is unchanged. |
-| A service certificate is replaced | Show the new page count and the changed pages. Ask for another review. |
-| A distribution list gains a member | Confirm the actual recipient list before releasing the package. |
-| The request is withdrawn | Cancel the pending action even if the package still matches. |
+I’d have the delivery step use the reviewed package. If it can no longer retrieve that version, it should pause. A private note added to the case might leave the outbound package intact. A replacement attachment or a withdrawn request changes the decision.
 
-## Show what changed
+## What happens after the click?
 
-A reviewer returning to a long document shouldn’t have to compare two versions from memory. Show the changed lines, new recipients and any figures that moved. Keep a link to the evidence behind the figures.
+Suppose the delivery service accepts the package but the connection drops before it returns the receipt. A second send might deliver two copies. Marking it complete could hide a failure.
 
-I’d agree with the owner which changes require fresh approval. Adding a recipient changes who receives the information. Fixing punctuation usually carries a different risk. The system should apply that distinction consistently.
+I’d keep one request identifier and ask the service for the result of that attempt. Where there’s no reliable lookup or duplicate protection, I’d leave the request visible as awaiting confirmation and assign someone to reconcile it.
 
-## Give reviewers a way to disagree
+“Approved” tells me a person reviewed a specific package. “Delivered” needs evidence from the service that sent it. Keeping those events separate helps explain delays without asking someone to review the same file twice.
 
-Alongside approval, offer a way to return the draft with a reason, request missing evidence or stop the action. A person who can only click “Continue” has little authority over the result.
+For the next test I’d ask [whether a reviewer can actually spot a wrong field](/insights/does-human-review-catch-mistakes).
 
-I’d test the design by making a change after approval and checking that the previous decision cannot authorise the revised audience. Then I’d interrupt the send itself. Can the reviewer tell whether anything went out?
-
-## Check what happens after the click
-
-Suppose the delivery service times out after it accepts the message. If the assistant simply tries again, the auditor might receive the package twice. If it marks the request complete, the team could miss a failed delivery.
-
-I’d give the approved action one identifier, ask the delivery service for the result of that attempt and keep the request visible as awaiting confirmation. If I can’t recover a receipt or guarantee that a retry is safe, I’d give a named person the decision about what to do next.
-
-The distinction I want on the screen is simple. “Approved by the maintenance lead” tells me a person reviewed a particular package. “Delivered” needs separate evidence from the service that sent it. Keeping the two events separate also makes it possible to explain a delay without asking the reviewer to approve the same document twice.
-
-[Try the timeout and recovery steps in AppFlow](/frameworks/appflow) or [test whether a review catches mistakes](/insights/does-human-review-catch-mistakes).
+<PracticalLink />

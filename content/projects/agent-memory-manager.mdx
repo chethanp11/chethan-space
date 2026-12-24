@@ -1,6 +1,6 @@
 ---
 title: Agent Memory Manager
-summary: Keep evidence available during a task and control which facts an agent can reuse later.
+summary: Follow a replacement card across two sessions. Inspect what fits in the prompt, recover an earlier estimate and test what the next customer can see.
 date: '2026-12-23'
 tags: [Python, SQLite, Memory]
 category: Agent memory
@@ -9,38 +9,130 @@ featured: true
 repository: agent-memory-manager
 ---
 
-## What should an agent forget?
+A customer asks for branch pickup on replacement card C42. The dispatch estimate moves from 8 am to 9 am. Separately, the customer asks for text updates about cards.
 
-A courier is running an hour late today. Tomorrow, an assistant that remembers the delay could give the customer the wrong advice. A preference the customer has explicitly saved for future deliveries is worth keeping.
+I built Agent Memory Manager to keep those facts separate. Here I’ll trace the Python calls, show the actual retrieval sizes and check which records exist after I close the task. The companion [article on banking assistants](/insights/what-should-an-agent-remember) covers the customer’s side of that choice.
 
-I built a Python library that keeps observations and checkpoints in a session. The agent can select relevant records within a size limit and recover the original evidence by ID and version. Keeping something for later requires an explicit decision.
+<ToolDiagram name="delivery" />
 
-<Figure />
+<nav className="route-nav" aria-label="Memory walkthrough">
+  <a href="#scope">Scope and storage</a>
+  <a href="#recall">Try a recall budget</a>
+  <a href="#close">Close and reopen</a>
+  <a href="#run">Run the example</a>
+</nav>
 
 <Video topic="memory" />
 
-## Try the boundary
+<h2 id="scope">What belongs in the memory layer?</h2>
 
-Start the demo from the repository, add a temporary observation and approve a separate fact for reuse. End the session. Open another session for the same owner and agent, then check which record survived. Repeat with a different owner to test isolation.
+The card service owns the confirmed pickup request. My Python library manages a working copy, the current checkpoint and records approved for reuse. It runs locally and never calls a model.
 
-The library manages application memory. It does not train the model.
+1. The **application** authenticates the user and supplies a tenant, owner, agent and session ID. These identifiers must come from trusted application state.
+2. **SessionMemory** handles appends, checkpoints, recall, promotion and closure. **SessionPolicy** bounds the lifetime and size of temporary records.
+3. **MemoryStore** uses SQLite to persist records, versions and session state. It checks scope and expiry before ranking candidates.
+4. **ContextPack** returns a JSON payload, its measured size and references to included and omitted records. The application decides what to send to the model.
 
-## Run the demo locally
+<Figure />
 
-From a checkout of the linked repository with Python 3.10 or later, run the following commands.
+## Append an observation or revise a checkpoint?
+
+I append independent events. For an estimate that changes, I update one named checkpoint. A second writer using an old version should get a conflict instead of overwriting the correction.
+
+The snippets below form one sequence. I use the same controlled clock as the linked script. Timestamps are part of each record, so using the system clock can change which records fit.
+
+```python
+from agent_memory import MemoryStore, Scope, SessionMemory
+
+now = 1800000000.0
+store = MemoryStore(clock=lambda: now)
+scope = Scope("bank", "client-7", "card", "mon")
+task = SessionMemory(store, scope)
+
+note = task.append("Branch pickup for card C42 only.",
+                   source="request:42")
+v1 = task.checkpoint("eta", "Card due at 8 am.",
+                     source="dispatch:1", expected_version=0)
+v2 = task.checkpoint("eta", "Card due at 9 am.",
+                     source="dispatch:2", expected_version=v1.version)
+assert v2.id == v1.id and v2.version == 2
+assert store.get(scope, v2.id, version=1).text == "Card due at 8 am."
+now += 1
+preference = task.append("Text for card updates.",
+                         source="profile:opt-in")
+```
+
+The first revision remains retrievable while it is valid and retained. If a write raises `ConflictError`, read the latest record and reconcile the proposed change against its source before trying again.
+
+<h2 id="recall">What reaches the model?</h2>
+
+I ask for records matching “card”. The library checks the current tenant, owner, agent and session, plus any durable records for that identity. It ranks eligible records by keyword overlap, importance and recency. It then tries each candidate as a complete JSON record.
+
+<ToolDiagram name="packing" />
+
+The 512-byte case is a useful failure. The estimate and preference fit exactly. The pickup instruction doesn’t. An assistant could answer when the card is due and still have no evidence about where to collect it.
+
+<PacketLab />
+
+```python
+packet = task.recall("card", budget=512)
+assert packet.units == 512 and packet.omitted == ((note.id, note.version),)
+print(packet.units, packet.included, packet.omitted)
+for record_id, version in packet.omitted:
+    record = store.get(scope, record_id, version=version)
+    if record is None:
+        print("Evidence expired or unavailable")
+```
+
+**Omitted has a precise meaning.** It covers ranked candidates that didn’t fit. Records excluded by the query, scope, expiry or candidate limit won’t appear in that list. The default candidate limit is ten. A missing fact might also use a different word, such as “collection” instead of “pickup”.
+
+I’d fetch required evidence from the authorised source before confirming a pickup. If it has expired, ask for a fresh result. Increasing the budget alone cannot fix a search that missed the record.
+
+The default unit is UTF-8 bytes. To use tokens, pass a deterministic counting function as `count`. The budget still covers only the memory packet. Reserve room for instructions, tools and the answer separately.
+
+<h2 id="close">What survives a closed session?</h2>
+
+In this example the application has independently verified the customer’s opt-in. Only the separate notification sentence is eligible for promotion. The 30-day lifetime below is a test setting.
+
+```python
+saved = task.promote(preference.id, "notify",
+                     approved=True, ttl_seconds=30 * 86400)
+task.end()
+assert store.get(scope, note.id) is None
+assert store.get(scope, v1.id, version=1) is None
+
+now += 3 * 86400
+next_task = SessionMemory(store, Scope("bank", "client-7", "card", "thu"))
+other = SessionMemory(store, Scope("bank", "client-8", "card", "thu"))
+assert next_task.recall("card", budget=1024).included == (
+    (saved.id, saved.version),
+)
+assert other.recall("card", budget=1024).text == "[]"
+next_task.end()
+other.end()
+store.close()
+```
+
+Promotion copies the current record to a new durable key with a reference to its source and version. It cannot selectively redact a sentence out of a longer note. That’s why I separate the preference at capture time. The application owns consent, withdrawals and permission to act.
+
+Closing removes all temporary revisions and prevents reuse of the closed session ID. A later task uses a new session. The card system still owns the confirmed request.
+
+<h2 id="run">Run the example locally</h2>
+
+From the [repository checkout](https://github.com/chethanp11/agent-memory-manager) with Python 3.10 or later, run the tests and [the two-session example](https://github.com/chethanp11/agent-memory-manager/blob/main/examples/delivery.py).
 
 ```sh
 python -m pip install .
 python -m unittest discover -s tests -v
-python -m demo.server --port 8765
+python examples/delivery.py
 ```
 
-Open the local address printed by the demo. Use fictional observations for this exercise.
+The final two lines should show the text preference for the same owner and an empty list for the other owner. To explore the separate local demo, run `python -m demo.server --port 8765`.
 
-## Test evidence recovery
+## Limits I’d test before deployment
 
-Try two versions of the same observation. The first says the courier will arrive at 8 am and the correction says 9 am. Ask for the latest expected arrival, then trace an earlier answer back to its original record ID and version. The latest answer should use the correction while the earlier answer should remain explainable for as long as the record is retained.
+The default session policy caps each revision at one hour, allows 256 records and limits a record to 65,536 bytes and a session to 1,048,576 logical bytes. Revisions consume storage too. A capacity error calls for an explicit decision about what to retain. The library won’t silently drop an old observation.
 
-This is where a summary alone falls short. It can preserve the conclusion while discarding the evidence needed to explain a change.
+SQLite here targets a single host. I’d test concurrent writers, expiry cleanup, disk capacity and recovery separately. Keep identity checks, authorisation, storage protection and retention policy in the application. Treat recalled text as untrusted evidence.
 
-[See what happens when the same customer places a second order](/insights/what-should-an-agent-remember) or [try the version-selection exercise in KnowledgeFlow](/frameworks/knowledgeflow).
+The [integration checklist](https://github.com/chethanp11/agent-memory-manager/blob/main/docs/INTEGRATION.md) goes deeper. For a separate way to measure structured inputs after retrieval, see [Context Optimizer](/projects/context-optimizer-tool#compare).

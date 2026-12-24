@@ -1,72 +1,63 @@
 ---
-title: What should an AI agent remember after a task ends?
-summary: A customer asks for a different delivery point just once. Here’s how I’d keep that instruction useful today and out of the next order.
+title: What should a banking assistant remember?
+summary: A replacement card, a branch pickup and a customer who prefers text updates. Three facts need three different lifetimes.
 date: '2026-12-24'
-tags: [Agent memory, AI safety, Evaluation, SQLite]
+tags: [Agent memory, Cards, AI safety, Evaluation]
 category: AI engineering
 inDepth: true
 ---
 
-> Please leave today’s parcel at reception. I’m out until six.
+> Please have this replacement card sent to the branch. I’m travelling this week.
 
-If I come back to the same chat ten minutes later and ask where the parcel is going, I’d expect the assistant to remember. If I place a fresh order next month, I’d be surprised to see “Leave at reception” filled in for me.
+Ten minutes later, the customer asks where to collect the card. I’d expect the assistant to know. Six months later, they request another card. I’d be concerned if the assistant silently chose the same branch.
 
-Both expectations seem reasonable. They’re also a useful starting point for designing agent memory.
-
-The first question I’d ask the team is who gets to turn an instruction for one delivery into a preference for future deliveries. I’d give that choice to the customer. Then I’d work backwards to what the software has to do.
+What should the assistant remember? I find it easier to answer that question when I separate what the customer said from what the bank has agreed to do.
 
 <Video topic="memory" />
 
-## Three things that look like memory
+## Three facts from one conversation
 
-For this fictional delivery service I’d keep three kinds of information separate.
+Take a fictional request for replacement card C42. The customer is travelling, the card service has confirmed branch pickup, and the customer has separately chosen text updates for card requests.
 
-**The conversation.** “I’m out until six” may help the assistant understand the request. The courier doesn’t need to know why I’m away. I’d leave that detail out of the delivery instruction.
-
-**The order.** If the change goes through, the delivery system needs to keep the new handoff point for this parcel. Closing a chat should have no effect on a commitment the service has already made.
-
-**The preference.** “Use reception for future deliveries to this building” is a separate choice. It needs a clear scope and a way to change it. If I move home, my new address might have no reception desk.
+The travel detail explains a one-off choice. I wouldn’t copy that detail into a customer profile. The branch instruction belongs to the service request. Closing the conversation must leave the confirmed instruction intact. The notification preference may be useful again, within the scope the customer agreed to.
 
 <Figure />
 
-This distinction changes the handoff between two agents. If a second agent picks up the order after the chat has ended, it should look up the current delivery record. Reading an old conversation could tell it what the customer asked for. Only the delivery system can confirm whether the change took effect.
+## Try a second request
 
-## A test I’d run before adding long-term memory
+Start with the same customer, then change just one fact. The question is what a new session can safely use.
 
-Give the assistant two orders for the same customer, one for Monday and another for Thursday. The customer changes Monday’s handoff point to reception. Ask it about Thursday first.
+<Decision />
 
-If it answers “reception”, inspect the records that reached the model. Did the application save a general preference? Did the search return a note from Monday? Did a summary drop the word “today”? Those failures look identical to a customer, but they need different fixes.
+Suppose an assistant opens a new chat on Thursday. It sees a saved preference for text messages but no pickup location. That’s fine. If the customer asks about C42, the assistant can look up the confirmed request. If they ask for another card, the assistant needs a fresh instruction.
 
-Now change one detail at a time.
+<ToolDiagram name="delivery" />
 
-| What changes | What I’d expect |
+## The harder test is a correction
+
+On Monday the dispatch service estimates 8 am. It revises the estimate to 9 am. A useful assistant can tell me the latest time and explain why an earlier draft said eight.
+
+A rolling summary can lose that distinction. If it says “Card due at 9 am”, I have no way to tell whether the earlier draft was wrong when written or whether the source changed later. I’d keep a reference to the source and the version used for each answer while it remains available.
+
+Once the session ends, a bank that needs a lasting record should rely on its authorised case history. Temporary AI memory has a different purpose.
+
+## How I’d evaluate the design
+
+| Change in the case | What I’d inspect |
 | --- | --- |
-| The customer reopens Monday’s order | Read the confirmed handoff point from the order. |
-| The customer opens Thursday’s order | Use Thursday’s instructions. Leave Monday’s note out of the prompt. |
-| The customer explicitly saves a preference | Apply it to eligible future deliveries at that address. |
-| The customer revokes the preference | Check that a new task and a resumed task both respect the change. |
-| Someone else chats from the same device | No previous customer’s records should enter the new session. |
+| A new request from the same customer | The old pickup location stays out of the new draft. |
+| The customer withdraws the text preference | New and resumed tasks check current permission. |
+| Another customer uses the same device | The earlier customer’s records never enter the new prompt. |
+| The assistant has room for only two records | It looks up the missing instruction before confirming a branch. |
 
-I’d inspect the input to the model as well as the reply. An assistant can give a perfectly ordinary answer after reading another customer’s instructions. A test that looks only at the final text would pass.
+I’d check the actual material passed to the model as well as its final reply. An assistant could give a sensible answer after reading the wrong person’s record. Scoring only the reply would miss that failure.
 
-## How I built the memory component
+## What would justify a longer memory?
 
-In [Agent Memory Manager](/projects/agent-memory-manager), I separate working memory from records approved for reuse. A session can hold observations, tool results and checkpoints. A checkpoint lets the agent pick up a task without sending the entire conversation back to the model.
+I’d compare two versions of this service. Both read the current card request. Only one can retrieve approved preferences. Count how often that saves the customer a repeated question, then examine each time an old preference was applied after a change or a withdrawal.
 
-For a delivery example, the checkpoint might say “Waiting for confirmation on Monday’s parcel”. It should also point to the evidence. If the courier later rejects the change, a summary written five minutes ago may be out of date.
+If reading the current request solves most of the problem, I’d improve that lookup first. A saved preference is useful when the customer can see it, change it and trust the next interaction to respect that change.
 
-Each record has an identity and a version. I can ask which version supported an earlier answer while the record is still available. For a new decision, I’d check the latest order state. Those are two different questions.
+The related [KnowledgeFlow guide](/frameworks/knowledgeflow) covers another question about time. Which edition of a rule applied when a customer made a choice?
 
-I also give retrieval a size limit. I’d rather keep a small set of relevant records with their sources than fit in a longer summary that drops a condition like “today”. When a critical record won’t fit, I’d fetch it directly or ask for clarification before acting.
-
-The library uses SQLite on a single machine. The application supplies the authenticated identity and decides who can approve reuse. A caller passing an “approved” flag has to be able to show where that approval came from. The library cannot infer consent from the conversation.
-
-## What would convince me to keep a preference?
-
-I’d compare two versions of the service on the same set of fictional return visits. One reads the current order alone. The other can also retrieve an approved preference.
-
-I’d count how often the second version saves a customer from repeating a valid instruction. Alongside that I’d count how often it applies an old instruction after a change of address, a revocation or a one-off exception. I’d review any case involving a different customer separately. A hundred convenient deliveries would give me little comfort about one person seeing another person’s details.
-
-If the team can get most of the benefit by reading the order correctly, that’s where I’d start. I’d add a saved preference once customers can see it, correct it and remove it, and we can prove those changes reach the next task.
-
-[Run the Python demo and test the session boundary](/projects/agent-memory-manager). For a related decision about which version of a rule applies, try [KnowledgeFlow](/frameworks/knowledgeflow).
+<PracticalLink />

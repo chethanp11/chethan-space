@@ -1,88 +1,72 @@
 ---
 title: When is model routing worth the extra testing?
-summary: A cycle shop can halve the price of some AI replies. Change how often it releases updates and the savings disappear.
+summary: A card servicing team can halve the price of some AI drafts. The release schedule determines whether it saves money overall.
 date: '2026-12-23'
-tags: [Model routing, Evaluation, Engineering costs]
+tags: [Model routing, Credit cards, Evaluation, Engineering costs]
 category: AI engineering
 inDepth: true
 ---
 
-Imagine you run an online cycle shop. An AI assistant drafts replies to 20,000 customer messages a month. A second model can draft some of those replies for half the price. Would you add it?
+A credit card servicing team drafts replies to 20,000 customer messages a month. A second model can handle some of the drafts for half the price. Would I add it?
 
-My first question would be how often the shop changes its instructions.
+I’d ask how often the team changes its product guidance. A new statement layout or a revised dispute process can mean another round of checks across both models. Those checks can change the answer even when the model prices stay the same.
 
-That sounds like an odd place to start a conversation about price. But each time the shop changes its returns policy, adds a product line or rewrites a shared prompt, somebody has to decide whether both models still give customers the right answer. The frequency of those changes can turn a good deal into a bad one.
-
-Here’s how I’d work through it. The shop, prices and volumes are fictional. All amounts are in US dollars. The arithmetic is simple enough to redo with your own numbers.
+The service, volumes and dollar amounts below are fictional.
 
 <Video topic="routing" />
 
-## Start with three messages
+## Start with three questions about a statement
 
-> When does the Indiranagar store close on Sunday?
+> What does “statement date” mean?
 
-> Can I collect my bike there on Sunday?
+> Where can I see the interest calculation on my statement?
 
-> I was promised a replacement by Sunday. Can you confirm it’s ready?
+> The same payment appears twice. Can you reverse it?
 
-All three messages are about the same shop and the same day. The first needs published opening hours. The second may depend on a collection slot and a particular order. The third asks the shop to stand behind a promise it may already have made.
+The first may need a glossary. The second could be answered from the approved guide for a specific card edition. The third is a request to investigate and potentially act on an account. I wouldn’t rely on message length to separate these cases.
 
-If I used message length to decide which model to call, I could easily put the first two in the same group. A short question can carry a fairly serious commitment.
+<Decision />
 
-I’d make the first group narrow. A reply qualifies for the lower-cost route only when the assistant can answer from an approved public source and the customer is asking for information anyone can see. If an order, a promise or a change to a booking is involved, keep it on the existing path. When the request is ambiguous, ask a question.
+I’d start with a narrow rule. Only general explanations supported by a current public product guide qualify for the lower-cost route. Questions about individual transactions follow the existing authorised process. A request to take action also needs its own permission checks, whichever model drafts the reply.
 
-Before adding a model, I’d also try a plain lookup for opening hours. If the customer just needs a time, a maintained store directory may already give the best answer. The second model has to earn its place against that option too.
+## Price the change across the whole service
 
-## Put a price on the whole change
+After removing the questions that a simple lookup can answer, assume we have 20,000 monthly requests. Half qualify for the second model. The original model costs $0.10 per draft and the alternative costs $0.05.
 
-Suppose the existing model costs $0.10 per reply. The alternative costs $0.05. After taking out requests that a simple lookup can handle, assume the shop still has 20,000 monthly messages, of which 10,000 qualify for the cheaper model.
-
-Moving those 10,000 replies saves $500 in model calls. That’s the figure I’d expect to see in a proposal.
-
-Now suppose deciding where to send each message costs an average of $0.005. Every message goes through that decision, including the ones that stay on the original model. That’s $100 a month.
-
-Each release also needs $300 of extra testing. For this example, that covers rerunning the affected cases and paying for the time someone spends checking disagreements. It excludes work the team already does for the original model.
+Moving 10,000 drafts saves $500 in model calls. But every request passes through the routing decision at $0.005 each. That adds $100. Each release adds another $300 to rerun affected cases and review disagreements. I’m counting only the extra testing the team takes on.
 
 <Figure />
 
-With one release the shop spends $1,500 on replies, $100 on routing and $300 on extra tests. It comes out $100 ahead. Change a shared instruction in the middle of the month and repeat the same checks, and the shop spends $2,200.
-
-The only difference between those two months is how often the team needs to rerun the checks.
+With one release, model calls cost $1,500, routing costs $100 and extra tests cost $300. The team comes out $100 ahead. Change shared guidance mid-month and rerun the same checks, and costs reach $2,200.
 
 ## Work backwards from the decision
 
-At this volume, one release adds $400 in routing and testing. Saving $0.05 each time means the shop needs 8,000 eligible messages just to break even. Two releases raise that threshold to 14,000.
+At this volume the team needs 8,000 eligible messages to cover one release. Two releases raise that threshold to 14,000. The mix of requests matters as much as the total.
 
-That gives me a useful question for the person who runs customer support. How many messages can you confidently put in the first group in a quiet month?
+A billing issue might double the queue overnight. Most new questions could concern individual transactions. The team pays to route each one and sends very few to the cheaper model.
 
-I’d look at a few ordinary weeks as well as a sale weekend. A sale might double the queue and fill it with questions about delayed deliveries. The team could end up paying to route twice as many messages while seeing very little extra traffic that qualifies for the cheaper path.
-
-The $100 margin also puts a ceiling on how much new work the change can create. If a mistaken reply costs $5 to investigate and correct, twenty extra corrections use up the entire saving. A false promise to a customer may be unacceptable even if the shop could afford the correction.
+A $100 margin also leaves little room for rework. If each correction takes $5 of staff time, twenty extra corrections use up the entire saving. Some errors, such as promising a reversal that nobody has approved, would rule out the change on quality grounds alone.
 
 ## Test the choice separately from the reply
 
-I’d keep three sets of examples. They tell me who needs to fix a failure.
+1. **Answer quality.** Give each model the same card guide. Include an older statement layout and a missing clause. Check the specific text used to support the reply.
+2. **Routing quality.** Compare “What is a duplicate charge?” with “Is this transaction a duplicate?” Only the second requires an account lookup.
+3. **Conversation quality.** Start with a general question, then ask for a reversal. The assistant needs to recognise that the customer is now asking for an action.
 
-1. **Can the model answer an eligible question?** Give both models the same store directory. Include a holiday exception, two branches with similar names and a missing Sunday entry. Check the answer against the directory.
-2. **Does the right question reach the model?** Label messages before either model sees them. Pair “Are you open?” with “Are you open for my collection?” Check how often the second one slips through.
-3. **Does the conversation hold together?** Start with opening hours. Then ask, “Great, can you keep my bike ready?” The assistant should recognise that the customer is now asking for a commitment.
+I’d keep some conversations aside until the routing rules are settled. Otherwise I could tune the rules to the test cases and still know very little about tomorrow’s queue.
 
-A model can pass the first set beautifully while the service fails the third. Buying a more capable model might leave the real problem untouched.
+## How many model choices do we need?
 
-I’d keep some conversations aside until the routing rules are settled. If I tune the rules against every example I have, a clean result tells me very little about tomorrow’s messages.
+In my four-step example, giving every step four model choices creates up to 256 assignments if every combination is reachable. Giving only one step a second model leaves two paths.
 
-## Be precise about what changed
+<RoutingDiagram name="comparison" />
 
-The second round of testing in this example costs $300 because the instruction is shared. A change to a single store’s closing time might only require checking the directory and a few replies. A change to how the assistant interprets a promise could affect both routes and the handoff between them.
+I wouldn’t test every theoretical path equally. I’d spend time on routes that are common, routes that carry a costly mistake and switches between general questions and individual account requests.
 
-I’d keep a short record of which instructions, sources and tools each route uses. When something changes, the release owner can explain which tests to repeat and why. I’d always keep a few checks that cross the boundary between routes. That’s where the customer can change the nature of the conversation in a single sentence.
+## What I’d recommend
 
-## What I’d recommend to the shop
+Run both paths side by side on approved test cases. Keep the existing service in control while reviewers compare drafts. Record which product guides, prompts and tools each path relies on. When a guide changes, the release owner can then explain which tests need to run again.
 
-I’d run the proposed route alongside the existing one for a limited trial. Only the existing draft would reach the support team for use. I’d budget for the extra calls during the trial and compare the drafts on a sample that includes the difficult handoffs.
+If the numbers hold through a typical release cycle and the second route passes the quality checks, introduce it for one class of general questions. Keep the ability to switch that group back. I’d agree up front on the mistakes that would trigger that decision.
 
-If the second model passes the quality checks and the numbers hold up through an ordinary release cycle, I’d start with one narrow group of questions. I’d keep a way to switch that group back immediately.
-
-The decision I want the team to own is specific. Which customer questions are we prepared to send down this route, what evidence supports that choice, and what would make us reverse it?
-
-For the engineering details, [walk through the Selective Routing Algorithm](/projects/selective-routing-algorithm). It includes a working cost calculator, Python examples and a release plan for a four-step assistant.
+<PracticalLink />

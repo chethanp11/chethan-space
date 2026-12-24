@@ -1,0 +1,148 @@
+// Each scenario changes one decision. Keep technical detail on the linked page.
+type Scenario = [choice: string, observation: string, check: string, action: string, explanation: string];
+export type Decision = {
+  question: string;
+  options: Scenario[];
+  related: string;
+  connection: string;
+};
+
+export const decisions: Record<string, Decision> = {
+  'what-should-an-agent-remember': {
+    question: "What can the next card request reuse?",
+    options: [
+      ["One request", "Collect card C42 at a branch", "Instruction belongs to C42", "Check the new request", "The card service keeps the confirmed instruction. It does not become the default for a future card."],
+      ["Saved preference", "Text for card updates", "Same customer and permission still valid", "Suggest a text update", "The preference concerns the channel. The service still checks consent and the verified destination before sending."],
+      ["Different customer", "Same assistant", "Owner has changed", "Retrieve neither note", "Check the input sent to the model. A polite reply alone cannot prove the earlier customer’s records stayed out."]
+    ],
+    related: '/projects/agent-memory-manager',
+    connection: "Agent Memory Manager keeps a pickup note inside one task and copies a separately approved notification preference. In the walkthrough I close Monday’s session, open another for the same customer and repeat the test for a different customer."
+  },
+  'context-engineering-for-enterprise-ai': {
+    question: "How many of the 12 ACH items are outside the hold queue?",
+    options: [
+      ["Unknown", "12 received", "Hold count missing", "Ask for the hold count", "The received count alone cannot tell us how many items are outside the hold queue."],
+      ["Zero held", "12 received", "12 − 0", "12 outside the queue", "Zero is an observed value. These payments may still have other processing steps."],
+      ["Ten held", "12 received", "12 − 10", "2 outside the queue", "A count of items outside one queue says nothing about whether funds settled."]
+    ],
+    related: '/projects/context-optimizer-tool',
+    connection: "Context Optimizer compares two representations of this payment extract. The same data took 29 tokens in compact JSON and 23 in TOON with o200k_base. In the walkthrough you can inspect six inputs, change the minimum saving and check the answer for each."
+  },
+  'when-is-a-second-model-worth-it': {
+    question: "Which card question can take the cheaper route?",
+    options: [
+      ["Definition", "What is a statement date?", "Approved glossary", "Use a lookup", "A maintained definition may answer this without a model call."],
+      ["Public guidance", "How do I read a statement?", "Approved product guide", "Test the cheaper route", "Only draft general guidance when the source and evaluation support that use."],
+      ["Personal dispute", "Why was I charged twice?", "Account-specific evidence", "Use the dispute workflow", "Changing models cannot establish whether a charge is a duplicate. The case needs the right records and authority."]
+    ],
+    related: '/projects/selective-routing-algorithm',
+    connection: "The Selective Routing Algorithm lets me give one step a second model while keeping three steps fixed. That gives five task–model pairs to check instead of sixteen. The walkthrough lets you change volume and testing costs."
+  },
+  'does-human-review-catch-mistakes': {
+    question: "Should this insurance claim letter go out?",
+    options: [
+      ["First draft", "Repair estimate v1", "New estimate arrived", "Hold the draft", "The repair amount has changed since the draft was prepared."],
+      ["Revised letter", "Updated amount", "Old vehicle registration", "Return for correction", "Compare the vehicle identifier with the claim record before approving the letter."],
+      ["Checked version", "Both fields match", "Reviewer sees supporting files", "Request approval", "This checks the accuracy of a communication. The claim decision is a separate process."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "AppFlow separates a request, its evidence, approval and a receipt. Here I’d attach approval to the exact letter and record the version accepted by the delivery service. The framework lets you test the same handoff with a corporate banking notice."
+  },
+  'explaining-an-alert': {
+    question: "What would the fraud reviewer have seen?",
+    options: [
+      ["First review", "Cardholder response pending", "Only a model flag", "Ask for evidence", "A model flag is a reason to investigate. It cannot establish fraud."],
+      ["Later review", "Customer recognises the payment", "New information arrives", "Update the case", "The earlier reviewer did not have that response. Preserve when it arrived and who verified it."]
+    ],
+    related: '/projects/agent-memory-manager',
+    connection: "Agent Memory Manager lets an investigator recover a retained observation by record ID and version. For a later formal review, I’d also keep an authorised case record outside the temporary session. A checkpoint disappears when the session closes."
+  },
+  'from-dashboards-to-decision-systems': {
+    question: "Did moving analysts reduce the longest wait?",
+    options: [
+      ["Before", "Card reviews · 40 min", "Transfer reviews · 10 min", "Longest wait · 40 min", "The team wants to reduce the longest wait across both fraud queues."],
+      ["After", "Card reviews · 20 min", "Transfer reviews · 45 min", "Longest wait · 45 min", "The card queue improved. Check arrivals and staffing in both queues before attributing the change to the move."]
+    ],
+    related: '/lab/context-quality-score',
+    connection: "Context Quality Score asks whether the evidence covers the decision. If we measure only the card queue, we miss the cost to customers waiting in the transfer queue. I’d check both feeds for the same time window."
+  },
+  'governance-first-ai': {
+    question: "Which corporate banking message can the assistant send?",
+    options: [
+      ["Receipt", "File received", "Matching intake receipt", "Confirm receipt only", "Receipt proves the file arrived. Individual payments can still fail validation."],
+      ["Payment status", "Client asks about settlement", "Only an intake receipt", "Request status evidence", "The assistant needs the status of the individual instruction."],
+      ["Trade documents", "Documents uploaded", "Examination pending", "Acknowledge upload", "A document list cannot establish that the documents meet the terms of a letter of credit."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "In AppFlow I ask teams to name the action they authorise and the evidence they need. Treasury services and trade finance can share receipt checks. Each still owns the test for the statement it makes to a client."
+  },
+  'how-long-does-review-take': {
+    question: "Which clock are you watching?",
+    options: [
+      ["Staff effort", "Reviewer · 8 min", "Product specialist · 5 min", "13 staff minutes", "The ten-minute manual draft is only part of the baseline. Measure the manual checks too."],
+      ["Customer wait", "Request arrives", "Checks and handoffs", "40 minutes elapsed", "The 13 staff minutes fall within this wait. Adding them to 40 would double count time."]
+    ],
+    related: '/frameworks/knowledgeflow',
+    connection: "KnowledgeFlow brings the correct deposit terms beside the customer’s request. I’d repeat the timing exercise with the right edition already visible, both with and without AI. That separates time saved finding the terms from time saved writing the reply."
+  },
+  'human-in-the-loop-for-enterprise-ai': {
+    question: "Does the original approval still apply?",
+    options: [
+      ["Same package", "Response v3", "Recipients and files match", "Release once", "Keep a receipt with the approved package."],
+      ["File replaced", "Response v3", "An attachment has an extra page", "Reopen review", "The covering note is unchanged. The reviewer still needs to check the extra page."],
+      ["Timeout", "Release attempted", "No receipt yet", "Check delivery status", "The package may have arrived. A second send could create a duplicate."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "AppFlow gives approval and delivery their own checkpoints. Switch the notice response to a timeout. The same question applies when an auditor may already have the evidence package."
+  },
+  'knowledge-systems-for-ai-workflows': {
+    question: "Which renewal reminder applies?",
+    options: [
+      ["2025 edition", "Policy issued in 2025", "30-day lead time", "Reminder already due", "With 21 days left, the fictional 30-day reminder date passed nine days ago."],
+      ["2026 edition", "Policy issued in 2026", "14-day lead time", "Due in seven days", "The 14-day reminder date is still ahead."],
+      ["Conflict", "Same issue year", "14 or 30 days", "Ask the owner", "Search ranking cannot settle a conflict between equally authoritative terms."]
+    ],
+    related: '/frameworks/knowledgeflow',
+    connection: "KnowledgeFlow checks the product, market and effective date before choosing a clause. In the guide you can remove an edition or introduce a conflict and see when the assistant should ask the policy owner."
+  },
+  'teaching-teams-to-question-ai': {
+    question: "Can the lender confirm that a home loan is approved?",
+    options: [
+      ["Documents received", "All files uploaded", "No decision recorded", "Acknowledge receipt", "A complete checklist establishes that files arrived."],
+      ["Conditional offer", "Conditions outstanding", "Review the signed terms", "State the conditions", "The draft needs to keep every condition visible. It cannot claim that funds have been released."],
+      ["Funds released", "Payment receipt available", "Verify the loan reference", "Confirm the recorded event", "Use the authorised record and timestamp for this loan. Do not infer that the recipient has been credited."]
+    ],
+    related: '/lab/context-quality-score',
+    connection: "I’d borrow the authority and freshness checks from Context Quality Score. Which system records the decision? Has it changed since the draft was prepared? Those two questions help a new colleague challenge an unsupported claim."
+  },
+  'testing-an-agent-with-missing-data': {
+    question: "What if the extract ends on the right date?",
+    options: [
+      ["Complete", "1–30 April", "30 distinct dates", "300 claims", "At ten new claims a day the monthly count is supported."],
+      ["Middle missing", "1–30 April", "15 April absent", "290 observed claims", "The first and last dates look right. Check the entire date range."],
+      ["Duplicate row", "30 rows", "One date appears twice", "Inspect the 29 dates", "A repeated date can conceal a missing day. Verify the expected grain before comparing totals."]
+    ],
+    related: '/lab/context-quality-score',
+    connection: "Context Quality Score separates coverage from freshness. A claims file can arrive this morning and still omit a week. Switch off coverage and then authority to see why two equal scores need different responses."
+  },
+  'when-is-a-fix-verified': {
+    question: "How much of the risk review is complete?",
+    options: [
+      ["Initial scope", "95 files examined", "100 facilities known", "95% examined", "The first list missed a second portfolio."],
+      ["Full scope", "95 files examined", "120 facilities known", "79.2% examined", "The denominator changed. The team’s work is unchanged."],
+      ["Verified", "80 files verified", "120 facilities known", "66.7% verified", "Forty still need work or verification. That includes 25 files nobody has examined."]
+    ],
+    related: '/lab/context-quality-score',
+    connection: "I use the coverage check in Context Quality Score to ask which portfolios are included. The authority check asks who can verify an exception. Both matter before calling the review complete."
+  },
+  'when-two-dashboards-disagree': {
+    question: "Which week gets a Friday card purchase?",
+    options: [
+      ["Authorisation", "Friday approval", "Use the authorisation time", "Week one", "This answers a question about approvals at the point of sale."],
+      ["Posting", "Monday posting", "Use the posting time", "Week two", "This answers a question about posted account activity."],
+      ["Reversal", "Approval reversed", "No posting in the example", "No posted purchase", "The approval event still occurred. A net measure needs an explicit reversal rule."]
+    ],
+    related: '/frameworks/knowledgeflow',
+    connection: "KnowledgeFlow also works for definitions. I’d store each measure with its owner, effective date and a test transaction. An assistant can then ask which event matters when the word “spend” is ambiguous."
+  },
+};

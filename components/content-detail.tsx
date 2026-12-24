@@ -1,3 +1,4 @@
+import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
 import { Figure } from './figure';
@@ -28,6 +29,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
         <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
           <PageBanner embedded tone={tone} eyebrow={item.category} title={item.title} description={item.summary}>
             <div className="byline">
+              {item.slug !== 'selective-routing-algorithm' && <span>Illustrative case · Fictional data</span>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
             </div>
@@ -39,10 +41,16 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
         <div className="prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue">
           <MDXRemote
             source={item.body}
-            components={{ ...mdxComponents, Figure: () => visual ? <Figure visual={visual} /> : null }}
+            components={{
+              ...mdxComponents,
+              Figure: () => visual ? <Figure visual={visual} /> : null,
+              Decision: () => <ArticleDecision key={item.slug} slug={item.slug} />,
+              PracticalLink: () => <PracticalLink slug={item.slug} />
+            }}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }}
           />
         </div>
+        <RelatedWriting key={item.slug} slug={item.slug} kind={item.kind} />
         <div className="mt-8"><TagList tags={item.tags} /></div>
         <ReadingEnd section={item.kind === 'insights' ? 'writing' : item.kind === 'projects' ? 'projects' : 'frameworks'} />
       </article>

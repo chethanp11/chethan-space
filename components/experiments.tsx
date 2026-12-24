@@ -30,17 +30,17 @@ export function AppFlowDemo() {
   const [approved, setApproved] = useState(false);
   const [receipt, setReceipt] = useState<Receipt>('draft');
   return (
-    <Experiment title="Should the agent send the invitation?" result={nextAction(available, approved, receipt)}>
-      <label>Calendar response
+    <Experiment title="Should the agent send the receipt notice?" result={nextAction(available, approved, receipt)}>
+      <label>Notification service response
         <select value={receipt} onChange={event => setReceipt(event.target.value as Receipt)}>
           <option value="draft">No attempt yet</option>
           <option value="timeout">Timed out after sending</option>
-          <option value="confirmed">Confirmed with an event ID</option>
+          <option value="confirmed">Confirmed with a notice receipt</option>
         </select>
       </label>
       {receipt === 'draft' && <>
-        <Toggle value={available} change={value => { setAvailable(value); setApproved(false); }}>Both calendars show the slot is free.</Toggle>
-        <Toggle value={approved} change={setApproved}>The organiser approved this invitation.</Toggle>
+        <Toggle value={available} change={value => { setAvailable(value); setApproved(false); }}>The intake receipt matches this client and file.</Toggle>
+        <Toggle value={approved} change={setApproved}>The reviewer approved this text and destination.</Toggle>
       </>}
     </Experiment>
   );
@@ -50,8 +50,8 @@ export function KnowledgeDemo() {
   const [year, setYear] = useState(2026);
   const [source, setSource] = useState('complete');
   return (
-    <Experiment title="Which policy applies to this order?" result={selectGuide(year, source === 'missing', source === 'conflict')}>
-      <label>Year of purchase
+    <Experiment title="Which reminder schedule applies?" result={selectGuide(year, source === 'missing', source === 'conflict')}>
+      <label>Policy issue year
         <select value={year} onChange={event => setYear(Number(event.target.value))}>
           <option>2025</option><option>2026</option>
         </select>

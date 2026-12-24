@@ -1,6 +1,6 @@
 ---
 title: Context Optimizer Tool
-summary: Test whether a more compact data format reduces the cost of model calls while preserving the accuracy of answers.
+summary: Compare JSON and TOON for payment queues, card products, fraud alerts and insurance claims. See the exact inputs and test when to keep JSON.
 date: '2026-12-22'
 tags: [Python, JSON, TOON]
 category: Context engineering
@@ -9,67 +9,140 @@ featured: true
 repository: context-optimizer-tool
 ---
 
-## Where the conversion belongs
+I built this Python tool to answer a small question before a model call. Given the records the application is allowed to send, would a different representation reduce the input size without changing the parsed values?
 
-When a service sends thousands of rows to a model, a JSON table might repeat the same field names hundreds of times. My Python utility converts a copy to Token-Oriented Object Notation (TOON) at the point where the table enters a prompt. The application still reads and writes JSON.
+The answer depends on the shape of the data and the unit I count. For 50 payment desks, the same table went from 655 to 410 tokens. A nested insurance claim actually took one more token in the alternative format.
+
+<ToolDiagram name="payloads" />
+
+<nav className="route-nav" aria-label="Optimizer walkthrough">
+  <a href="#compare">Try six inputs</a>
+  <a href="#selection">Selection logic</a>
+  <a href="#reproduce">Reproduce the counts</a>
+  <a href="#evaluate">Check answer quality</a>
+</nav>
+
+<h2 id="compare">Compare six real conversions</h2>
+
+These are recorded outputs from the [comparison script](https://github.com/chethanp11/context-optimizer-tool/blob/main/examples/compare.py) using fictional records. Select an input and change the unit. Move the minimum saving above the difference to see when the decision switches back to JSON. Expand the question below each result for the expected answer.
+
+<FormatLab />
+
+## 1. Payment queues and missing values
+
+The wire desk received 15 instructions and has six on hold. The ACH desk received 12 but has no hold count. We’re looking at one snapshot of the same intake period. Each held item is part of the received count.
+
+In Token-Oriented Object Notation (TOON), both rows share field names.
+
+```text
+queues[2]{desk,received,held}:
+  Wire,15,6
+  ACH,12,null
+```
+
+The compact JSON uses 92 bytes and 29 tokens. TOON uses 56 bytes and 23 tokens. At a minimum saving of six tokens the tool selects TOON. At seven it keeps JSON.
+
+I’d ask for the number outside the hold queue. The answer is nine for Wire and unknown for ACH. Then I’d replace `null` with `0`. Only the ACH answer should change. Neither answer establishes settlement.
+
+## 2. Fifty desks with the same fields
+
+The script generates desk IDs D01 through D50. For each index `i`, received is `20 + i` and held is `i % 5`. D37 therefore has 57 received, two held and 55 outside the hold queue.
+
+D38 has 58 received and three held. It also produces 55. If I score only the final number, a model can read the wrong row and pass. My answer key includes the desk ID and both source values.
+
+Sharing a header across 50 rows saves 245 tokens in this example. If the request only needs D37, I’d filter to that row first and compare again.
+
+## 3 and 4. Short lists and mixed fraud events
+
+A list of alert counts, `[1,2,3]`, already takes seven JSON tokens. The TOON form `[3]: 1,2,3` takes nine. For a sequence of different event fields the gap grows.
+
+```json
+[{"channel":"ATM"},{"alerts":20},{"reviewed":false}]
+```
+
+The three objects have different keys. There’s no common table heading, and TOON uses 21 tokens against 15 for JSON. The assistant should keep the review flag false. An alert count cannot tell us whether the events were investigated.
+
+## 5. Card codes, commas and zero
+
+```text
+items[2]{code,name,held}:
+  "0012","Card, debit",0
+  "0013","Card, credit",null
+```
+
+The quotes preserve leading zeros and keep the comma inside the product name. This saves four tokens. Ask which product explicitly reports zero holds. A useful result preserves the exact string `"0012"` and leaves the status of `"0013"` unknown.
+
+## 6. An insurance claim with nested documents
+
+The last input contains two documents and a separate review status. It goes from 127 bytes to 108 but from 39 tokens to 40. Switch the measurement in the interactive example and watch the selection reverse.
+
+```text
+claim:
+  id: C7
+  files[2]{type,pages}:
+    bill,2
+    form,1
+  review:
+    team: claims
+    complete: false
+```
+
+Three pages across two documents do not establish a completed review. I’d test both the page total and the status.
+
+<h2 id="selection">Where I put the conversion</h2>
 
 <Figure />
 
-## A tiny example
+The application keeps JSON in storage and for its API and tool contracts. Immediately before building the prompt, it can compare a copy in two formats. The comparison uses compact JSON without formatting spaces as the baseline.
 
-For two rows with matching fields, the column names appear once.
+<ToolDiagram name="selection" />
 
-```text
-regions[2]{region,orders}:
-  South,120
-  West,94
-```
+The parser rejects duplicate keys and non-finite numbers. The verified path decodes TOON and compares it with the parsed input. It checks nested lists, object keys and values, including the difference between a boolean and a number. Fractional numbers use Python’s normal floating-point precision. The comparison cannot recover precision already lost during parsing.
 
-## What to measure
+In automatic mode an unsuccessful TOON check gives `toon_check_failed` with a missing TOON size. Invalid source JSON is an input error. The tool cannot fall back to data it couldn’t parse.
 
-Run the same question with both versions of the table. Count the tokens in each complete prompt using the target model’s tokenizer. Then compare the answers, especially for missing values and nested records. A shorter prompt is useful only if the model still reads the data correctly.
+<h2 id="reproduce">Run the same measurements</h2>
 
-## Reproduce the conversion
-
-From a checkout of the GitHub project, use Python 3.10 or later.
-
-```sh
-python -m pip install .
-context-optimizer examples/context.json
-```
-
-For the exact two rows above, try this in Python after installing the package.
-
-```python
-from context_optimizer_tool import json_to_toon
-
-rows = '{"regions":[{"region":"South","orders":120},{"region":"West","orders":94}]}'
-print(json_to_toon(rows))
-```
-
-## Let the tool compare both formats
-
-The default command always produces TOON. For an automatic comparison, run the same file with these options.
-
-```sh
-context-optimizer examples/context.json --format auto --stats
-```
-
-The tool checks that decoding the TOON returns the same parsed value. It keeps compact JSON on a tie or if the TOON check fails. The selected payload goes to standard output and a separate stats record goes to standard error.
-
-Check the unit before reading the saving. The default is UTF-8 bytes. To measure tokens for a model that uses the following encoding, install the optional tokenizer and name the encoding explicitly.
+From a [checkout of the repository](https://github.com/chethanp11/context-optimizer-tool) with Python 3.10 or later, install the optional tokenizer and run the script. The first tokenizer run may download its vocabulary. These commands make no model calls.
 
 ```sh
 python -m pip install '.[tokens]'
-context-optimizer examples/context.json --format auto --encoding o200k_base --stats
+python -m unittest discover -s tests -v
+python examples/compare.py
+python examples/compare.py --encoding o200k_base
+python examples/compare.py --encoding o200k_base --show nested
+context-optimizer examples/queues.json --format auto --stats --encoding o200k_base --min-savings 7
 ```
 
-This counts the payload. It leaves out message framing, extra instructions and the cost of a retry. [Work through the complete cost comparison](/insights/context-engineering-for-enterprise-ai).
+The last command keeps JSON and reports `below_threshold`. The CLI sends the selected payload to standard output and the stats record to standard error. The plain CLI command without `--format auto` forces TOON. The Python comparison functions default to automatic selection.
 
-## Give both prompts the same test
+<details className="route-notes">
+<summary>Use the Python API inside a prompt builder</summary>
 
-Ask which region has more orders and by how many. The expected answer is South by 26. Next, remove the West order count and ask again. The model should flag the missing value. Treating it as zero would make the comparison wrong.
+```python
+import tiktoken
+from context_optimizer_tool import optimize_file
 
-I would record the model version, the full input token count and the answer for each run. A difference on this tiny table is a reason to investigate further. It cannot establish savings for another dataset.
+encoding = tiktoken.get_encoding("o200k_base")
+result = optimize_file(
+    "examples/queues.json",
+    count_tokens=lambda text: len(encoding.encode_ordinary(text)),
+    min_savings=6,
+)
+assert (result.json_size, result.toon_size) == (29, 23)
+assert result.format == "toon"
+print(result.reason, result.savings)
+print(result.text)
+```
 
-[Check the quality of the input evidence](/lab/context-quality-score).
+Pass `result.text` as data and label it with `result.format`. The library doesn’t filter sensitive fields, enforce access or neutralise instructions hidden in records. Apply those controls in your application.
+
+</details>
+
+<h2 id="evaluate">What I would measure before adopting it</h2>
+
+These counts use toon-format 1.2.0 and tiktoken 0.14.0 with o200k_base. They cover only the serialized payload. If TOON needs a longer instruction, include it in the comparison. A six-token advantage can vanish before the model reads the first record.
+
+I’d run both formats against the same questions and model version. Compare the exact record IDs, numeric answers, missing values, latency, retries and cost per correct completion. The decisions here follow the measured size threshold. They make no claim about a model’s accuracy.
+
+[Read the cost and quality perspective](/insights/context-engineering-for-enterprise-ai) or [check whether the underlying evidence is complete](/lab/context-quality-score).

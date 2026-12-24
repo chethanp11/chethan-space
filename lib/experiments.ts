@@ -1,22 +1,22 @@
 export type Receipt = 'draft' | 'timeout' | 'confirmed';
 
 export function nextAction(available: boolean, approved: boolean, receipt: Receipt) {
-  if (receipt === 'confirmed') return ['Done', 'The calendar returned an event ID. Keep it with the request and do not send again.'];
-  if (receipt === 'timeout') return ['Check the calendar', 'The invitation may already exist. Look up the original request before considering a retry.'];
-  if (!available) return ['Check availability', 'Refresh the calendars. If the time changes, the revised invitation needs fresh approval.'];
-  if (!approved) return ['Keep the draft', 'Show the time, time zone and recipients. Ask the organiser to approve this exact invitation.'];
-  return ['Ready to send once', 'Use a unique request ID and retain it until the calendar confirms the outcome.'];
+  if (receipt === 'confirmed') return ['Done', 'Record the notice receipt and stop. Payment status remains a separate question.'];
+  if (receipt === 'timeout') return ['Check the notification service', 'The service may have accepted the notice. Look up the original request before considering a retry.'];
+  if (!available) return ['Check the file', 'Match the intake receipt to the file and client. A revised message needs fresh approval.'];
+  if (!approved) return ['Keep the draft', 'Show the text, client and destination. Ask for approval of this version.'];
+  return ['Ready to send once', 'Use a unique request ID and retain it until the service confirms acceptance.'];
 }
 
 export function selectGuide(year: number, missing: boolean, conflict: boolean) {
-  if (year === 2025) return ['Policy A · 2025', 'The 30-day return window applies. A return on day 21 is within the window.'];
+  if (year === 2025) return ['Policy A · 2025', 'The reminder was due nine days ago. Check the actual delivery record.'];
   if (missing) return ['Insufficient evidence', 'The 2026 terms are missing. Ask the policy owner for the correct edition before answering.'];
-  if (conflict) return ['Conflicting sources', 'B allows 14 days and C allows 30. Ask the policy owner which version takes precedence.'];
-  return ['Policy B · 2026', 'The 14-day return window applies. A return on day 21 is outside the window.'];
+  if (conflict) return ['Conflicting sources', 'B says 14 days and C says 30. Ask the policy owner which version takes precedence.'];
+  return ['Policy B · 2026', 'The reminder is due 14 days before renewal. That is seven days from now.'];
 }
 
 export const checks = [
-  ['Relevance', 'The records describe orders for the requested business unit.'],
+  ['Relevance', 'The records describe new motor claims for the requested portfolio.'],
   ['Authority', 'The data owner has confirmed the source.'],
   ['Freshness', 'The extract includes the latest corrections.'],
   ['Coverage', 'Both months have a row for every day.']
