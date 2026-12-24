@@ -12,6 +12,7 @@ export type IconName =
   | 'governance'
   | 'linkedin'
   | 'spark'
+  | 'youtube'
   | 'systems';
 
 const paths: Record<IconName, string[]> = {
@@ -31,6 +32,7 @@ const paths: Record<IconName, string[]> = {
   governance: ['M12 3l7 3v5c0 4.5-2.8 8.2-7 10-4.2-1.8-7-5.5-7-10V6l7-3z', 'M9 12l2 2 4-5'],
   linkedin: ['M6 9v10', 'M6 5v.01', 'M10 19v-6c0-2 1.2-4 3.6-4 2.2 0 3.4 1.5 3.4 4v6', 'M10 9v10'],
   spark: ['M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z'],
+  youtube: ['M2 12Q2 6 4 5.5Q12 4 20 5.5Q22 6 22 12Q22 18 20 18.5Q12 20 4 18.5Q2 18 2 12Z', 'M10 9L15 12L10 15Z'],
   systems: ['M7 7h4v4H7z', 'M13 13h4v4h-4z', 'M13 7h4v4h-4z', 'M7 13h4v4H7z']
 };
 

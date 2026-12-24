@@ -40,8 +40,8 @@ export function Interests() {
       <article>
         <Icon name="education" />
         <h3>Mentoring young builders</h3>
-        <p>My favourite part of teaching is watching a young builder find a bug and explain the fix. In my free 10-week workshop, learners use AI to turn their own idea into a working demo.</p>
-        <Link className="more" href="/workshop-interest">Free 10-week workshop →</Link>
+        <p>My favourite part of teaching is watching a young builder find a bug and explain the fix. In my free 3-day workshop, learners use AI to turn their own idea into a working demo.</p>
+        <Link className="more" href="/workshop-interest">Free 3-day workshop →</Link>
       </article>
     </div>
   );
