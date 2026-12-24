@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/check-analytics.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test \"tests/**/*.test.ts\"",
@@ -15,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.2",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^3.0.1",
     "gray-matter": "4.0.3",
     "next": "16.2.6",

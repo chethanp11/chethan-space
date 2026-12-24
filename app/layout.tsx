@@ -1,3 +1,5 @@
+import { PublicAnalytics } from '@/components/public-analytics';
+import { publicPages } from '@/lib/public-pages';
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope/index.css';
 import './globals.css';
@@ -38,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <PublicAnalytics paths={[...publicPages().keys()]} />
       </body>
     </html>
   );

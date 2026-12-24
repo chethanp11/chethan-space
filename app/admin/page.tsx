@@ -1,3 +1,5 @@
+import { Traffic } from './traffic';
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { cookieName, signedIn } from '@/lib/admin-auth';
@@ -24,7 +26,7 @@ function Login({ setup, error }: { setup: boolean; error?: string }) {
     <div className="mx-auto max-w-md rounded-3xl border border-ink-200 bg-ink-50 p-6 sm:p-9">
       <p className="kicker">Admin</p>
       <h1 className="mb-3 mt-4 text-3xl font-extrabold tracking-tight">{setup ? 'Set your password' : 'Sign in'}</h1>
-      <p className="text-ink-700">{setup ? 'Enter your one-time setup code and choose a password with at least 15 characters.' : 'Use your password to view workshop submissions.'}</p>
+      <p className="text-ink-700">{setup ? 'Enter your one-time setup code and choose a password with at least 15 characters.' : 'Use your password to view site traffic and workshop submissions.'}</p>
       <form action="/admin/access" method="post" className="mt-6 space-y-5 text-sm font-bold">
         {setup && <label className="block">Setup code
           <input className={field} name="invite" type="password" autoComplete="one-time-code" maxLength={100} required />
@@ -47,6 +49,7 @@ async function Submissions({ requested }: { requested: number }) {
   if (!data) return <p role="alert">Couldn’t load workshop submissions. Please refresh to try again.</p>;
   const { total, recent, rows, page, pages } = data;
   return <>
+    <h2 className="mb-4 text-2xl">Free 3-day workshop</h2>
     <dl className="mb-8 grid grid-cols-2 gap-3 sm:gap-5">
       {[['Total submissions', total], ['Last 7 days', recent]].map(([label, count]) => (
         <div key={label} className="rounded-2xl border border-ink-200 bg-ink-50 p-4 sm:p-6">
@@ -55,7 +58,7 @@ async function Submissions({ requested }: { requested: number }) {
         </div>
       ))}
     </dl>
-    <h2 className="text-2xl">Workshop interest</h2>
+    <h3>Workshop interest</h3>
     <p className="mb-5 mt-2 text-sm text-ink-700">{total ? 'Newest first · All times in IST · Open a name for details.' : 'No submissions yet.'}</p>
     {rows.map(row => (
       <details key={row.id} className="border-t border-ink-200 py-2">
@@ -78,7 +81,7 @@ async function Submissions({ requested }: { requested: number }) {
   </>;
 }
 
-export default async function Admin({ searchParams }: { searchParams: Promise<{ error?: string; page?: string }> }) {
+export default async function Admin({ searchParams }: { searchParams: Promise<{ error?: string; page?: string; days?: string }> }) {
   const query = await searchParams;
   const account = await readOwner().catch(() => null);
   if (!account) return <div className="wrap band"><h1 className="text-2xl font-bold">Admin unavailable</h1><p>Couldn’t connect to private storage. Please try again later.</p></div>;
@@ -90,12 +93,17 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
     <section className="wrap band">
       <div className="mx-auto max-w-3xl">
         <div className="heading">
-          <div><p className="kicker">Admin</p><h1 className="mt-3 text-3xl font-extrabold">Free 3-day workshop</h1></div>
+          <div><p className="kicker">Admin</p><h1 className="mt-3 text-3xl font-extrabold">Site overview</h1></div>
           <form action="/admin/access" method="post">
             <button type="submit" className="more" name="action" value="logout">Sign out</button>
           </form>
         </div>
-        <Submissions requested={Number(query.page)} />
+        <Suspense fallback={<p className="mb-8">Loading website traffic…</p>}>
+          <Traffic days={query.days === '1' ? 1 : query.days === '30' ? 30 : 7} />
+        </Suspense>
+        <section id="registrations">
+          <Submissions requested={Number(query.page)} />
+        </section>
       </div>
     </section>
   );
