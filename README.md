@@ -96,7 +96,7 @@ The free workshop uses a same-origin form. Submissions go to a configured privat
 
 AppFlow, KnowledgeFlow and Context Quality Score use interactive MDX components. The examples run locally in the browser with fictional inputs. The decision rules in `lib/experiments.ts` have deterministic tests.
 
-The selective routing article uses four SVGs from [the routing repository](https://github.com/chethanp11/selective-routing-algorithm/tree/672b454e387b41bbb02c34cd0b6b11e9ff61e106/docs/diagrams). Its calculator reproduces the synthetic coding example in `demo/build.py`. When updating that example, check the diagrams, phone-sized SVGs, request trace, cost constants, article snippets, tests and the social preview at `/share/selective-routing-algorithm?v=2` together.
+The selective routing article uses four SVGs from [the routing repository](https://github.com/chethanp11/selective-routing-algorithm/tree/d280c145fecab99a01d30fa1497dca5a9fd80ca1/docs/diagrams). The request trace adds a separate fallback example with model E. Its calculator reproduces the synthetic coding example in `demo/build.py`. When updating that example, check the diagrams, phone-sized SVGs, request trace, cost constants, article snippets, tests and the social preview at `/share/selective-routing-algorithm?v=2` together.
 
 The footer links to the owner's YouTube channel and to `/admin`. The free three-day workshop form remains available via Beyond work and Contact. The read-only dashboard uses production private Blob storage, lists recent submissions in IST and excludes the original form verification record. A webhook-only deployment does not support reading responses.
 

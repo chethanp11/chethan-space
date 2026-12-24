@@ -24,6 +24,6 @@
 <text x="252.0" y="211.0" fill="#065f46" font-weight="700" font-size="15" text-anchor="middle">Model D</text>
 <text x="252.0" y="230.0" fill="#065f46" font-weight="400" font-size="13.6" text-anchor="middle">Higher score</text>
 <rect x="13" y="263" width="314" height="49" rx="10" fill="#ffe4e6" stroke="#fda4af"/>
-<text x="170.0" y="283.5" fill="#9f1239" font-weight="700" font-size="15" text-anchor="middle">If neither qualifies</text>
-<text x="170.0" y="302.5" fill="#9f1239" font-weight="400" font-size="13.6" text-anchor="middle">Stop without calling a model</text>
+<text x="170.0" y="283.5" fill="#9f1239" font-weight="700" font-size="15" text-anchor="middle">If both fail, check the fallback</text>
+<text x="170.0" y="302.5" fill="#9f1239" font-weight="400" font-size="13.6" text-anchor="middle">If none qualifies, request review</text>
 </svg>

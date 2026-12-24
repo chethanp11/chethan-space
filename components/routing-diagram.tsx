@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-// Desktop originals from chethanp11/selective-routing-algorithm at 672b454.
+// Desktop diagrams mirror chethanp11/selective-routing-algorithm/docs/diagrams.
 // Narrow layouts preserve the same relationships with larger labels.
 const diagrams = {
   comparison: {
@@ -9,11 +9,11 @@ const diagrams = {
   },
   architecture: {
     height: 618, mobileHeight: 485,
-    description: 'The planner compares candidates offline. People approve the map. The runtime uses it to select one eligible model or stop. The release planner uses it to identify changes.'
+    description: 'The planner compares candidates offline. People approve the map. If no primary qualifies, the router checks an approved fallback or requests review. The release planner uses it to identify changes.'
   },
   coding: {
     height: 329, mobileHeight: 327,
-    description: 'Routine coding goes to the cheaper model C. Only D qualifies for complex coding. When neither qualifies, the router stops.'
+    description: 'Routine coding goes to the cheaper model C. Only D qualifies for complex coding. If both fail, check an approved fallback against the same limits or request review.'
   },
   release: {
     height: 374, mobileHeight: 326,

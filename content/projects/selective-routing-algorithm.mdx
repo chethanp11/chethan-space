@@ -63,7 +63,19 @@ Renaming a local variable is usually straightforward. Renaming a field that othe
 
 In this example, C scores 0.87 on coding. I subtract a margin of 0.04 for uncertainty, which leaves **0.83**. D scores 0.93 with a margin of 0.02, leaving **0.91**. The dark line below marks the minimum score.
 
+### What if neither model qualifies?
+
+Suppose a complex request has a budget of $0.00750. C misses the quality minimum. D needs $0.00800 once I allow for a longer answer. I’d keep both limits in place.
+
+For this example I’ve approved a slower **fallback model E** for coding. It scores 0.88 after the uncertainty margin and needs $0.00600 including the buffer. The router checks E only when C and D both fail. Even if E is cheaper than D, it stays in reserve when D qualifies.
+
+Try **Fallback**, then **Review** to see what changes when the budget drops to $0.00550.
+
 <RoutingTrace />
+
+At the lower budget, even E is too expensive. The router returns `no_match` with `next_action="review"`. My application can hold that request for a person to review and carry on with the next one. It should never treat a missing query as a completed report.
+
+Approving E adds a sixth task–model pair. That’s 100 extra initial checks in this example, plus tests for the handoff. The cost and release examples below use the original four models and exclude E.
 
 <details className="route-notes">
 <summary>Why can a $0.00720 call exceed a $0.00750 budget?</summary>
@@ -72,7 +84,7 @@ The price assumes 200 output tokens. I leave 25% room for a longer answer, so th
 
 The application supplies the difficulty, either directly or through a classifier. The router also checks capabilities, context size, output limits and any latency requirement. A request can narrow the approved list. It can’t add a model.
 
-When neither model qualifies, the router returns `no_match`. When one qualifies and wins, the application can call its adapter once. Any retry is the application’s decision.
+The dispatcher calls one selected model. Fallback happens before that call. If the call itself fails, the application decides whether to retry.
 
 </details>
 
@@ -134,7 +146,7 @@ Open the local file printed by the second command. Switch between a prompt rewri
 ### 1. Compare the fixed route and the pair
 
 ```python
-from demo.build import CATALOG, FIXED, request
+from demo.build import CATALOG, FIXED, RESERVE, request
 from router import route_request
 from routing_plan import recommend_route, evaluation_plan
 
@@ -158,22 +170,28 @@ approved = {
     **FIXED,
     "coding": ["mid-engineer", "frontier-max"],
 }
-options = {"task_routes": approved}
+options = {
+    "task_routes": approved,
+    "task_fallbacks": {"coding": RESERVE["id"]},
+}
 
 def choose(tier, **limits):
     inputs = {**request(tier), **limits}
-    return route_request(CATALOG, inputs, options)
+    return route_request([*CATALOG, RESERVE], inputs, options)
 
 easy = choose("medium")
 hard = choose("high")
 assert easy["selected"]["model_id"] == "mid-engineer"
 assert hard["selected"]["model_id"] == "frontier-max"
 
-blocked = choose("high", max_cost=0.00750)
-assert blocked["status"] == "no_match"
+backup = choose("high", max_cost=0.00750)
+assert backup["selected"]["model_id"] == "reserve-e"
+
+pending = choose("high", max_cost=0.00550)
+assert pending["next_action"] == "review"
 ```
 
-Inspect `blocked["excluded"]` to see why each model failed.
+Inspect `pending["excluded"]` for all three reasons. The application owns the review queue.
 
 ### 3. Scope the combined release
 
@@ -190,6 +208,14 @@ assert plan["routing_replay_tasks"] == ["coding"]
 assert plan["workflow_review_tasks"] == [
     "coding", "reasoning"
 ]
+
+# Separately, adding E to the original map.
+extra = evaluation_plan(
+    approved, previous_routes=approved,
+    task_fallbacks=options["task_fallbacks"],
+    cases_per_pair=100,
+)
+assert extra["component_runs"] == 100
 ```
 
 </details>
