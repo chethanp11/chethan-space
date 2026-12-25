@@ -84,7 +84,7 @@ featureImage: /images/example.png
 
 For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
 
-Publish all writing in `content/insights`. The homepage selects six pieces in components/perspectives.tsx. The lead chart uses the same monthly costs as the routing essay in lib/visuals.ts. The searchable index lists every article by date with reading times. Set `inDepth: true` on detailed articles to display a small In-depth label in the same list. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their original URLs.
+Publish all writing in `content/insights`. For the eight AI Economics articles, edit the existing MDX file in place to keep shared URLs working. Keep `category: AI Economics` and the numeric `economicsPart` (1 through 8). The homepage and searchable Writing index show the series in part order. The lead chart uses the same monthly costs as the routing essay in `lib/visuals.ts`. Other essays appear once under More perspectives in date order. The series index is at `/insights#ai-economics`. Set `inDepth: true` on detailed articles to display a small In-depth label in the same list. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their original URLs.
 
 Use a unique slug across all collections. Add an entry in `lib/visuals.ts` for the banner and insert one `<Figure />` where the diagram helps explain the example. The social preview at `/share/[slug]` uses the page title, category and accent colour.
 

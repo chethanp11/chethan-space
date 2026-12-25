@@ -1,11 +1,28 @@
 ---
-title: How to test whether human review catches mistakes
-summary: A motor claim letter has the correct repair estimate and the wrong vehicle registration. How often would a reviewer catch it?
-date: '2026-12-23'
-tags: [AI safety, Human review, Evaluation, Insurance]
-category: AI safety
+title: The Cost of Getting It Wrong
+summary: An arrears rate falls from 3% to 2.5% without anyone making a payment. What does it cost to catch the mistake before approval?
+date: '2026-12-25'
+tags: [Lending, Quality-Adjusted Cost Evaluator, Denominator, AI safety, Human review, Evaluation, Insurance]
+category: AI Economics
+economicsPart: 5
 inDepth: true
 ---
+
+A lending report says 30 out of 1,000 eligible accounts are overdue. The next draft divides the same 30 by all 1,200 accounts, including 200 that don’t belong in the measure. It announces an improvement from 3% to 2.5%.
+
+Every number in the draft appears in the source. The division is correct. The improvement disappears as soon as someone checks who belongs in the denominator.
+
+## What does an approved report cost?
+
+I’d test a Quality-Adjusted Cost Evaluator on the same cases with two models and a common accuracy threshold. Give reviewers the underlying records and hide which model wrote each draft. Include clean reports as well as deliberately changed denominators.
+
+Count generation and routine verification for every attempt. For errors caught before release, add only the extra correction and recheck. For errors that escape, use the probability of escape times its downstream cost, or the observed cost once known. Never charge both for the same incident.
+
+Divide the total by approved reports and show the missed errors alongside it. A cheaper model can still win if a simple independent denominator check reliably catches the issue. I’d test that before paying for a larger model.
+
+But how reliable is the review itself?
+
+## A field the reviewer might skip
 
 A motor insurer receives a revised repair estimate. An assistant updates the amount in the customer letter and accidentally brings back the registration number from an earlier, incorrect draft.
 

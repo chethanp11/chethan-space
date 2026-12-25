@@ -2,6 +2,7 @@ import { RoutingShare } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
+import { partLabel } from '@/lib/economics';
 import { decisions } from '@/lib/perspectives';
 import { visuals } from '@/lib/visuals';
 
@@ -30,7 +31,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 76, background: '#10203c', color: 'white', borderBottom: '18px solid ' + accent }}>
       <div style={{ display: 'flex', alignItems: 'center', color: accent, letterSpacing: 3, fontSize: 27 }}>
         <div style={{ width: 56, height: 4, marginRight: 20, background: accent }} />
-        {item.category.toUpperCase()}
+        {item.category.toUpperCase() + (item.economicsPart ? '  ·  ' + partLabel(item.economicsPart).toUpperCase() : '')}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>

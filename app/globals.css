@@ -532,3 +532,15 @@ input, textarea, select { min-width: 0; max-width: 100%; }
   .sample-row > div { grid-row: 2; grid-column: 1/-1; }
   .format-pair pre { max-height: 10rem; }
 }
+
+.reading .series-number, .series-nav span {
+  color: var(--blue);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+.series-nav { max-width: 65ch; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.series-nav > div { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 1rem; }
+.series-nav > div a { flex: 1 1 15rem; font-weight: 750; line-height: 1.45; }
+.series-nav span { display: block; font-size: .8rem; margin-bottom: .3rem; }
+.series-nav a:hover { color: var(--blue); text-decoration: underline; }

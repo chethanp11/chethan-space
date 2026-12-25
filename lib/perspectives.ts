@@ -8,6 +8,16 @@ export type Decision = {
 };
 
 export const decisions: Record<string, Decision> = {
+  'when-should-ai-not-be-used': {
+    question: 'What can the report say about this branch?',
+    options: [
+      ['Balances only', '$10m to $9.4m', '6% decline', 'Flag for review', 'SQL supplies the totals. The threshold triggers a flag. Neither identifies the cause.'],
+      ['Verified withdrawal', '$600,000 decline', '$500,000 explained', '$100,000 still open', 'A template can state both amounts. A model can summarise supporting notes if the reviewer needs more detail.'],
+      ['Missing close', 'Opening balance only', 'No closing balance', 'Request the missing data', 'A missing value is different from a zero balance. Neither a percentage change nor a cause is available.']
+    ],
+    related: '/lab/context-quality-score',
+    connection: 'Context Quality Score helps test whether the evidence supports the question. Try separating the evidence needed to flag a change from the evidence needed to explain it.'
+  },
   'what-should-an-agent-remember': {
     question: "What can the next card request reuse?",
     options: [

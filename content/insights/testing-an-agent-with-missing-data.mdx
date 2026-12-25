@@ -1,10 +1,25 @@
 ---
-title: Would an AI agent notice a missing week of claims?
-summary: Remove a week of insurance claims. Then check whether the assistant still tries to explain a decline.
-date: '2026-12-23'
-tags: [Insurance, Evaluation, AI agents]
-category: AI safety
+title: The Diminishing Returns of Agentic AI
+summary: Card declines spike. When does another round of investigation uncover a cause, and when does it just delay the answer?
+date: '2026-12-25'
+tags: [Agent Execution Optimizer, Card declines, Latency, Insurance, Evaluation, AI agents]
+category: AI Economics
+economicsPart: 6
 ---
+
+Card declines doubled on Friday evening. An agent points to a change in fraud rules. A second pass finds that payment attempts also doubled. The decline rate hasn’t moved.
+
+That check earns its place. A third pass could still matter if a particular merchant group saw a sharp increase hidden by the portfolio average. I’d give the agent another pass if it can name the missing comparison and get the data to make it.
+
+## What would change my mind?
+
+I’d test an Agent Execution Optimizer on simulated incidents with known explanations. Keep the answer after each pass. Ask an independent reviewer to score what the next pass fixed and which correct answers it spoiled. Measure the extra cost and time to a usable answer.
+
+For each type of case, continue only while the expected value of the additional errors prevented exceeds the extra computation and delay, within the response deadline. Required checks still apply. When the evidence is unavailable, say what’s missing and escalate if needed.
+
+A useful test for that stopping rule is to give the agent a problem that no amount of rethinking can solve.
+
+## Remove a week of insurance claims
 
 Ask an assistant why fewer motor claims arrived in April. Give it two complete months of daily counts. Then remove the last week and ask again.
 

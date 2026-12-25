@@ -16,6 +16,7 @@ export type ContentMeta = {
   status?: string;
   featured?: boolean;
   inDepth?: boolean;
+  economicsPart?: number;
   repository?: string;
   coverImage?: string;
   featureImage?: string;
@@ -67,6 +68,7 @@ export function getCollection(kind: ContentKind): ContentItem[] {
         status: typeof data.status === 'string' ? data.status : undefined,
         featured: Boolean(data.featured),
         inDepth: data.inDepth === true,
+        economicsPart: kind === 'insights' && Number.isInteger(data.economicsPart) ? data.economicsPart : undefined,
         repository: typeof data.repository === 'string' ? data.repository : undefined,
         coverImage: typeof data.coverImage === 'string' ? data.coverImage : undefined,
         featureImage: typeof data.featureImage === 'string' ? data.featureImage : (typeof data.coverImage === 'string' ? data.coverImage : undefined),
@@ -95,6 +97,7 @@ export function getCollectionMeta(kind: ContentKind): ContentMeta[] {
     status: item.status,
     featured: item.featured,
     inDepth: item.inDepth,
+    economicsPart: item.economicsPart,
     repository: item.repository,
     coverImage: item.coverImage,
     featureImage: item.featureImage,

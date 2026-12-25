@@ -27,6 +27,24 @@ test('public collections have complete entries and exclude placeholders', () => 
   }
 });
 
+import { economicsSeries, partLabel } from '../lib/economics.ts';
+
+test('AI Economics keeps its reading order and original links, even in filtered results', () => {
+  const items = getCollectionMeta('insights');
+  const series = economicsSeries([...items].reverse());
+  assert.deepEqual(series.map(item => item.economicsPart), [1,2,3,4,5,6,7,8]);
+  assert.equal(items.filter(item => item.category === 'AI Economics').length, series.length);
+  assert.ok(series.every(item => item.category === 'AI Economics'));
+  assert.deepEqual(series.map(item => item.slug), [
+    'when-is-a-second-model-worth-it', 'context-engineering-for-enterprise-ai',
+    'what-should-an-agent-remember', 'when-should-ai-not-be-used',
+    'does-human-review-catch-mistakes', 'testing-an-agent-with-missing-data',
+    'governance-first-ai', 'how-long-does-review-take'
+  ]);
+  const subset = economicsSeries(items.filter(item => item.tags.includes('Insurance')));
+  assert.deepEqual(subset.map(item => partLabel(item.economicsPart)), ['Part 05', 'Part 06']);
+});
+
 import { visuals } from '../lib/visuals.ts';
 
 test('every article, project and implementation guide has a cover and an inline explanation', () => {
@@ -49,7 +67,7 @@ test('illustrative figures reconcile to the worked examples', () => {
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
-test('writing has a single dated list with reading times for every article', () => {
+test('writing metadata has unique slugs and dates with reading times for every article', () => {
   const writing = getCollectionMeta('insights');
   const slugs = writing.map(item => item.slug);
   assert.equal(new Set(slugs).size, getCollection('insights').length);
@@ -154,7 +172,7 @@ test('links between perspectives, tools and frameworks reach existing pages', ()
 test('the writing archive uses four consistent topic filters and independent examples', () => {
   const articles = getCollection('insights');
   assert.deepEqual([...new Set(articles.map(item => item.category))].sort(),
-    ['AI engineering', 'AI safety', 'Engineering leadership', 'Knowledge and data']);
+    ['AI Economics', 'AI safety', 'Engineering leadership', 'Knowledge and data']);
   for (const article of articles) {
     assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
   }

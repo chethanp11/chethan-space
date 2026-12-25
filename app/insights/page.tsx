@@ -8,7 +8,7 @@ import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
   'Writing',
-  'Perspectives on enterprise AI, safety and evaluations.',
+  'AI Economics and other perspectives on enterprise AI, safety and evaluations in banking and insurance.',
   '/insights'
 );
 

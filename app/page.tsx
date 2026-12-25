@@ -26,7 +26,7 @@ export default function HomePage() {
             sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, 408px" priority />
         </div>
         <div className="hero-copy">
-          <p>I help teams decide where AI is useful and how to tell if it’s working. I write about enterprise AI, safety and evaluations, and share the engineering tools I build along the way.</p>
+          <p>I help teams decide where AI is useful and how to tell if it’s working. I write about AI economics, safety and evaluations, and share the engineering tools I build along the way.</p>
           <div className="actions">
             <a className="action primary" href="#writing">Read my writing <Icon name="arrow" className="h-5 w-5 rotate-90" /></a>
             <a className="action" href="#projects">Explore tools</a>

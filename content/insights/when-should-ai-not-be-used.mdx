@@ -1,0 +1,36 @@
+---
+title: When Should AI Not Be Used?
+summary: A deposit report needs a balance, an exception flag and an explanation. Which of those jobs is worth a model call?
+date: '2026-12-25'
+tags: [SQL, Business rules, Deposit balances, Deterministic execution, LLM, AI engineering]
+category: AI Economics
+economicsPart: 4
+---
+
+“Which branches lost more than 5% of deposits yesterday, and why?”
+
+I hear three requests in that sentence. Calculate the movement, apply a threshold and explain what happened. Even if a single model can handle all three, I’d give it only the part where language adds value.
+
+<Figure />
+
+Imagine a branch closes at $9.4 million after opening at $10 million. The decline is 6%. A scheduled corporate withdrawal accounts for $500,000 of the $600,000 movement. The remaining $100,000 is unexplained.
+
+A template can report both amounts. If the analyst also has to summarise several approved notes about the withdrawal, a model might save time. I’d expect it to cite the notes and leave the unexplained amount open.
+
+<Decision />
+
+## How many reports justify a template?
+
+Suppose both approaches already use the same verified figures. I’d compare the cost of producing the **same short commentary** over one year. These are hypothetical prices, including review.
+
+| Cost | Rules and template | Generated draft |
+| --- | ---: | ---: |
+| Initial setup | $900 | $300 |
+| Two changes and their tests | $300 | $100 |
+| Each accepted report | $0.02 | $0.10 |
+
+The template costs $800 more to set up and maintain and saves $0.08 per report. At **10,000 reports** both paths cost $1,400. At higher volumes the template costs less. If another round of changes adds $200 more to the template than to generation, the threshold rises to 12,500.
+
+I’d test an AI vs. Deterministic Execution Router by replaying routine days, a missing balance and a day with conflicting notes. Both paths must reconcile to the same totals. Measure approval time and cost per accepted report as volume and rule changes vary. A missing closing balance should stop the calculation whichever path is cheaper.
+
+<PracticalLink />

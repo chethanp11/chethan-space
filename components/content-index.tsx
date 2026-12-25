@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import type { ContentMeta } from '@/lib/content';
+import { economicsIntro, economicsSeries } from '@/lib/economics';
 import { ContentCard, ReadingList } from './cards';
 
 export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePath: string }) {
@@ -17,6 +18,9 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
       return matchesCategory && haystack.includes(q);
     });
   }, [category, items, query]);
+
+  const series = economicsSeries(filtered);
+  const other = filtered.filter(item => !item.economicsPart);
 
   return (
     <div>
@@ -40,7 +44,23 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
           {categories.map((entry) => <option key={entry}>{entry}</option>)}
         </select>
       </div>
-      {basePath === '/insights' ? <ReadingList items={filtered} /> : (
+      {basePath === '/insights' ? (
+        <>
+          {series.length > 0 && (
+            <section aria-labelledby="ai-economics">
+              <h2 id="ai-economics">AI Economics</h2>
+              <p className="mb-6 mt-3 max-w-2xl text-ink-700">{economicsIntro}</p>
+              <ReadingList items={series} />
+            </section>
+          )}
+          {other.length > 0 && (
+            <section aria-labelledby="other-writing">
+              <h2 id="other-writing" className={series.length ? 'mb-6 mt-12' : 'mb-6'}>More perspectives</h2>
+              <ReadingList items={other} />
+            </section>
+          )}
+        </>
+      ) : (
       <div className="grid gap-5 lg:grid-cols-3">
         {filtered.map((item) => <ContentCard key={item.slug} item={item} href={`${basePath}/${item.slug}`} />)}
       </div>)}

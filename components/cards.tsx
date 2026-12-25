@@ -3,6 +3,7 @@ import { Cover } from './cover';
 import Link from 'next/link';
 import type { ContentMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
+import { partLabel } from '@/lib/economics';
 import { formatDate } from '@/lib/format';
 import { Icon } from './icons';
 
@@ -43,7 +44,9 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
         <li key={item.slug}>
           <Link href={`/${item.kind}/${item.slug}`}>
             {visuals[item.slug] && <Cover visual={visuals[item.slug]} />}
-            <span>{item.date ? formatDate(item.date) : item.status}</span>
+            {item.economicsPart
+              ? <span className="series-number">{partLabel(item.economicsPart)}</span>
+              : <span>{item.date ? formatDate(item.date) : item.status}</span>}
             <strong>{item.title}</strong>
             <span className="reading-meta">
               {item.readingTime}

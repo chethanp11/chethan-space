@@ -1,11 +1,26 @@
 ---
-title: When is model routing worth the extra testing?
-summary: A card servicing team can halve the price of some AI drafts. The release schedule determines whether it saves money overall.
-date: '2026-12-23'
-tags: [Model routing, Credit cards, Evaluation, Engineering costs]
-category: AI engineering
+title: The Cost of Choosing the Wrong Model
+summary: A second model can cut the price of a routine summary. How many retries or extra releases would wipe out the saving?
+date: '2026-12-25'
+tags: [Portfolio reporting, Selective Model Router, Model routing, Credit cards, Evaluation, Engineering costs]
+category: AI Economics
+economicsPart: 1
 inDepth: true
 ---
+
+“Summarise this month’s card portfolio” and “Why did losses rise when arrears fell?” might arrive in the same reporting queue. I’d happily test a smaller model on the first. The second may require checking whether the measures refer to the same accounts and the same months.
+
+The expensive mistake can go either way. A capable model may be wasted on a routine summary. A cheaper one can cost two calls and an analyst’s afternoon if it confidently explains a change in the wrong population.
+
+## Where routing breaks even
+
+I’d use my Selective Model Router to replay both kinds of request against one capable model and a routed alternative. Keep the acceptance criteria fixed. Can a reviewer trace each number and distinguish a plausible explanation from one supported by the data?
+
+Divide the total spend on each path by its accepted answers. Include routing, evaluation, retries, fallback calls and reviewer time, even on requests that never pass. Report the acceptance rate for each type of question separately. Then increase the share of unusual cases until routing loses its advantage.
+
+There’s a second variable I’d change in that test. How often do we release a new version?
+
+## A second model in card servicing
 
 A credit card servicing team drafts replies to 20,000 customer messages a month. A second model can handle some of the drafts for half the price. Would I add it?
 

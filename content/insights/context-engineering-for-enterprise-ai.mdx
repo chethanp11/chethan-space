@@ -1,11 +1,26 @@
 ---
-title: When does a smaller AI prompt actually cost less?
-summary: Six examples from payments, fraud, cards and insurance show why I check the answer as carefully as I count the tokens.
-date: '2026-12-24'
-tags: [Context engineering, JSON, TOON, Evaluation, Banking]
-category: AI engineering
+title: The Hidden Cost of Context
+summary: Which line of a card portfolio prompt can you afford to lose? A shorter prompt can send a finished review back to the analyst.
+date: '2026-12-25'
+tags: [Token Optimizer, Card portfolio, KPI definitions, Context engineering, JSON, TOON, Evaluation, Banking]
+category: AI Economics
+economicsPart: 2
 inDepth: true
 ---
+
+One line in a monthly card review says, “Exclude accounts transferred to the new platform until both months have complete history.” It’s easy to miss among pages of table definitions. It’s also the line that makes the comparison fair.
+
+I’d pay to send that instruction on every request. I’d be less keen to pay for the schema of an unrelated rewards table or three earlier drafts of the same paragraph.
+
+## Put a price on the next cut
+
+For a token optimisation test, I’d start with an agreed answer for each portfolio. Remove duplicate history first, then unused columns. Keep the metric definition, denominator, reporting date and exceptions. In a separate test, deliberately remove the transfer rule and include a month with a migration. Can the reviewer still reproduce the comparison?
+
+At each step I’d divide the cost of the complete requests, retries and analyst corrections by the number of accepted reviews. Stop trimming when the next cut increases that cost or breaks a required check.
+
+There’s another way to shrink a prompt. Keep the facts and change their format. My Context Optimizer measures that part of the problem.
+
+## A blank in a payments file
 
 A treasury client asks how many payments are outside the hold queue. An operations specialist has two rows of data. The first shows 15 wire instructions received and six held. The second shows 12 ACH instructions received and a blank under “held”.
 

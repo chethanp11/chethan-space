@@ -1,11 +1,28 @@
 ---
-title: Who decides what a banking assistant can do?
-summary: Corporate payments and trade finance both need to acknowledge documents. Which controls should they share, and which decisions stay with the business?
-date: '2026-12-24'
-tags: [Enterprise AI, Architecture, Corporate banking, Trade finance]
-category: Engineering leadership
+title: The Cost of Reinventing Intelligence
+summary: Retail and corporate banking both explain changes in balances. How much of the analysis can they share before a small change becomes expensive?
+date: '2026-12-25'
+tags: [AI Reusability Assessment Framework, Variance analysis, Enterprise AI, Architecture, Corporate banking, Trade finance]
+category: AI Economics
+economicsPart: 7
 inDepth: true
 ---
+
+A retail deposits team wants to know why balances fell. So does a corporate banking team. I’d start with the same calculation for both. Group the movement by customer, rank contributions and reconcile the pieces to the total.
+
+Now imagine one large corporate client moved cash into an overnight sweep. If the shared engine labels that movement as customer attrition, the bank has saved development time and bought itself a recurring correction.
+
+## Price the next two years of changes
+
+I’d use an AI Reusability Assessment Framework to compare three designs over 24 months. Build separately, share the entire engine, or share the calculations while each business owns its definitions, thresholds and interpretation.
+
+Include the build, integration, support, testing and correction costs for both teams. Then replay two changes. Fix a common calculation and change only the corporate sweep rule. How many teams have to release and retest each time?
+
+I’d favour a shared calculation if both teams can reconcile to their own totals and a local rule can change independently. If every small exception needs a joint release, separate versions may cost less.
+
+The same question comes up when two teams want to share an assistant that can send messages.
+
+## What a shared assistant can promise
 
 Two teams ask for an assistant that can respond to corporate clients. The first receives bulk payment files. The second handles documents submitted under letters of credit.
 

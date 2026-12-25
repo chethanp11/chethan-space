@@ -12,6 +12,15 @@ export type Visual = {
 };
 
 export const visuals: Record<string, Visual> = {
+  'when-should-ai-not-be-used': {
+    ink: 'rust', symbol: 'documents', layout: 'flow', heading: 'Three jobs in a deposit report',
+    rows: [
+      ['SQL', 'Reconcile opening and closing balances for the same branch and currency.'],
+      ['Business rule', 'Flag a decline above 5% when the opening balance is positive.'],
+      ['Commentary', 'Use a template for standard movements. Summarise supporting notes only where useful.']
+    ],
+    takeaway: 'A threshold tells us which branch to review. Explaining the movement takes evidence.'
+  },
   'does-human-review-catch-mistakes': {
     ink: 'teal', symbol: 'review', layout: 'fork', heading: "What happened to ten flawed letters?",
     rows: [["Six caught", "Reviewers held six before release."], ["Four missed", "Four would have gone out with an error."]],

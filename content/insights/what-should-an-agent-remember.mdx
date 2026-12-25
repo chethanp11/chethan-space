@@ -1,11 +1,26 @@
 ---
-title: What should a banking assistant remember?
-summary: A replacement card, a branch pickup and a customer who prefers text updates. Three facts need three different lifetimes.
-date: '2026-12-24'
-tags: [Agent memory, Cards, AI safety, Evaluation]
-category: AI engineering
+title: The Cost of Forgetting
+summary: A monthly review can reuse a decision about how to compare portfolios. How much work does it take to know that decision still applies?
+date: '2026-12-25'
+tags: [Monthly reporting, Agent Memory Manager, Agent memory, Cards, AI safety, Evaluation]
+category: AI Economics
+economicsPart: 3
 inDepth: true
 ---
+
+Every month an analyst separates newly opened cards from established accounts before explaining a change in spending. The reason for the split may hold for a year. The list of accounts in each group changes every month.
+
+I’d save the approved definition, its owner and the version of the rule. I’d fetch current balances and rebuild the two groups. Remembering last month’s conclusion is a tempting shortcut when the real saving is in remembering how to ask the question.
+
+## Replay twelve monthly reviews
+
+I’d compare fresh retrieval each month with a workflow using Agent Memory Manager to retrieve the earlier decision and check its source. Halfway through, change the definition of a new account. Then correct an earlier month’s feed.
+
+For both paths, count retrieval, calculation and review time. On the memory path include storage, validation and the cost of replacing any report that used stale information. Compare total cost per correct review and record how quickly each path picked up the change. If verifying the saved rule takes as long as reading it again, I’d keep the simpler lookup.
+
+A customer request makes the risk of remembering too much easier to see.
+
+## A branch pickup is a one-time instruction
 
 > Please have this replacement card sent to the branch. I’m travelling this week.
 
