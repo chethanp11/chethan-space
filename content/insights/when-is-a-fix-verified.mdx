@@ -1,9 +1,9 @@
 ---
-title: When is a credit risk file review complete?
-summary: A sample of commercial credit files grows from 100 to 120. Which number tells the risk lead how much work remains?
+title: Which steps in a credit file review can we automate?
+summary: A team has examined 95 files, but only 80 have passed verification. Where would automation help the people doing the review?
 date: '2026-01-08'
-tags: [Credit risk, Corporate banking, Verification]
-category: Knowledge and data
+tags: [Workflow automation, Process design, People, Credit risk, Corporate banking, Verification]
+category: AI Transformation
 ---
 
 A credit risk team examines 95 of 100 facility files for current collateral valuations. Can it tell the review owner that the exercise is 95% complete?
@@ -25,5 +25,11 @@ Of the 95 files examined, 80 pass verification, ten await it and five need anoth
 Those categories suggest different next steps. The ten pending files need a verifier. The five exceptions may need an updated document or a clearer link between the valuation and the facility. More people reading new files won’t resolve those two queues.
 
 Before closing the exercise I’d ask a second reviewer to trace a sample back to the original document and confirm the scope with the portfolio owner. This is a check on the review process. It says nothing about the creditworthiness of a borrower.
+
+## Design around the handoff
+
+I’d let a rules check compare the file list with the agreed scope and route missing documents to the case owner. An assistant could draft a short explanation for each exception, with the source page beside it. The verifier decides whether the evidence resolves it.
+
+Before rolling this out, count how often a file comes back to the first reviewer and how long it waits for verification. If faster screening simply moves the backlog, the next change belongs in the handoff.
 
 <PracticalLink />

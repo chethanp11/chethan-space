@@ -1,9 +1,9 @@
 ---
-title: Why two card spend totals can both be right
-summary: A purchase is authorised on Friday and posted on Monday. Which week should include it?
+title: Before automating a report, agree on what it measures
+summary: One card purchase lands in two different weeks. An automated report needs a clear definition and someone who owns it.
 date: '2025-12-18'
-tags: [Cards, Metric definitions, Data quality]
-category: Knowledge and data
+tags: [Use cases, Reporting, Workflow automation, Cards, Metric definitions, Data quality]
+category: AI Transformation
 ---
 
 A customer makes a card purchase late on Friday. The transaction is authorised immediately and posted on Monday. One team counts it in the first week and another in the second.
@@ -25,5 +25,11 @@ These examples are simplified. In a real design review I’d add a partial posti
 If a manager asks about last week’s card spend, an assistant could offer two interpretations. “Are you looking at approvals at the point of sale or purchases posted to accounts?”
 
 That one question can save a meeting spent reconciling two different measures. I’d store the worked transaction beside each definition and replay it whenever the underlying logic changes.
+
+## Start with one recurring disagreement
+
+When choosing a reporting use case, I’d ask analysts which reconciliation they repeat every Monday. Here the useful first step might be naming the two measures on the dashboard. If that resolves the questions, there’s little reason to automate a weekly explanation.
+
+If colleagues still need help choosing a measure, test an assistant that asks one clarifying question and links to the agreed definition. Track how many requests come back for rework and ask the measure owner to review the exceptions.
 
 <PracticalLink />

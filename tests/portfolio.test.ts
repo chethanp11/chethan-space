@@ -27,11 +27,12 @@ test('public collections have complete entries and exclude placeholders', () => 
   }
 });
 
-import { economicsSeries, partLabel } from '../lib/economics.ts';
+import { topicArticles, writingTopics } from '../lib/writing.ts';
+import { partLabel } from '../lib/economics.ts';
 
 test('AI Economics keeps its reading order and original links, even in filtered results', () => {
   const items = getCollectionMeta('insights');
-  const series = economicsSeries([...items].reverse());
+  const series = topicArticles([...items].reverse(), 'AI Economics');
   assert.deepEqual(series.map(item => item.economicsPart), [1,2,3,4,5,6,7,8]);
   assert.equal(items.filter(item => item.category === 'AI Economics').length, series.length);
   assert.ok(series.every(item => item.category === 'AI Economics'));
@@ -41,8 +42,8 @@ test('AI Economics keeps its reading order and original links, even in filtered 
     'does-human-review-catch-mistakes', 'testing-an-agent-with-missing-data',
     'governance-first-ai', 'how-long-does-review-take'
   ]);
-  const subset = economicsSeries(items.filter(item => item.tags.includes('Insurance')));
-  assert.deepEqual(subset.map(item => partLabel(item.economicsPart)), ['Part 05', 'Part 06']);
+  const subset = topicArticles(items.filter(item => item.tags.includes('Insurance')), 'AI Economics');
+  assert.deepEqual(subset.map(item => partLabel(item.economicsPart!)), ['Part 05', 'Part 06']);
 });
 
 import { visuals } from '../lib/visuals.ts';
@@ -169,10 +170,18 @@ test('links between perspectives, tools and frameworks reach existing pages', ()
   }
 });
 
-test('the writing archive uses four consistent topic filters and independent examples', () => {
+test('My Perspectives groups all writing under exactly three categories', () => {
   const articles = getCollection('insights');
   assert.deepEqual([...new Set(articles.map(item => item.category))].sort(),
-    ['AI Economics', 'AI safety', 'Engineering leadership', 'Knowledge and data']);
+    ['AI Economics', 'AI Security', 'AI Transformation']);
+  const groups = writingTopics.map(topic => topicArticles(articles, topic.name));
+  assert.deepEqual(writingTopics.map(topic => topic.id), ['ai-economics','ai-security','ai-transformation']);
+  assert.ok(groups.every(group => group.length > 0));
+  assert.deepEqual(groups.flat().map(item => item.slug).sort(), articles.map(item => item.slug).sort());
+  for (const group of groups.slice(1)) {
+    assert.ok(group.every(item => !item.economicsPart));
+    assert.deepEqual(group.map(item => item.date), group.map(item => item.date).sort().reverse());
+  }
   for (const article of articles) {
     assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
   }
@@ -188,6 +197,13 @@ test('each perspective has its own decision and a real tool or framework', () =>
     const decision = decisions[item.slug];
     assert.ok(decision?.options.length >= 2, item.slug);
     assert.ok(targets.includes(decision.related));
+    assert.ok(targets.includes(decision.companion));
+    const resources = [decision.related,decision.companion];
+    assert.equal(resources.filter(path => path.startsWith('/projects/')).length,1);
+    assert.ok(decision.application.trim());
+    const video = videos[decision.video];
+    assert.ok(video);
+    assert.equal(item.body.includes('<Video '), video.article === item.slug);
     assert.equal(item.body.split('<Decision />').length, 2);
     assert.equal(item.body.split('<PracticalLink />').length, 2);
     assert.doesNotMatch(JSON.stringify([item, decision, visuals[item.slug]]), /Indiranagar|cycle shop|print shop|furniture|parcel|warehouse|courier|chairs/i);

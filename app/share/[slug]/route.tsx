@@ -24,7 +24,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (slug === 'selective-routing-algorithm') {
     return new ImageResponse(<RoutingShare />, { width: 1200, height: 630 });
   }
-  const companion = pages.find(page => `/${page.kind}/${page.slug}` === decisions[slug]?.related);
+  const decision = decisions[slug];
+  const resources = decision && [decision.related, decision.companion].map(path =>
+    pages.find(page => `/${page.kind}/${page.slug}` === path)!.title
+  );
   const accent = accents[visuals[slug]?.ink ?? 'blue'];
 
   return new ImageResponse(
@@ -34,10 +37,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
         {item.category.toUpperCase() + (item.economicsPart ? '  ·  ' + partLabel(item.economicsPart).toUpperCase() : '')}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
-        <div style={{ fontSize: item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>
-        {companion && (
-          <div style={{ display: 'flex', marginTop: 28, color: accent, fontSize: 32 }}>
-            {`${companion.kind === 'projects' ? 'Engineering tool' : 'Framework'}  ·  ${companion.title}`}
+        <div style={{ fontSize: item.title.length > 55 ? 64 : item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>
+        {resources && (
+          <div style={{ display: 'flex', marginTop: 28, color: accent, fontSize: 30 }}>
+            {resources.join('  ·  ') + '  ·  Video'}
           </div>
         )}
       </div>

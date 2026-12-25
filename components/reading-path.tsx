@@ -3,6 +3,8 @@ import { getCollectionMeta, type ContentKind } from '@/lib/content';
 import { decisions } from '@/lib/perspectives';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
+import { videos } from '@/lib/videos';
+import { Video } from './video';
 import { DecisionPath } from './decision';
 
 export function ArticleDecision({ slug }: { slug: string }) {
@@ -10,19 +12,41 @@ export function ArticleDecision({ slug }: { slug: string }) {
   return <DecisionPath question={question} options={options} />;
 }
 
+function resource(path: string) {
+  const [, kind, target] = path.split('/');
+  return getCollectionMeta(kind as ContentKind).find(entry => entry.slug === target)!;
+}
+
 export function PracticalLink({ slug }: { slug: string }) {
-  const { related, connection } = decisions[slug];
-  const [, kind, target] = related.split('/');
-  const item = getCollectionMeta(kind as ContentKind).find(entry => entry.slug === target)!;
+  const { related, connection, companion, application, video } = decisions[slug];
+  const clip = videos[video];
   return (
-    <aside className="not-prose companion">
-      <div>
-        <p className="kicker">{kind === 'projects' ? 'Engineering tool' : 'Framework'}</p>
-        <h3><Link href={related}>{item.title}</Link></h3>
-      </div>
-      <Cover visual={visuals[target]} repository={item.repository} />
-      <p>{connection}</p>
-      <Link className="more" href={related}>{kind === 'projects' ? 'See the technical walkthrough' : 'Try the framework'} →</Link>
+    <aside id="resources" className="not-prose article-resources" aria-label="Related resources">
+      <h2>Explore the idea</h2>
+      {[[related, connection], [companion, application]].map(([path, note]) => {
+        const item = resource(path);
+        return (
+          <Link className="resource-link" key={path} href={path}>
+            <Cover visual={visuals[item.slug]} repository={item.repository} />
+            <div>
+              <span>{item.kind === 'projects' ? 'Engineering tool' : 'Framework'}</span>
+              <h3>{item.title} →</h3>
+              <p>{note}</p>
+            </div>
+          </Link>
+        );
+      })}
+      {clip.article === slug ? (
+        <a className="resource-video" href="#article-video">
+          <span>Video · {clip.duration}</span>Return to “{clip.title}” ↑
+        </a>
+      ) : (
+        <details>
+          <summary className="resource-video"><span>Related video · {clip.duration}</span>Watch “{clip.title}”</summary>
+          <Video topic={video} />
+          <Link className="more" href={'/insights/' + clip.article}>Read the video’s original article →</Link>
+        </details>
+      )}
     </aside>
   );
 }

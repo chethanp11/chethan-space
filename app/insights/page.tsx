@@ -7,16 +7,16 @@ import { siteConfig } from '@/lib/site';
 import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
-  'Writing',
-  'AI Economics and other perspectives on enterprise AI, safety and evaluations in banking and insurance.',
+  'My Perspectives | Writing',
+  'AI Economics, AI Security and AI Transformation in banking and insurance.',
   '/insights'
 );
 
 export default function InsightsPage() {
   return <>
     <HomeBack />
-    <PageBanner tone="writing" eyebrow="Writing" title={siteConfig.writingHeading} description="How I weigh cost, quality and risk in AI systems for banking and insurance. All examples are fictional and the views are my own." />
-    <section className="mx-auto max-w-content px-5 py-14 sm:py-16">
+    <PageBanner tone="writing" eyebrow="Writing" title={siteConfig.writingHeading} description="I explore three questions about AI in banking and insurance. What does it cost? How do we keep it safe? How does it change the work? The examples are fictional and the views are my own." />
+    <section className="mx-auto max-w-content px-5 pt-8 pb-16">
       <ContentIndex items={getCollectionMeta('insights')} basePath="/insights" />
     </section>
   </>;

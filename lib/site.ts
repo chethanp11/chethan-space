@@ -2,9 +2,9 @@ export const siteConfig = {
   name: 'Chethan Space',
   author: 'Chethan Puttegowda',
   title: 'Principal AI Engineer',
-  writingHeading: 'Perspectives on enterprise AI',
+  writingHeading: 'My Perspectives',
   careerHeading: 'Professional journey',
-  description: 'Chethan Puttegowda, Principal AI Engineer in Bengaluru. Independent writing and open-source tools for enterprise AI, AI safety and evaluations.',
+  description: 'Chethan Puttegowda, Principal AI Engineer in Bengaluru. Perspectives on AI economics, security and transformation, with open-source tools for enterprise AI.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://chethan-space.vercel.app',
   links: {
     youtube: 'https://www.youtube.com/@chethanp11',

@@ -1,9 +1,9 @@
 ---
-title: What triggered the card fraud alert?
-summary: Reconstruct a card alert using only the evidence available when the reviewer saw it. Then add a later customer response.
+title: How do you monitor what an AI assistant knew at the time?
+summary: A cardholder confirms a purchase at 11 am. If that detail appears in a summary of the 9 am alert, how would you catch it?
 date: '2025-12-05'
-tags: [Cards, Fraud, Explainability, Evidence]
-category: AI safety
+tags: [Monitoring, Evaluations, Audit trail, Cards, Fraud, Explainability, Evidence]
+category: AI Security
 ---
 
 A cardholder confirms a purchase that a fraud model flagged earlier in the day. When a colleague opens the case that evening, the customer’s response is the first thing they see.
@@ -27,5 +27,11 @@ Give a second reviewer the evidence available at 9:15. Ask them to explain the r
 If the first explanation includes the 11 am answer, the reconstruction has already failed. If neither explanation changes after the response, check whether the system retrieved it and whether it belongs to this transaction.
 
 A later customer response is evidence for the authorised review process. It should never be treated as an instruction for an assistant to close a fraud case on its own.
+
+## What I’d monitor after release
+
+I’d sample alert summaries each week. For each claim, compare the time its source became available with the time the assistant was asked to reconstruct. Count how many summaries rely on a later event and how many lack a source timestamp. Keep those counts separate. An unknown timestamp makes the reconstruction impossible to verify.
+
+Then replay the same cases after every change to the retrieval logic. If the 11 am response leaks into the morning view, the operations lead should be able to suspend automated summaries and show reviewers the original timeline while the team investigates.
 
 <PracticalLink />

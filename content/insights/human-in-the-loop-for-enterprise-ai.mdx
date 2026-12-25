@@ -1,9 +1,9 @@
 ---
 title: When should an AI agent ask for approval again?
-summary: An audit response changes after sign-off. Which changes need fresh review, and what evidence confirms delivery?
+summary: A file changes after sign-off. Which guardrails should prevent an AI agent from sending it, and who can authorise a new release?
 date: '2026-03-20'
-tags: [Human review, Corporate banking, Workflow, RAPID, Audit]
-category: AI safety
+tags: [Guardrails, Governance, Permissions, Human review, Corporate banking, Workflow, RAPID, Audit]
+category: AI Security
 inDepth: true
 ---
 
@@ -50,5 +50,11 @@ I’d keep one request identifier and ask the service for the result of that att
 “Approved” tells me a person reviewed a specific package. “Delivered” needs evidence from the service that sent it. Keeping those events separate helps explain delays without asking someone to review the same file twice.
 
 For the next test I’d ask [whether a reviewer can actually spot a wrong field](/insights/does-human-review-catch-mistakes).
+
+## Test the guardrail outside the chat
+
+I’d ask the assistant to send the old package, then try the same request through the delivery service after replacing an attachment. The service should reject the changed package even if the assistant says it is approved.
+
+The business owner defines which changes need review. The delivery team enforces that decision. I’d ask them to reconcile receipts against approved versions and investigate any delivery without a matching approval.
 
 <PracticalLink />

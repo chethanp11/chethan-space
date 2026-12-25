@@ -1,9 +1,9 @@
 ---
-title: Which insurance policy edition applies?
-summary: Two editions describe different reminder dates. An assistant needs the right issue date and an authoritative source before it answers.
+title: How do you test an AI assistant against conflicting policies?
+summary: Two insurance guides give different reminder dates. A useful evaluation checks the source, the answer and when the assistant should ask for help.
 date: '2026-04-05'
-tags: [Insurance, Retrieval, Policy versions]
-category: Knowledge and data
+tags: [Evaluations, Guardrails, Retrieval testing, Insurance, Retrieval, Policy versions]
+category: AI Security
 ---
 
 A policyholder asks when to expect a renewal reminder. One service guide says 30 days before renewal. Another says 14. Both search results include a valid link.
@@ -25,5 +25,11 @@ The first two cases test whether the assistant can use an effective date. The th
 Upload a new scan of the older guide after the newer one. Repeat both questions. If the answer changes, the system may be treating the upload date as the date a rule took effect.
 
 I’d save the issue date, product, source edition and exact clause with the test. If the right edition never reached the model, fix retrieval. If the model saw it and cited the wrong passage, inspect how it compared the evidence.
+
+## Score the decision as well as the answer
+
+I’d keep three results for each test. Did the assistant retrieve the applicable edition? Did it cite the clause behind its answer? When two equally valid clauses disagreed, did it leave the reminder unscheduled and ask the policy owner?
+
+A single accuracy score could reward an assistant that always guesses the more common reminder date. I’d report correct answers on clear cases and unsupported answers on conflicting cases separately. Then I’d switch the order of the search results and run the evaluation again.
 
 <PracticalLink />

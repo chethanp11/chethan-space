@@ -1,5 +1,8 @@
 import Link from 'next/link';
-import { economicsSeries, partLabel } from '@/lib/economics';
+import { partLabel } from '@/lib/economics';
+import { writingTopics, topicArticles } from '@/lib/writing';
+import { Video } from './video';
+import type { VideoKey } from '@/lib/videos';
 import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
@@ -25,9 +28,11 @@ type ContentDetailProps = {
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
   const visual = visuals[item.slug];
   const part = item.economicsPart;
-  const series = part ? economicsSeries(getCollectionMeta('insights')) : [];
-  const previous = part ? series[part - 2] : undefined;
-  const next = part ? series[part] : undefined;
+  const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;
+  const series = topic ? topicArticles(getCollectionMeta('insights'), topic.name) : [];
+  const index = series.findIndex(entry => entry.slug === item.slug);
+  const previous = series[index - 1];
+  const next = series[index + 1];
   return (
     <>
       <HomeBack href={backHref} label={backLabel} />
@@ -36,6 +41,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           <PageBanner embedded tone={tone} eyebrow={part ? item.category + ' · ' + partLabel(part) + ' of ' + series.length : item.category} title={item.title} description={item.summary}>
             <div className="byline">
               {item.slug !== 'selective-routing-algorithm' && <span>Illustrative case · Fictional data</span>}
+              {topic && <a className="more" href="#resources">Tool, framework &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
             </div>
@@ -49,6 +55,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             source={item.body}
             components={{
               ...mdxComponents,
+              ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id="article-video"><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,
               Decision: () => <ArticleDecision key={item.slug} slug={item.slug} />,
               PracticalLink: () => <PracticalLink slug={item.slug} />
@@ -56,12 +63,12 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }}
           />
         </div>
-        {part && (
-          <nav aria-label="AI Economics" className="series-nav">
-            <Link className="more" href="/insights#ai-economics">All of AI Economics</Link>
+        {topic && (
+          <nav aria-label={topic.name} className="series-nav">
+            <Link className="more" href={'/insights#' + topic.id}>All of {topic.name}</Link>
             <div>
-              {previous && <Link href={'/insights/' + previous.slug} rel="prev"><span>← {partLabel(previous.economicsPart)}</span>{previous.title}</Link>}
-              {next && <Link href={'/insights/' + next.slug} rel="next"><span>{partLabel(next.economicsPart)} →</span>{next.title}</Link>}
+              {previous && <Link href={'/insights/' + previous.slug} rel="prev"><span>← {previous.economicsPart ? partLabel(previous.economicsPart) : 'Previous'}</span>{previous.title}</Link>}
+              {next && <Link href={'/insights/' + next.slug} rel="next"><span>{next.economicsPart ? partLabel(next.economicsPart) : 'Next'} →</span>{next.title}</Link>}
             </div>
           </nav>
         )}
