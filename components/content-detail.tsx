@@ -40,7 +40,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
         <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
           <PageBanner embedded tone={tone} eyebrow={part ? item.category + ' · ' + partLabel(part) + ' of ' + series.length : item.category} title={item.title} description={item.summary}>
             {topic && item.status && (
-              <p className="preview-note"><strong>{item.status}</strong></p>
+              <p className="preview-note"><strong>You’re reading a preview.</strong> {item.status}.</p>
             )}
             <div className="byline">
               {item.slug !== 'selective-routing-algorithm' && <span>Illustrative case · Fictional data</span>}

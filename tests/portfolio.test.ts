@@ -72,15 +72,27 @@ test('writing metadata has unique slugs and dates with reading times for every a
   const writing = getCollectionMeta('insights');
   const slugs = writing.map(item => item.slug);
   assert.equal(new Set(slugs).size, getCollection('insights').length);
-  assert.ok(writing.every(item => item.status === undefined || item.status === 'More details to come'));
-  const routing = writing.find(item => item.slug === 'when-is-a-second-model-worth-it');
-  assert.ok(routing && !routing.status);
-  for (const preview of writing.filter(item => item.status === 'More details to come')) {
-    assert.ok(getItem('insights', preview.slug)?.body.includes('<Decision />'));
-  }
   assert.ok(writing.every(item => item.summary && item.readingTime));
   const dates = writing.map(item => item.date ?? '');
   assert.deepEqual(dates, [...dates].sort().reverse());
+});
+
+test('every article remains listed with its reading time and only the detail carries preview status', () => {
+  const listing = getCollectionMeta('insights');
+  const articles = getCollection('insights');
+  assert.deepEqual(listing.map(item => item.slug), articles.map(item => item.slug));
+  for (const item of listing) {
+    const article = getItem('insights', item.slug);
+    assert.ok(article, item.slug);
+    assert.equal(item.status, undefined, item.slug);
+    assert.equal(item.readingTime, article.readingTime, item.slug);
+    if (article.status !== undefined) {
+      assert.equal(article.status, 'More details to come');
+      assert.ok(article.body.includes('<Decision />'), item.slug);
+    }
+  }
+  const routing = getItem('insights', 'when-is-a-second-model-worth-it');
+  assert.ok(routing && !routing.status);
 });
 
 test('frameworks and writing are separate destinations in the main menu', () => {
@@ -264,5 +276,5 @@ test('AI Transformation retains the four case study URLs in the numbered series'
   ]);
   const subset = topicArticles(articles.filter(item => item.tags.includes('Leadership')), 'AI Transformation');
   assert.deepEqual(subset.map(item => item.seriesPart), [1,6,7]);
-  assert.ok(series.every(item => getItem('insights', item.slug)?.status === item.status));
+  assert.ok(series.every(item => getItem('insights', item.slug)?.title === item.title));
 });

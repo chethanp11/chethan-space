@@ -199,7 +199,6 @@ input, textarea, select { min-width: 0; max-width: 100%; }
 .project-card > .cover svg { max-width: 220px; }
 .reading a { grid-template-columns: 78px 104px minmax(0,1fr) auto 22px; padding-block: 14px; gap: 16px; }
 .reading-meta { display: flex; flex-wrap: wrap; align-items: center; flex-direction: row-reverse; gap: 6px 14px; }
-.reading-meta small, .preview-label { padding: 3px 9px; border-radius: 99px; background: #e3edff; color: #2547a6; font-size: .73rem; line-height: 1.45; font-weight: 700; white-space: nowrap; }
 .reading .cover { aspect-ratio: 1.44; border-radius: 8px; overflow: hidden; }
 .reading .cover svg { color: var(--accent); }
 .feature-banner {
@@ -294,7 +293,6 @@ input, textarea, select { min-width: 0; max-width: 100%; }
   .reading a > svg { grid-area: 2 / 4; }
   .reading span { font-size: .76rem; }
   .reading-meta { grid-column: 3 / -1; flex-direction: row; justify-content: space-between; gap: 5px; }
-  .reading-meta small { font-size: .69rem; padding: 2px 7px; }
   .spot-chart { padding: 10px; }
   .order-comparison .month { gap: 7px; }
   .switches button { font-size: .79rem; }

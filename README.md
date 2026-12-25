@@ -92,7 +92,7 @@ Edit the articles in `content/insights` in place to preserve shared links. My Pe
 | AI Security | `securityPart` | `/insights#ai-security` |
 | AI Transformation | `transformationPart` | `/insights#ai-transformation` |
 
-Add `status: More details to come` to an article’s frontmatter to keep a readable preview. When the full article is ready, remove that line and update the date. The listing, article notice and social preview use this setting. The lead chart uses the routing essay figures in `lib/visuals.ts`. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their URLs.
+Add `status: More details to come` to an article’s frontmatter to keep a readable preview. When the full article is ready, remove that line and update the date. Only the article itself displays the preview notice, just below the summary. Listings show reading times and link to every article. Social cards omit the notice. The lead chart uses the routing essay figures in `lib/visuals.ts`. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their URLs.
 
 Use a unique slug across all collections. Add an entry in `lib/visuals.ts` for the banner and insert one `<Figure />` where the diagram helps explain the example. The social preview at `/share/[slug]` uses the page title, category and accent colour.
 

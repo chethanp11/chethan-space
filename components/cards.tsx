@@ -46,11 +46,9 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
             {visuals[item.slug] && <Cover visual={visuals[item.slug]} />}
             {item.seriesPart
               ? <span className="series-number">{partLabel(item.seriesPart)}</span>
-              : <span>{item.date ? formatDate(item.date) : item.status}</span>}
+              : <span>{formatDate(item.date)}</span>}
             <strong>{item.title}</strong>
-            <span className="reading-meta">
-              {item.kind === 'insights' && item.status ? <small>{item.status}</small> : item.readingTime}
-            </span>
+            <span className="reading-meta">{item.readingTime}</span>
             <Icon name="arrow" />
           </Link>
         </li>

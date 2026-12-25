@@ -95,7 +95,7 @@ export function getCollectionMeta(kind: ContentKind): ContentMeta[] {
     date: item.date,
     tags: item.tags,
     category: item.category,
-    status: item.status,
+    status: kind === 'insights' ? undefined : item.status,
     featured: item.featured,
     economicsPart: item.economicsPart,
     seriesPart: item.seriesPart,

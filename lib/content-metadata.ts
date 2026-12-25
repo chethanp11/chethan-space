@@ -31,7 +31,7 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
 
   const routing = item.slug === 'selective-routing-algorithm';
   const preview = item.kind === 'insights' && item.status;
-  const image = item.kind === 'insights' ? `/share/${item.slug}?v=${preview ? '7-preview' : '7'}` : routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
+  const image = item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
   const title = routing ? 'Selective model routing — when does a second model earn its place?' : item.title;
 
   return {
