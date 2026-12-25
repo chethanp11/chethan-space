@@ -14,7 +14,7 @@ export const writingTopics = [
   {
     id: 'ai-transformation', name: 'AI Transformation', icon: 'systems',
     summary: 'Bottlenecks, expertise and how teams adapt',
-    intro: 'Eight perspectives on what changes when AI takes on more of the work. Follow the queues, the decisions and the people learning to make them.'
+    intro: 'Nine perspectives on what changes when AI takes on more of the work. Follow the queues, the decisions and the people learning to make them.'
   }
 ] as const;
 

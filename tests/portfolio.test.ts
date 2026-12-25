@@ -195,7 +195,7 @@ test('My Perspectives groups all writing under exactly three categories', () => 
   assert.deepEqual(groups.flat().map(item => item.slug).sort(), articles.map(item => item.slug).sort());
   for (const group of groups.slice(1)) {
     assert.ok(group.every(item => !item.economicsPart));
-    assert.deepEqual(group.map(item => item.seriesPart), [1,2,3,4,5,6,7,8]);
+    assert.deepEqual(group.map(item => item.seriesPart), group.map((_, index) => index + 1));
   }
   for (const article of articles) {
     assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
@@ -272,8 +272,10 @@ test('AI Transformation retains the four case study URLs in the numbered series'
     'from-dashboards-to-decision-systems', 'paradox-of-abundant-intelligence',
     'when-two-dashboards-disagree', 'when-is-a-fix-verified',
     'coordination-in-an-agentic-enterprise', 'independent-thinking-in-an-ai-enabled-enterprise',
-    'teaching-teams-to-question-ai', 'continuous-ai-transformation'
+    'teaching-teams-to-question-ai', 'continuous-ai-transformation', 'workflow-automation-readiness'
   ]);
+  assert.equal(series[8].seriesPart, 9);
+  assert.equal(series[8].title, 'Are Organizations Ready for Workflow Automation?');
   const subset = topicArticles(articles.filter(item => item.tags.includes('Leadership')), 'AI Transformation');
   assert.deepEqual(subset.map(item => item.seriesPart), [1,6,7]);
   assert.ok(series.every(item => getItem('insights', item.slug)?.title === item.title));

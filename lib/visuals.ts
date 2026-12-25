@@ -38,6 +38,15 @@ export const visuals: Record<string, Visual> = {
     ],
     takeaway: "A second opinion is useful when it can uncover evidence the first one missed."
   },
+  'workflow-automation-readiness': {
+    ink: 'blue', symbol: 'decision', layout: 'flow', heading: 'One case, two checks, one owner',
+    rows: [
+      ['Intake', 'Assign one owner and record both concerns under the same case number.'],
+      ['Parallel checks', 'Disputes checks the duplicate. Fraud reviews the unfamiliar transaction.'],
+      ['Resolution', 'Escalate missing findings. The owner confirms both outcomes and updates the customer.']
+    ],
+    takeaway: 'If the customer reopens the case, use the original record to find the missed step.'
+  },
   'continuous-ai-transformation': {
     ink: 'rust', symbol: 'documents', layout: 'flow', heading: "What does a filled date mean?",
     rows: [

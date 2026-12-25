@@ -84,7 +84,7 @@ featureImage: /images/example.png
 
 For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
 
-Edit the articles in `content/insights` in place to preserve shared links. My Perspectives has three numbered series of eight articles each. Use the matching category and part field (1 to 8).
+Edit the articles in `content/insights` in place to preserve shared links. My Perspectives has eight articles each in AI Economics and AI Security, and nine in AI Transformation. Use the matching category and part field.
 
 | Series | Part field | Index |
 | --- | --- | --- |

@@ -1,0 +1,49 @@
+---
+title: Are Organizations Ready for Workflow Automation?
+summary: "A bank can route a customer’s message in seconds. When two teams need to act on it, who stays responsible until both issues are resolved?"
+date: '2026-12-26'
+tags: [Workflow automation, Decision models, Operations, Cards]
+category: AI Transformation
+transformationPart: 9
+status: More details to come
+---
+
+“I’ve been charged twice. And I don’t recognise the merchant.”
+
+If I were testing a bank’s routing system, I’d put that message near the top of the test set. The disputes team can investigate a duplicate charge. The fraud team can investigate an unfamiliar transaction. Give the system a choice between those two queues and even a confident answer can leave half the customer’s concern unattended.
+
+**What would count as a correctly resolved case?** I’d ask both teams to write down their answer before showing them the model.
+
+<Figure />
+
+## Start with the workflow you can run today
+
+In this fictional bank, the team that receives the message owns the case. It opens two linked checks in parallel. Each specialist records a finding against the same case number. The owner can see what remains open, chase a delayed response and keep the customer updated.
+
+Suppose the second charge turns out to be a pending authorisation that disappears overnight. The duplicate concern may be resolved. The customer still doesn’t recognise the merchant. If the first team closes the entire case, the bank can report a fast resolution while the customer is still waiting for an answer.
+
+I’d automate the case number, the two assignments, the reminders and the check for outstanding work. A person could identify the two concerns at intake while the team tests whether the rest of the workflow holds together.
+
+## Where a decision model earns its place
+
+A [typed decision model such as Jev](https://vercel.com/kb/jev-from-typesafe-ai) can score predefined choices. I’d change the question from “Which queue?” to two independent questions. Does the customer report a duplicate? Do they question whether the transaction is theirs? Both answers can be yes.
+
+If the customer has already selected both concerns on a form, simple rules can open both checks. For a free-text message, a decision model could suggest the routes. A reviewer can handle uncertainty. A language model could draft an update from confirmed findings. The case system enforces the conditions for closure.
+
+<Decision />
+
+## Can the team handle a case that breaks the pattern?
+
+I’d ask the operations lead to demonstrate what happens if a specialist misses a deadline, a message arrives twice or a customer challenges a closed case. Who sees the exception? Can they recover the original evidence? Which step changes if the same problem keeps recurring?
+
+There’s a cost to formalising every variation. For a rare, ambiguous case, giving an experienced person discretion may be cheaper than maintaining another branch in the workflow.
+
+## Test the value of each change separately
+
+Replay the same fictional messages three ways. Start with manual handling. Then automate the handoffs while keeping intake manual. Finally, let a decision model suggest the checks. Keep the closure criteria identical across all three runs.
+
+Measure missed concerns, repeat contacts, time to resolve both issues and **cost per correctly resolved case**. Include review and rework in the total cost. Count a case once, even when two teams work on it.
+
+The first comparison tells me what workflow automation bought us. The second tells me whether the model earned its place. I’d take every premature closure back to the teams and turn it into a test for the next release.
+
+<PracticalLink />

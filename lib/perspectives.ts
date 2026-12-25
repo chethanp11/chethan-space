@@ -52,6 +52,20 @@ export const decisions: Record<string, Decision> = {
     application: "Compare the coverage of each source before adding another opinion.",
     video: 'routing'
   },
+  'workflow-automation-readiness': {
+    question: 'Can the owner close this case?',
+    options: [
+      ['One check open', 'Duplicate explained', 'Merchant still unknown', 'Keep the case open', 'Update the customer on the duplicate. The owner follows up with the fraud team.'],
+      ['Overdue check', 'Deadline missed', 'No fraud finding', 'Escalate the delay', 'The supervisor sees the outstanding check. The original owner remains responsible for the customer update.'],
+      ['Both resolved', 'Both findings recorded', 'Customer updated', 'Close one case', 'Keep the two findings together. Count one resolved customer case in the monthly report.'],
+      ['New evidence', 'Customer replies', 'Earlier finding disputed', 'Reopen for review', 'Link the reply to the original findings. Check whether a new test could catch the gap next time.']
+    ],
+    related: '/projects/selective-routing-algorithm',
+    connection: 'Compare the cost of different models for reading an ambiguous message. Include cases that need another review.',
+    companion: '/frameworks/appflow',
+    application: 'Trace what the bank can confirm, who approves the update and how to avoid sending it twice.',
+    video: 'routing'
+  },
   'continuous-ai-transformation': {
     question: "Can the team change the reader independently?",
     options: [
