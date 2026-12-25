@@ -1,60 +1,59 @@
 ---
-title: When should an AI agent ask for approval again?
-summary: A file changes after sign-off. Which guardrails should prevent an AI agent from sending it, and who can authorise a new release?
-date: '2026-03-20'
+title: Guardrails Beyond the Prompt
+summary: "A reviewer approved one audit package. A page changes, a distribution list expands and delivery times out. Each event needs a different control."
+date: '2026-12-25'
 tags: [Guardrails, Governance, Permissions, Human review, Corporate banking, Workflow, RAPID, Audit]
 category: AI Security
+securityPart: 5
 inDepth: true
 ---
 
-An auditor asks for evidence of two corporate payment approvals. A colleague checks the proposed response and approves the package. Five minutes later, someone replaces an attachment with a clearer scan.
+An auditor asks for evidence of two corporate payment approvals. A colleague checks the response and approves the package. Five minutes later, someone replaces an attachment with a clearer scan. The screen still says “Approved”.
 
-The message still says “Approved”. Does that approval cover the file about to leave the team?
+I’d ask the delivery team to show me the exact file about to leave the bank. A prompt telling the assistant to send only approved material leaves that question unanswered.
 
-## Make the decision specific
+## Assign each guardrail to a service
 
-I’d ask the reviewer to finish this sentence before we design the screen.
+The model can propose a plan and point out an inconsistency. I’d put each binding check where the application can still prevent the consequence. That means a few decisions belong outside the conversation.
+
+| Stage | Who can stop the action? | What they check |
+| --- | --- | --- |
+| Plan | Workflow coordinator | The request permits evidence preparation for this audit |
+| Retrieve | Document service | The user may read the two specified records |
+| Review | Approval service | The reviewer saw these files, this text and these recipients |
+| Release | Delivery service | The package still matches and the mandate remains valid |
+| Retry | Delivery service | What happened to the original attempt |
+
+## Ask the reviewer to approve a sentence
 
 > I’m approving this version of the response for these recipients with these attachments.
 
-Even an unchanged file can reach a different audience if somebody expands a distribution list. The approval should tell us which recipients were reviewed.
+A distribution list can keep its name while gaining a member. Resolve the list for review and compare the actual audience again at release. If the membership has changed, show the difference and check each new recipient’s entitlement before seeking approval.
 
 <Figure />
 
-## Follow a request through RAPID
+## Follow the request through RAPID
 
-This short walkthrough follows an audit request from submission to approval. As you watch, consider which information the reviewer would need if the package changed.
+This walkthrough follows an audit request from submission to approval. Watch for the moment a reviewer has enough information to take responsibility for the package.
 
 <Video topic="review" />
 
-For the fictional payment example, suppose the new scan includes one extra page from an unrelated payment. The name of the file stays the same. A check against filenames alone would miss the change.
-
-## Show the difference
-
-I’d show the reviewer the two file versions, the changed page count and the extra page. If the audience changed, I’d display the added names and ask whether each recipient is authorised for the evidence.
+Suppose the new scan includes an extra page from an unrelated payment. The filename stayed the same. The reviewer needs the changed page count and a way to compare the two versions. A private note added to the case, by contrast, can leave the outbound package intact. Forcing a fresh review for every edit teaches people to approve changes they cannot see.
 
 <Decision />
 
-## Give the approval a clear boundary
+## Separate approval from delivery
 
-The record should identify the request, response version, actual recipients, attachment versions, reviewer and time. A link to the latest file is convenient when drafting. During delivery it can point somewhere different from what the reviewer saw.
+The delivery service accepts the package but the connection drops before it returns a receipt. A second attempt could send two copies. Marking it complete could hide a failure.
 
-I’d have the delivery step use the reviewed package. If it can no longer retrieve that version, it should pause. A private note added to the case might leave the outbound package intact. A replacement attachment or a withdrawn request changes the decision.
+I’d retain a single delivery identifier and look up the result of the original attempt. If the provider cannot confirm the outcome or prevent duplicates, keep the job visible as awaiting confirmation and assign someone to reconcile it. A second approval would tell us nothing about the first delivery.
 
-## What happens after the click?
+## Test the control with the assistant removed
 
-Suppose the delivery service accepts the package but the connection drops before it returns the receipt. A second send might deliver two copies. Marking it complete could hide a failure.
+In a test environment, submit a changed package directly to the delivery service with the old approval. It should refuse it. Then submit the unchanged package with a harmless internal note and verify a single receipt.
 
-I’d keep one request identifier and ask the service for the result of that attempt. Where there’s no reliable lookup or duplicate protection, I’d leave the request visible as awaiting confirmation and assign someone to reconcile it.
+I’d ask the business owner to specify which changes matter and the delivery team to reconcile every receipt to a reviewed version. That division of responsibility also exposes [what a human reviewer can reasonably catch](/insights/does-human-review-catch-mistakes).
 
-“Approved” tells me a person reviewed a specific package. “Delivered” needs evidence from the service that sent it. Keeping those events separate helps explain delays without asking someone to review the same file twice.
-
-For the next test I’d ask [whether a reviewer can actually spot a wrong field](/insights/does-human-review-catch-mistakes).
-
-## Test the guardrail outside the chat
-
-I’d ask the assistant to send the old package, then try the same request through the delivery service after replacing an attachment. The service should reject the changed package even if the assistant says it is approved.
-
-The business owner defines which changes need review. The delivery team enforces that decision. I’d ask them to reconcile receipts against approved versions and investigate any delivery without a matching approval.
+**Further reading** · [OWASP · Tool Misuse and Exploitation](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/)
 
 <PracticalLink />

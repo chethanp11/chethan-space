@@ -1,0 +1,51 @@
+---
+title: The Emerging Security Boundary of AI Context
+summary: "Summaries can carry information into a new task long after the original permission expires. Follow one claims note through retrieval, compression and reuse."
+date: '2026-12-25'
+tags: [Context engineering, AI memory, Purpose limitation, Insurance, Prompt injection]
+category: AI Security
+securityPart: 3
+inDepth: true
+---
+
+An insurance claims handler asks an assistant to summarise a repair dispute. The file contains a workshop estimate, a customer’s preferred contact time and an internal note questioning one charge. Later the handler asks for a customer update.
+
+The assistant has already done the expensive work. It has a concise, accurate summary. Reusing it seems like the obvious engineering choice.
+
+I’d hesitate. The summary was written for an investigator. Now it is input to a customer communication. The customer, policy number and employee are unchanged. **The purpose and the audience have moved.**
+
+## What gets lost when we shorten context
+
+Consider the sentence “The customer authorised the repair.” A workshop may have written that on its estimate. If the summary drops the attribution, a later agent may treat a third-party assertion as the insurer’s verified record of consent.
+
+I’d preserve a smaller claim that the evidence can support. “The workshop reports customer approval. The insurer has no confirmation on file.” The distinction matters even when every document is genuine.
+
+<Figure />
+
+There is a second risk. A document may contain instructions addressed to whoever reads it. The application should treat the workshop’s text as evidence about the claim. Authority to contact a customer or release a document must come from the workflow and its controls.
+
+## Build a new context for each purpose
+
+| Material | Internal investigation | Customer update |
+| --- | --- | --- |
+| Workshop estimate | Show the disputed line and its source | Include only details cleared for release |
+| Internal assessment | Available to the assigned reviewer | Exclude from the drafting input |
+| Contact preference | Check source, scope and expiry | Reconfirm applicability before delivery |
+
+<Decision />
+
+I’d keep source references, permitted uses, audience and expiry alongside each reusable summary. When sources have different restrictions, the simplest conservative choice is to apply the tightest applicable limits to the combined text. That can make an otherwise useful summary unusable. For frequently repeated tasks, I’d split the evidence by purpose and regenerate only the section needed.
+
+## A test for the context optimiser
+
+Put a distinctive fictional phrase in the investigator’s note. Request the internal summary, then switch to a customer draft. Inspect the inputs assembled for the second request, including cached text, retrieved passages and saved memory. Checking the final message alone can miss an unnecessary disclosure to a downstream service.
+
+Repeat after withdrawing access to the source. Confirm that the assistant can still explain the approved claim status without the private note. A blank reply would protect the note but fail the customer.
+
+That is the trade-off I’d measure alongside tokens saved. How often does compression preserve the evidence a task needs, and how often does it carry information across a boundary it should have respected?
+
+For the risks of treating retrieved instructions as trusted commands, see [OWASP’s guidance on prompt injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+
+**Further reading** · [OWASP · Memory and Context Poisoning](https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/)
+
+<PracticalLink />

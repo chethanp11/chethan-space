@@ -232,3 +232,20 @@ test('the memory walkthrough accounts for the serialized packet and empty array'
     assert.equal(packet.segments.reduce((n, size) => n + size, 0) || 2, packet.used);
   }
 });
+
+test('AI Security has eight ordered decisions including the three existing case studies', () => {
+  const group = topicArticles(getCollectionMeta('insights').reverse(), 'AI Security');
+  assert.deepEqual(group.map(item => item.seriesPart), [1,2,3,4,5,6,7,8]);
+  assert.deepEqual(group.map(item => item.slug), [
+    'knowledge-systems-for-ai-workflows', 'architecture-of-trust-in-agentic-ai',
+    'ai-context-security', 'derived-intelligence-and-data-entitlements',
+    'human-in-the-loop-for-enterprise-ai', 'risk-based-ai-autonomy',
+    'explaining-an-alert', 'governance-by-design'
+  ]);
+  const insurance = topicArticles(group.filter(item => item.tags.includes('Insurance')).reverse(), 'AI Security');
+  assert.deepEqual(insurance.map(item => item.seriesPart), [1,3,6]);
+  assert.equal(group[4].slug, videos.review.article);
+  assert.ok(group.every(item => getItem('insights', item.slug)?.body.includes('**Further reading**')));
+  assert.ok(topicArticles(getCollectionMeta('insights'), 'AI Economics')
+    .every(item => item.seriesPart === item.economicsPart));
+});

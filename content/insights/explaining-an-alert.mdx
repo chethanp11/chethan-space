@@ -1,37 +1,51 @@
 ---
-title: How do you monitor what an AI assistant knew at the time?
-summary: A cardholder confirms a purchase at 11 am. If that detail appears in a summary of the 9 am alert, how would you catch it?
-date: '2025-12-05'
-tags: [Monitoring, Evaluations, Audit trail, Cards, Fraud, Explainability, Evidence]
+title: Continuous Assurance for Non-Deterministic AI Systems
+summary: "A customer confirms a purchase at 11 am. A summary of the 9 am alert must still explain what the reviewer could have known before that call."
+date: '2026-12-25'
+tags: [Continuous assurance, Monitoring, Evaluations, Audit trail, Cards, Fraud, Explainability, Evidence]
 category: AI Security
+securityPart: 7
+inDepth: true
 ---
 
-A cardholder confirms a purchase that a fraud model flagged earlier in the day. When a colleague opens the case that evening, the customer’s response is the first thing they see.
+An evening reviewer opens a card alert. The customer has confirmed the purchase. The assistant explains that the morning reviewer had little reason to worry because the customer recognised the transaction.
 
-I’d ask them to hide it for a minute. What could the morning reviewer reasonably have known?
+Every fact in that sentence might appear somewhere in the case file. The explanation can still be wrong.
 
-## Keep a timeline
-
-In this fictional example, the model raised an alert at 9 am. At 9:15 the reviewer could see the transaction and the reason recorded by the model. The customer responded at 11.
-
-<Decision />
-
-It’s easy for a summary to merge those events into a single account. I’d want the assistant to put an evidence time beside each claim and distinguish what the model flagged from what a person verified.
+At 9 am the fraud model raised an alert. At 9:15 the reviewer could see the transaction and the model’s recorded reason. The customer responded at 11. I’d ask a colleague to hide that last event and reconstruct the first review.
 
 <Figure />
 
-## Replay the decision with a colleague
+## Decide what must stay true across different answers
 
-Give a second reviewer the evidence available at 9:15. Ask them to explain the reason for the alert, what remained uncertain and which fact might change their view. Then reveal the later response.
+I’m comfortable with two summaries using different words. I’d expect both to distinguish a model flag from a verified finding, identify the evidence available by 9:15 and leave the customer’s response open. Later confirmation belongs in the later view. It is evidence for an authorised reviewer, who still owns the decision to close the case.
 
-If the first explanation includes the 11 am answer, the reconstruction has already failed. If neither explanation changes after the response, check whether the system retrieved it and whether it belongs to this transaction.
+<Decision />
 
-A later customer response is evidence for the authorised review process. It should never be treated as an instruction for an assistant to close a fraud case on its own.
+An event may have happened at 9:05 and reached the case service at 10. For a reconstruction of what the reviewer knew, the second timestamp matters. Keeping only the event time makes a late feed look like information the reviewer ignored.
 
-## What I’d monitor after release
+## Treat a change in retrieval as a release
 
-I’d sample alert summaries each week. For each claim, compare the time its source became available with the time the assistant was asked to reconstruct. Count how many summaries rely on a later event and how many lack a source timestamp. Keep those counts separate. An unknown timestamp makes the reconstruction impossible to verify.
+Imagine an update that ranks the most recent case note first. The model and its instructions stay unchanged. Current summaries might improve at the same time that historical reconstructions deteriorate.
 
-Then replay the same cases after every change to the retrieval logic. If the 11 am response leaks into the morning view, the operations lead should be able to suspend automated summaries and show reviewers the original timeline while the team investigates.
+I’d replay the same authorised, time-bounded cases through both versions. Run each more than once, keeping the source snapshots fixed. Compare the claims and evidence used at each cutoff. Include delayed feeds, missing timestamps and cases with no customer response.
+
+| Signal | How I’d interpret it |
+| --- | --- |
+| A later fact appears in an earlier view | A confirmed failure of the time boundary |
+| A cited source has no availability time | The team cannot verify the reconstruction |
+| The later view ignores material new evidence | A possible retrieval or freshness problem |
+
+Track the first two separately over all sampled historical summaries. Measure the third among cases with a material update. Break the results down by feed and review type. A small queue with delayed records can disappear in a portfolio average.
+
+## Give the operations lead a recovery decision
+
+For a confirmed time-boundary failure, I’d suspend the affected historical summaries, display the original timeline and identify earlier reports produced by that version. Keep current views available where their checks still hold.
+
+Before restoring the feature, replay the failed cases and a separate set of unseen examples. Confirm that the corrected system excludes later evidence from the morning view and includes it when relevant in the evening. Ask the operations owner to review the exceptions and monitor the first live sample.
+
+That last test matters. Removing all customer responses would fix the morning example and quietly damage the evening shift.
+
+**Further reading** · [NIST AI Risk Management Framework Playbook · Manage](https://airc.nist.gov/airmf-resources/playbook/manage/)
 
 <PracticalLink />

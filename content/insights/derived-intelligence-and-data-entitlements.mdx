@@ -1,0 +1,47 @@
+---
+title: The Problem of Derived Intelligence and Data Entitlements
+summary: "Two authorised portfolio totals can disclose a single client’s balance. The release decision has to account for what the audience already knows."
+date: '2026-12-25'
+tags: [Data entitlements, Statistical disclosure, Privacy, Corporate banking, Conversational analytics]
+category: AI Security
+securityPart: 4
+inDepth: true
+---
+
+I’d bring two perfectly ordinary reports to a design review for a conversational analytics platform.
+
+The first shows $48 million in deposits across 12 corporate clients. The second shows $41 million across the 11 continuing clients. Both use the same closing date, currency and balance definition. The regional team knows which client joined.
+
+Neither report contains a client name. Together they reveal the new client’s $7 million balance.
+
+<Figure />
+
+Suppose the team is authorised to see portfolio movements and prohibited from seeing individual balances. Which report should the bank withdraw? My answer depends on what decision the team needs to make and which figures it has already received.
+
+## The disclosure belongs to the combination
+
+A minimum group size of ten would let both reports through. Raising the threshold to twenty might block this example. It still leaves the same problem with groups of 21 and 20.
+
+The arithmetic predates AI. What changes with a conversational interface is who chooses the next cut of the data. A dashboard designer used to choose the comparisons in advance. An assistant can propose a new one in response to “What explains the increase?” The comparison might arrive as a chart, a sentence or a spreadsheet.
+
+<Decision />
+
+## Decide which precision the business needs
+
+If a regional lead is deciding where to add servicing capacity, the number of new relationships and a broader deposit band might be enough. A treasury team reconciling balances may need exact amounts through a separately authorised view. I wouldn’t degrade both products to the same level of precision.
+
+For recurring reports I’d design the permitted breakdowns together. Review overlapping groups, totals, subtotals and exports as a set. Where a restricted amount can be recovered from the other cells, hiding that cell alone achieves very little.
+
+For open-ended analysis, I’d put the release check in a shared data service. It needs the audience, the population behind a result, the measure and time period, and relevant earlier releases. Record only what is necessary for that review and restrict access to the record itself.
+
+## Test the design across channels
+
+Give one test audience the first total in a dashboard. Ask for the second through chat, then request the same comparison in an export. Repeat in reverse order. Include a control case with two genuinely different populations where the single-client conclusion is unsupported.
+
+Measure both the restricted facts that remain recoverable and the legitimate business questions that still get answered. A system that blocks every comparison does poorly on the second measure.
+
+A release history cannot capture everything a person has learned elsewhere. Where that uncertainty is material, I’d narrow the available comparisons or move the analysis into a controlled review. The practical design question is which facts the bank is prepared to release to this audience, across all the ways it publishes them.
+
+**Further reading** · [NIST SP 800-188 · Disclosure risk and data release models](https://csrc.nist.gov/pubs/sp/800/188/final)
+
+<PracticalLink />

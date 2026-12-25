@@ -27,7 +27,7 @@ type ContentDetailProps = {
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
   const visual = visuals[item.slug];
-  const part = item.economicsPart;
+  const part = item.seriesPart;
   const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;
   const series = topic ? topicArticles(getCollectionMeta('insights'), topic.name) : [];
   const index = series.findIndex(entry => entry.slug === item.slug);
@@ -67,8 +67,8 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           <nav aria-label={topic.name} className="series-nav">
             <Link className="more" href={'/insights#' + topic.id}>All of {topic.name}</Link>
             <div>
-              {previous && <Link href={'/insights/' + previous.slug} rel="prev"><span>← {previous.economicsPart ? partLabel(previous.economicsPart) : 'Previous'}</span>{previous.title}</Link>}
-              {next && <Link href={'/insights/' + next.slug} rel="next"><span>{next.economicsPart ? partLabel(next.economicsPart) : 'Next'} →</span>{next.title}</Link>}
+              {previous && <Link href={'/insights/' + previous.slug} rel="prev"><span>← {previous.seriesPart ? partLabel(previous.seriesPart) : 'Previous'}</span>{previous.title}</Link>}
+              {next && <Link href={'/insights/' + next.slug} rel="next"><span>{next.seriesPart ? partLabel(next.seriesPart) : 'Next'} →</span>{next.title}</Link>}
             </div>
           </nav>
         )}

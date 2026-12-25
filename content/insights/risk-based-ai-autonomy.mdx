@@ -1,0 +1,48 @@
+---
+title: A Risk-Based Framework for AI Autonomy
+summary: "An insurance reminder may be suitable for automatic delivery to one customer. A batch of 40,000 changes the decision even when every message uses the same template."
+date: '2026-12-25'
+tags: [Autonomy, Insurance, Operational resilience, Human oversight, Batch controls]
+category: AI Security
+securityPart: 6
+inDepth: true
+---
+
+In an insurance renewal pilot, a service agent checks one reminder, confirms the date and sends it. The team wants the assistant to handle the next 40,000 policies automatically.
+
+The message has barely changed. The exposure has.
+
+If a customer’s address is wrong, the problem may affect one household. If the renewal calendar is wrong, a single error can travel through the whole batch. Reviewing a few more random messages offers limited protection when all of them use the same incorrect rule.
+
+## Give authority to a specific action
+
+I’d separate preparing the list, drafting the notice, assigning a send date and releasing the message. Each has a different consequence. The assistant can prepare tomorrow’s entire queue while the service remains authorised to release only a small, verified portion.
+
+<Figure />
+
+For each action, I’d ask four questions, in order.
+
+1. **Is it permitted?** Confirm the purpose, customer, channel and current authority. A missing permission ends the release decision.
+2. **What remains uncertain?** An unresolved conflict between policy editions calls for a decision by the policy owner.
+3. **How much can go wrong before we can stop it?** Count customers exposed between checks, including items already queued downstream.
+4. **What happens if we wait?** A deadline may justify urgent human review. It cannot supply missing permission.
+
+<Decision />
+
+## Put a number on the time to intervene
+
+Assume a sender can release 200 messages a minute. Operations checks the queue every ten minutes and needs two more minutes to halt it. An error just after a check could reach 2,400 recipients before the stop takes effect, assuming no downstream backlog.
+
+Suppose the business owner accepts exposure to at most 100 messages in this pilot. A ten-minute dashboard cannot enforce that limit. I’d give the sender permission for one batch of 100, then require an independent check before the next batch. If the same faulty calendar supplies both the message and the check, the batch limit merely slows down the failure.
+
+## Decide what earns the next batch
+
+Compare issue dates and expected send dates against an independently maintained sample covering each policy edition. Verify receipts, exclusions and the stop control. Keep any unresolved edition out of the next release while unaffected groups continue within their limits.
+
+This design costs time. Where delay matters, I’d shorten the check cycle or assign a reviewer to the affected group. I’d expand the release limit only after a drill shows how many messages actually leave the service before it stops.
+
+The useful unit of autonomy is a permission to perform a particular action, for a defined population, until a stated condition changes.
+
+**Further reading** · [OWASP · Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+<PracticalLink />

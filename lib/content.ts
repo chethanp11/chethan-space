@@ -17,6 +17,7 @@ export type ContentMeta = {
   featured?: boolean;
   inDepth?: boolean;
   economicsPart?: number;
+  seriesPart?: number;
   repository?: string;
   coverImage?: string;
   featureImage?: string;
@@ -56,6 +57,7 @@ export function getCollection(kind: ContentKind): ContentItem[] {
       const slug = file.replace(/\.mdx?$/, '');
       const raw = fs.readFileSync(path.join(directory, file), 'utf8');
       const { data, content } = matter(raw);
+      const part = data.economicsPart ?? data.securityPart;
 
       return {
         slug,
@@ -69,6 +71,7 @@ export function getCollection(kind: ContentKind): ContentItem[] {
         featured: Boolean(data.featured),
         inDepth: data.inDepth === true,
         economicsPart: kind === 'insights' && Number.isInteger(data.economicsPart) ? data.economicsPart : undefined,
+        seriesPart: kind === 'insights' && Number.isInteger(part) ? part : undefined,
         repository: typeof data.repository === 'string' ? data.repository : undefined,
         coverImage: typeof data.coverImage === 'string' ? data.coverImage : undefined,
         featureImage: typeof data.featureImage === 'string' ? data.featureImage : (typeof data.coverImage === 'string' ? data.coverImage : undefined),
@@ -98,6 +101,7 @@ export function getCollectionMeta(kind: ContentKind): ContentMeta[] {
     featured: item.featured,
     inDepth: item.inDepth,
     economicsPart: item.economicsPart,
+    seriesPart: item.seriesPart,
     repository: item.repository,
     coverImage: item.coverImage,
     featureImage: item.featureImage,

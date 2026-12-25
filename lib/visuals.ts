@@ -12,6 +12,49 @@ export type Visual = {
 };
 
 export const visuals: Record<string, Visual> = {
+  'architecture-of-trust-in-agentic-ai': {
+    ink: 'blue', symbol: 'people', layout: 'compare', heading: 'Two sources of authority',
+    rows: [
+      ["Personal report","Recheck the relationship manager’s current client assignment."],
+      ["Scheduled statement","Check the service mandate, authorised audience and expiry."]
+    ],
+    takeaway: 'Reassigning a client ends personal access. A separately authorised service may continue.'
+  },
+  'ai-context-security': {
+    ink: 'teal', symbol: 'context', layout: 'flow', heading: 'What travels with a claim?',
+    rows: [
+      ["Source","The workshop reports that it obtained approval."],
+      ["Evidence","The insurer has no independent confirmation on file."],
+      ["Audience","Build the customer draft from material cleared for release."]
+    ],
+    takeaway: 'Keep the attribution when shortening a claim. Recheck the purpose before reusing it.'
+  },
+  'derived-intelligence-and-data-entitlements': {
+    ink: 'plum', symbol: 'columns', layout: 'compare', heading: 'One closing date, two overlapping groups',
+    rows: [
+      ["12 clients · $48m","All corporate clients in the region."],
+      ["11 clients · $41m","The same population excluding the sole new client."]
+    ],
+    takeaway: 'The $7m difference identifies one balance for a reader who knows which client joined.'
+  },
+  'risk-based-ai-autonomy': {
+    ink: 'rust', symbol: 'decision', layout: 'flow', heading: 'Three different permissions',
+    rows: [
+      ["Prepare","Build a queue of 40,000 reminders for review."],
+      ["Check","Verify dates, permissions and exclusions by policy edition."],
+      ["Release","Send one authorised batch and hold the next until the check passes."]
+    ],
+    takeaway: 'A limit works only if the sender enforces it before another batch can leave.'
+  },
+  'governance-by-design': {
+    ink: 'blue', symbol: 'documents', layout: 'flow', heading: 'Trace a delivered report back to its rule',
+    rows: [
+      ["Receipt","Which version reached which audience?"],
+      ["Approval","Which two people signed off, and were they independent?"],
+      ["Policy","Which rule and delegation were valid at release?"]
+    ],
+    takeaway: 'A reviewer should be able to follow these references without searching through customer conversations.'
+  },
   'when-should-ai-not-be-used': {
     ink: 'rust', symbol: 'documents', layout: 'flow', heading: 'Three jobs in a deposit report',
     rows: [

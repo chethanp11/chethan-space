@@ -13,6 +13,71 @@ export type Decision = {
 };
 
 export const decisions: Record<string, Decision> = {
+  'architecture-of-trust-in-agentic-ai': {
+    question: "Which job should survive the reassignment?",
+    options: [
+      ["Personal request","Report queued","Manager lost access","Cancel delivery","Check the live assignment before releasing the file, even if the calculation has finished."],
+      ["Standing mandate","Daily statement","Mandate still active","Send to verified recipients","The client service can continue. The former manager no longer gets a copy."],
+      ["Saved result","Old download link","Access withdrawn","Deny the download","Results need a current entitlement check even when no new database query runs."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "Trace the handoff from the person making a request to the service releasing the result.",
+    companion: '/projects/agent-memory-manager',
+    application: "Compare the lifetime of a saved observation with the lifetime of a user’s permission to retrieve it.",
+    video: 'review'
+  },
+  'ai-context-security': {
+    question: "What can the assistant reuse?",
+    options: [
+      ["Internal review","Disputed estimate","Assigned investigator","Keep the source","Keep the workshop’s claim separate from what the insurer has verified."],
+      ["Customer draft","Same claim","New audience","Rebuild the input","Exclude the internal assessment before the drafting request. Use the approved status record."],
+      ["Expired access","Cached summary","Permission withdrawn","Discard for this task","A previously valid summary cannot authorise reuse. Check each source again."]
+    ],
+    related: '/frameworks/knowledgeflow',
+    connection: "Follow the source and edition that support a claim before carrying it into a new task.",
+    companion: '/projects/context-optimizer-tool',
+    application: "Compare two shorter representations. Check whether the source and restrictions survive the transformation.",
+    video: 'memory'
+  },
+  'derived-intelligence-and-data-entitlements': {
+    question: "How much can this audience infer?",
+    options: [
+      ["First release","12 clients","Only a $48m total","Review the intended use","This total alone does not fix one client’s balance. Check other information already available to the audience."],
+      ["Same population","$48m and $41m","One known difference","Hold the second release","The remaining $7m belongs to the sole new client. The combined disclosure exceeds the audience’s rights in this example."],
+      ["Different dates","Two closing totals","Balances can move","No single-client conclusion","Movements among continuing clients can explain the change too. Review the release on its own facts."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "Locate the final point at which a report can be held before the audience receives it.",
+    companion: '/projects/agent-memory-manager',
+    application: "Explore how to scope retained context. A shared disclosure review also needs records of authorised releases across channels.",
+    video: 'review'
+  },
+  'risk-based-ai-autonomy': {
+    question: "How far can the reminder service go?",
+    options: [
+      ["One reminder","Verified policy","Current permission","Send within limits","The service can send the approved template if no other restriction applies."],
+      ["Conflicting terms","Two reminder dates","No governing edition","Hold this group","A policy owner must resolve the conflict before delivery. Other verified groups can continue."],
+      ["Large queue","40,000 notices","Pilot limit of 100","Release at most 100","Hold further batches until an independent check has passed. A pause button alone cannot enforce this limit."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "Separate preparation, approval and execution. Test what happens when the service cannot confirm delivery.",
+    companion: '/projects/selective-routing-algorithm',
+    application: "Compare model selection with permission to act. A more capable model still works within the same release limit.",
+    video: 'routing'
+  },
+  'governance-by-design': {
+    question: "Does the two-person rule hold at release?",
+    options: [
+      ["Independent review","Two staff members","Separate desks, valid roles","Permit this version","The reviewed file and destination must still match the outgoing package."],
+      ["Second account","Two usernames","One employee","Reject sign-off","Compare stable employee identities and assignments. The preparer cannot supply the independent review."],
+      ["Expired cover","Substitute signed","Mandate ended","Request fresh review","The policy in this example requires active authority at release, even if the earlier review was valid."]
+    ],
+    related: '/frameworks/appflow',
+    connection: "Follow approval and delivery as separate records and check which decision each can support.",
+    companion: '/projects/agent-memory-manager',
+    application: "Compare short-lived memory with the durable approval evidence an independent reviewer will need.",
+    video: 'review'
+  },
   'when-should-ai-not-be-used': {
     question: 'What can the report say about this branch?',
     options: [

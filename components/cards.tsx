@@ -44,8 +44,8 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
         <li key={item.slug}>
           <Link href={`/${item.kind}/${item.slug}`}>
             {visuals[item.slug] && <Cover visual={visuals[item.slug]} />}
-            {item.economicsPart
-              ? <span className="series-number">{partLabel(item.economicsPart)}</span>
+            {item.seriesPart
+              ? <span className="series-number">{partLabel(item.seriesPart)}</span>
               : <span>{item.date ? formatDate(item.date) : item.status}</span>}
             <strong>{item.title}</strong>
             <span className="reading-meta">

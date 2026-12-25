@@ -43,7 +43,7 @@ export function Perspectives({ writing }: { writing: ContentMeta[] }) {
           <article className="lead-story" key={lead.slug}>
             <div>
               <div className="flex items-center justify-between gap-2 text-sm font-bold text-blue-200">
-                <span>{lead.economicsPart ? partLabel(lead.economicsPart) : topic.name} · {lead.readingTime}</span>
+                <span>{lead.seriesPart ? partLabel(lead.seriesPart) : topic.name} · {lead.readingTime}</span>
                 {lead.inDepth && <span>In-depth</span>}
               </div>
               <h3><Link href={'/insights/' + lead.slug}>{lead.title}</Link></h3>

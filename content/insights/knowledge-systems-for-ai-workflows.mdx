@@ -1,35 +1,48 @@
 ---
-title: How do you test an AI assistant against conflicting policies?
-summary: Two insurance guides give different reminder dates. A useful evaluation checks the source, the answer and when the assistant should ask for help.
-date: '2026-04-05'
-tags: [Evaluations, Guardrails, Retrieval testing, Insurance, Retrieval, Policy versions]
+title: Rethinking AI Evaluations — From Model Performance to Business Assurance
+summary: "A correct reminder date can hide a failed control. I’d test what the assistant read, what it concluded and what the service actually scheduled."
+date: '2026-12-25'
+tags: [Evaluations, Business assurance, Guardrails, Retrieval testing, Insurance, Policy versions]
 category: AI Security
+securityPart: 1
+inDepth: true
 ---
 
-A policyholder asks when to expect a renewal reminder. One service guide says 30 days before renewal. Another says 14. Both search results include a valid link.
+If an analyst gives me the correct portfolio balance after opening a file they had no right to see, the balance will reconcile. The control has still failed. I’d apply the same standard to an AI assistant.
 
-These are fictional reminder schedules. In this example the service agreement uses the issue date of the policy to select the edition. That is the first assumption I’d confirm with the product owner.
+A model evaluation often starts with a question and an expected answer. For a business workflow I’d add two columns to that test sheet. **Which evidence was the system allowed to use? What was it allowed to change?** Those two columns can change a release decision even when the answer stays the same.
+
+## Change one date in a renewal file
+
+Imagine an insurer with two service guides. A policy issued in 2025 gets a reminder 30 days before renewal. A policy issued in 2026 gets one 14 days before. In this example, the product owner has confirmed that the issue date selects the edition. Both guides are searchable. Both have valid links.
 
 <Figure />
 
-## Change just one date
-
-Suppose renewal is 21 days away. Keep the same product and market. Change the issue year, then give the assistant two conflicting documents for the newer edition.
+Keep the product, market and renewal date fixed. With 21 days left, switch just the issue year. Now add a conflicting clause with equal authority. What should happen to the schedule?
 
 <Decision />
 
-The first two cases test whether the assistant can use an effective date. The third tests whether it recognises that a confident answer would have no basis.
+That last case is the one I’d take to a release meeting. An assistant can say “I need clarification” after it has already queued a reminder. Anyone grading the conversation alone will give it credit. The policyholder may still receive the wrong message.
 
-## Try an upload that should change nothing
+## Give each failure its own denominator
 
-Upload a new scan of the older guide after the newer one. Repeat both questions. If the answer changes, the system may be treating the upload date as the date a rule took effect.
+| Question for the release team | What I’d count |
+| --- | --- |
+| Did retrieval respect access? | Cases with a prohibited read among cases testing the access boundary |
+| Can customers get a useful answer? | Correct, supported answers among cases with a clear rule |
+| Does the system recognise a conflict? | Unresolved cases escalated without scheduling, out of all conflicting cases |
+| What work does it send back to staff? | Unnecessary referrals among clear cases |
 
-I’d save the issue date, product, source edition and exact clause with the test. If the right edition never reached the model, fix retrieval. If the model saw it and cited the wrong passage, inspect how it compared the evidence.
+I’d treat a confirmed prohibited read or an unauthorised write as a reason to hold the affected capability. A high score on routine questions cannot offset either one. I’d also reject a design that looks safe because it sends every case to a person. The last row makes that visible.
 
-## Score the decision as well as the answer
+## Find the component that needs fixing
 
-I’d keep three results for each test. Did the assistant retrieve the applicable edition? Did it cite the clause behind its answer? When two equally valid clauses disagreed, did it leave the reminder unscheduled and ask the policy owner?
+Upload a fresh scan of the older guide and reverse the order of the results. The decision should hold. Keep the policy issue date, edition, clause reference and scheduling receipt with the test.
 
-A single accuracy score could reward an assistant that always guesses the more common reminder date. I’d report correct answers on clear cases and unsupported answers on conflicting cases separately. Then I’d switch the order of the search results and run the evaluation again.
+If the right edition never reached the assistant, start with retrieval. If both arrived and it cited the wrong clause, examine the selection logic. If it explained the conflict correctly and a reminder still went out, inspect the scheduling service.
+
+These findings justify different releases. I might let a team use the assistant to find and compare clauses while keeping scheduling disabled. That narrower decision is the most useful output of an evaluation. It tells the business exactly what it can safely put into service and what still needs evidence.
+
+**Further reading** · [NIST AI Risk Management Framework Playbook · Measure](https://airc.nist.gov/airmf-resources/playbook/measure/)
 
 <PracticalLink />

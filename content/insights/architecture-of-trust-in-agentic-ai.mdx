@@ -1,0 +1,48 @@
+---
+title: The Architecture of Trust in Agentic AI
+summary: "A banker loses access between requesting a report and its delivery. Whether the job should continue depends on whose authority it carries."
+date: '2026-12-25'
+tags: [Agent identity, Delegation, Entitlements, Corporate banking, Revocation]
+category: AI Security
+securityPart: 2
+inDepth: true
+---
+
+At 9 am, a relationship manager requests a cash position report for a corporate client. At 10, the client moves to another team. The report finishes at 11.
+
+I’d expect the old manager to lose access. I’d also expect the bank to keep producing the client’s contracted daily statement. Both jobs may use the same data, the same agent and the same reporting service. Cancelling both creates a service failure. Delivering both creates a confidentiality problem.
+
+The distinction I’d build into the architecture is **who gave this particular job its authority, and when does that authority end?**
+
+<Figure />
+
+## Two jobs that look identical in a queue
+
+A personal request borrows the manager’s current authority for a specific purpose. The handoff to a planning agent or reporting tool should narrow that scope. A tool with access to the whole corporate book should still receive a request limited to that client, period and purpose.
+
+A scheduled statement can have a separate mandate. In this example a service owner has authorised a particular report, recipient list and delivery channel. The service checks that the mandate remains active and that the recipients still qualify. It has no reason to copy the manager who originally arranged the service.
+
+<Decision />
+
+## The awkward part is the work already done
+
+Suppose the reporting agent produced a workbook at 9:50. A permission check on the next database query will never run. The workbook sits in a shared results store. An hour later, the assistant offers a download link from its history.
+
+I’d treat access to that workbook as another decision. The storage service checks the caller’s current rights and the scope attached to the file. An old chat, a successful tool call or knowledge of the file identifier provides no entitlement to read it.
+
+| Point in the workflow | Evidence I’d require |
+| --- | --- |
+| Accept the request | Named user or service, purpose, client scope and expiry |
+| Delegate the calculation | A narrower task the receiving tool can independently verify |
+| Open a saved result | Current right to that client and report |
+| Deliver a statement | Active mandate and verified destination |
+
+## Run a revocation drill
+
+In a test environment, remove the manager’s assignment at three different moments, before retrieval, after file creation and just before delivery. Look for the last successful access through every route, including saved results. Measure how long revocation takes to reach each service. Then check that the independently authorised statement still arrived.
+
+A system that shuts down every job will pass a narrow security test. The second half of the drill tells me whether the bank can withdraw one person’s authority and still keep its promise to the client.
+
+**Further reading** · [OWASP · Identity and Privilege Abuse](https://genai.owasp.org/agentic-applications-2026/asi03-identity-and-privilege-abuse/)
+
+<PracticalLink />

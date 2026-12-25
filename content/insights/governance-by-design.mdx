@@ -1,0 +1,54 @@
+---
+title: Governance by Design — Engineering Compliance into AI Systems
+summary: "A two-person review rule looks simple until an agent prepares a report, a person edits it and a service delivers it. Here is how I’d make the rule testable."
+date: '2026-12-25'
+tags: [Governance, Policy as code, Corporate banking, Audit evidence, Change management]
+category: AI Security
+securityPart: 8
+inDepth: true
+---
+
+Six months after a corporate exposure report went out, a reviewer asks who approved it. The team produces a screenshot with two green ticks. The reviewer asks whether the second person approved the version that actually went out.
+
+That is the question I’d start with when designing the workflow.
+
+Consider a fictional bank policy. A preparer and an independent reviewer must sign off on a client exposure report before external release. A colleague can use an AI assistant to prepare the figures. The bank still needs two distinct, authorised people to take responsibility.
+
+## Find the judgement hidden inside the rule
+
+“Independent” needs a business definition. Does it mean a different employee, a different reporting line or a reviewer outside the originating desk? An engineer who checks only that the two usernames differ has made a policy choice.
+
+For this example, the owner requires a reviewer outside the originating desk with a current review mandate. I’d write that interpretation alongside the test cases. Two accounts belonging to one person and an agent operating for the preparer both fail the independence test.
+
+<Figure />
+
+## Work backwards from a delivery receipt
+
+Start with the service’s record of what left the bank. Follow the report version back to the approval, then to the rule and the evidence used at the time.
+
+| Question | Evidence to retain under the bank’s retention policy |
+| --- | --- |
+| Which rule applied? | Policy version, effective date and responsible owner |
+| Who acted? | Stable identities, roles and the mandate checked at release |
+| What did they approve? | Controlled references to the report version and audience |
+| What happened next? | Decision, any approved exception, delivery identifier and outcome |
+
+I’d keep customer figures in the governed reporting store. The evidence record can point to a protected snapshot. A pointer to a mutable “latest” file is inadequate. A copy of every prompt and spreadsheet in an unrestricted log creates a second sensitive data store.
+
+<Decision />
+
+## Give exceptions a lifecycle
+
+Suppose the usual reviewer is away at quarter end. An authorised substitute can cover one desk for two days under a recorded delegation. The service checks the substitute’s independence, the exact scope and the expiry at release. If the underlying policy permits no substitution, the report waits.
+
+The test I care about is the first report *after* the delegation expires. A successful release during the two days proves the exception works. A refusal on day three shows it actually ended.
+
+## Make the evidence useful to someone else
+
+Give an independent reviewer a sample of deliveries, including a rejected attempt and a later resubmission. Ask them to reconstruct the decision using only records they are authorised to access. Record how many cases required an engineer to explain a missing link, and how long reconstruction took.
+
+A passing test gives evidence about this particular control. The policy owner still has to decide whether it addresses the right risk. That is where I’d draw the line between the judgement people own and the checks software can enforce repeatedly.
+
+**Further reading** · [NIST AI Risk Management Framework Playbook · Govern](https://airc.nist.gov/airmf-resources/playbook/govern/)
+
+<PracticalLink />

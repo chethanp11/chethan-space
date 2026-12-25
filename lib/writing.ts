@@ -9,7 +9,7 @@ export const writingTopics = [
   {
     id: 'ai-security', name: 'AI Security', icon: 'governance',
     summary: 'Evaluations, guardrails, governance and monitoring',
-    intro: 'What can an AI assistant do, who can authorise it, and how would we spot a failure after release?'
+    intro: 'Eight design decisions for banking and insurance, from testing an answer to proving who authorised its release.'
   },
   {
     id: 'ai-transformation', name: 'AI Transformation', icon: 'systems',
@@ -20,6 +20,8 @@ export const writingTopics = [
 
 export function topicArticles(items: ContentMeta[], name: string) {
   const group = items.filter(item => item.category === name);
-  if (name === 'AI Economics') group.sort((a, b) => (a.economicsPart ?? 0) - (b.economicsPart ?? 0));
+  if (group.some(item => item.seriesPart)) {
+    group.sort((a, b) => (a.seriesPart ?? Number.MAX_SAFE_INTEGER) - (b.seriesPart ?? Number.MAX_SAFE_INTEGER));
+  }
   return group;
 }
