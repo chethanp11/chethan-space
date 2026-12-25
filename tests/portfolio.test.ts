@@ -272,10 +272,10 @@ test('AI Transformation retains the four case study URLs in the numbered series'
     'from-dashboards-to-decision-systems', 'paradox-of-abundant-intelligence',
     'when-two-dashboards-disagree', 'when-is-a-fix-verified',
     'coordination-in-an-agentic-enterprise', 'independent-thinking-in-an-ai-enabled-enterprise',
-    'teaching-teams-to-question-ai', 'continuous-ai-transformation', 'workflow-automation-readiness'
+    'teaching-teams-to-question-ai', 'continuous-ai-transformation', 'workflow-reimagination-using-ai'
   ]);
   assert.equal(series[8].seriesPart, 9);
-  assert.equal(series[8].title, 'Are Organizations Ready for Workflow Automation?');
+  assert.equal(series[8].title, 'Workflow Reimagination Using AI');
   const subset = topicArticles(articles.filter(item => item.tags.includes('Leadership')), 'AI Transformation');
   assert.deepEqual(subset.map(item => item.seriesPart), [1,6,7]);
   assert.ok(series.every(item => getItem('insights', item.slug)?.title === item.title));

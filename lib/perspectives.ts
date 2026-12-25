@@ -52,7 +52,7 @@ export const decisions: Record<string, Decision> = {
     application: "Compare the coverage of each source before adding another opinion.",
     video: 'routing'
   },
-  'workflow-automation-readiness': {
+  'workflow-reimagination-using-ai': {
     question: 'Can the owner close this case?',
     options: [
       ['One check open', 'Duplicate explained', 'Merchant still unknown', 'Keep the case open', 'Update the customer on the duplicate. The owner follows up with the fraud team.'],

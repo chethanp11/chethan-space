@@ -1,8 +1,8 @@
 ---
-title: Are Organizations Ready for Workflow Automation?
-summary: "A bank can route a customer’s message in seconds. When two teams need to act on it, who stays responsible until both issues are resolved?"
+title: Workflow Reimagination Using AI
+summary: "If AI can recognise two concerns in one message, why should a customer have to choose a queue? A bank rethinks how it handles card disputes."
 date: '2026-12-26'
-tags: [Workflow automation, Decision models, Operations, Cards]
+tags: [Workflow reimagination, Decision models, Operations, Cards]
 category: AI Transformation
 transformationPart: 9
 status: More details to come
@@ -10,19 +10,21 @@ status: More details to come
 
 “I’ve been charged twice. And I don’t recognise the merchant.”
 
-If I were testing a bank’s routing system, I’d put that message near the top of the test set. The disputes team can investigate a duplicate charge. The fraud team can investigate an unfamiliar transaction. Give the system a choice between those two queues and even a confident answer can leave half the customer’s concern unattended.
+Imagine a bank app that asks the customer to choose one reason for contacting support. The customer picks “duplicate charge” and explains the unfamiliar merchant to an agent later. The agent asks them to open a second case.
 
-**What would count as a correctly resolved case?** I’d ask both teams to write down their answer before showing them the model.
+We could use AI to predict which button the customer would have pressed. I’d start with a different question. **Why do we need the customer to choose a queue at all?**
+
+Give the customer one place to describe what happened. Let AI suggest the concerns it sees and ask the customer to confirm or correct them. Behind the scenes, two teams can investigate in parallel. The customer gets one case number and one person responsible for following through.
 
 <Figure />
 
-## Start with the workflow you can run today
+## Redesign the case around the customer
 
 In this fictional bank, the team that receives the message owns the case. It opens two linked checks in parallel. Each specialist records a finding against the same case number. The owner can see what remains open, chase a delayed response and keep the customer updated.
 
 Suppose the second charge turns out to be a pending authorisation that disappears overnight. The duplicate concern may be resolved. The customer still doesn’t recognise the merchant. If the first team closes the entire case, the bank can report a fast resolution while the customer is still waiting for an answer.
 
-I’d automate the case number, the two assignments, the reminders and the check for outstanding work. A person could identify the two concerns at intake while the team tests whether the rest of the workflow holds together.
+I’d try the new design with a person reading each message first. If the two teams still disagree about who can close the case, a better model will only get us to that disagreement faster.
 
 ## Where a decision model earns its place
 
@@ -32,7 +34,7 @@ If the customer has already selected both concerns on a form, simple rules can o
 
 <Decision />
 
-## Can the team handle a case that breaks the pattern?
+## Is the organization ready to work this way?
 
 I’d ask the operations lead to demonstrate what happens if a specialist misses a deadline, a message arrives twice or a customer challenges a closed case. Who sees the exception? Can they recover the original evidence? Which step changes if the same problem keeps recurring?
 
@@ -40,10 +42,10 @@ There’s a cost to formalising every variation. For a rare, ambiguous case, giv
 
 ## Test the value of each change separately
 
-Replay the same fictional messages three ways. Start with manual handling. Then automate the handoffs while keeping intake manual. Finally, let a decision model suggest the checks. Keep the closure criteria identical across all three runs.
+Replay the same fictional messages three ways. Start with the existing single-choice form and separate queues. Then try one case with parallel checks and a person reading the message. Finally, keep that design and add AI suggestions at intake. Keep the closure criteria identical across all three runs.
 
 Measure missed concerns, repeat contacts, time to resolve both issues and **cost per correctly resolved case**. Include review and rework in the total cost. Count a case once, even when two teams work on it.
 
-The first comparison tells me what workflow automation bought us. The second tells me whether the model earned its place. I’d take every premature closure back to the teams and turn it into a test for the next release.
+The first comparison tells me what we gained by redesigning the work. The second tells me whether the model earned its place. I’d take every premature closure back to the teams and turn it into a test for the next release.
 
 <PracticalLink />
