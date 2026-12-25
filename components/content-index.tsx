@@ -16,7 +16,7 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
     const q = query.toLowerCase();
     return items.filter((item) => {
       const matchesCategory = category === 'All' || item.category === category;
-      const haystack = [item.title, item.summary, item.category, item.inDepth ? 'in-depth in depth' : '', ...item.tags].join(' ').toLowerCase();
+      const haystack = [item.title, item.summary, item.category, item.status ?? '', ...item.tags].join(' ').toLowerCase();
       return matchesCategory && haystack.includes(q);
     });
   }, [category, items, query]);

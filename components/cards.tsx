@@ -49,8 +49,7 @@ export function ReadingList({ items }: { items: ContentMeta[] }) {
               : <span>{item.date ? formatDate(item.date) : item.status}</span>}
             <strong>{item.title}</strong>
             <span className="reading-meta">
-              {item.readingTime}
-              {item.inDepth && <small>In-depth</small>}
+              {item.kind === 'insights' && item.status ? <small>{item.status}</small> : item.readingTime}
             </span>
             <Icon name="arrow" />
           </Link>

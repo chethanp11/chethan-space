@@ -1,10 +1,14 @@
 ---
-title: How do you choose the first workflow to automate?
-summary: A fraud team can automate a queue comparison, draft a recommendation or move staff. Which use case should it try first?
-date: '2026-03-05'
-tags: [Use cases, Workflow automation, Staffing, Fraud, Risk operations, Leadership]
+title: The Shifting Bottleneck of Enterprise AI
+summary: "An AI assistant shortens a shift handover. Follow two fraud queues to see whether customers spend less time waiting."
+date: '2026-12-25'
+tags: [Use cases, Workflow automation, Staffing, Fraud, Risk operations, Leadership, Bottlenecks, Throughput]
 category: AI Transformation
+transformationPart: 1
+status: More details to come
 ---
+
+How quickly can a team prepare for a shift handover? That’s a useful question for the person building an AI assistant. The customer has a different one. How long will I wait for someone to review my case?
 
 The oldest card fraud alert has been waiting forty minutes. A team lead moves two trained analysts from transfer reviews to help. An hour later, the card queue looks much better.
 
@@ -20,11 +24,24 @@ A five-minute increase in the longest wait tells us to investigate. It doesn’t
 
 <Figure />
 
-## Agree on the follow-up before moving people
+## Where did the recommendation go?
 
-I’d ask the lead to record who moved, which work they’re qualified to handle, what improvement is expected and when the team will revisit the decision. Check incoming volumes, completions and older cases in both queues at that time.
+In my work on decision intelligence, I call the gap between a useful finding and a measurable result **insight leakage**. A handover is a good place to see it. The dashboard says help is needed. The lead agrees. The two analysts might still be finishing their transfer cases when the next report goes out.
 
-An AI assistant can put the two snapshots side by side and link to the underlying figures. The lead still needs to weigh customer impact and the risk of delaying a particular case. That’s the conversation I want the dashboard to support.
+I’d give each staffing recommendation a short history. When did the alert appear? When did the lead decide? When did the first analyst actually pick up a card case? When did anyone check both queues again?
+
+Each delay points to a different investment. If the lead spends twenty minutes finding someone qualified, a current skills roster may be the best investment. If the lead acts immediately and the team never revisits the transfer queue, the missing step is follow-up.
+
+## Agree on an outcome before moving people
+
+I’d write a short **outcome contract** on the handover screen.
+
+- **Action and owner.** The shift lead moves two qualified analysts for one hour and records when they start.
+- **Expected effect.** Bring down the longest wait across both queues while keeping urgent cases within their service limits.
+- **Evidence.** At the end of the hour compare arrivals, completions and the oldest open cases in each queue with the starting figures. Flag any change in case mix.
+- **Next decision.** The lead records whether to extend the move, reverse it or call for specialist support, and why.
+
+A decision to keep both analysts where they are also belongs in the history. If we reward the proportion of recommendations acted on, we give the team a reason to move people even when waiting is the better call.
 
 ## Choose the first use case with the people doing the work
 
@@ -33,5 +50,11 @@ I’d sit with the shift lead for one handover and write down each step that tak
 I’d automate the snapshots with a scheduled query first. If the lead still spends most of the handover reading notes, I’d test an AI summary beside the original records. The lead decides who moves.
 
 Compare a week of handovers with the query alone against a week with the summary, matching shifts by volume and staffing. Track preparation time, corrections and the oldest case in both queues. If the query solves the delay, the team has already found a useful automation.
+
+## Measure where the waiting moves
+
+I’d draw a line from the first alert to a completed review and mark every place work waits. Suppose AI helps the first team prepare 30 cases an hour and the second team can decide 20. With enough incoming work, the queue grows by ten an hour. A faster first step may simply move the wait out of sight.
+
+For a pilot I’d record arrivals, completed reviews and the age of the oldest open case by queue, alongside time saved preparing notes. Then I’d change one constraint at a time. Would another hour of specialist review help more customers than another hour saved preparing summaries?
 
 <PracticalLink />

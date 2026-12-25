@@ -42,13 +42,13 @@ export function Perspectives({ writing }: { writing: ContentMeta[] }) {
           <h3 id="selected-topic" className="sr-only" aria-live="polite">{topic.name} · {remaining.length + 1} articles</h3>
           <article className="lead-story" key={lead.slug}>
             <div>
-              <div className="flex items-center justify-between gap-2 text-sm font-bold text-blue-200">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-sm font-bold text-blue-200">
                 <span>{lead.seriesPart ? partLabel(lead.seriesPart) : topic.name} · {lead.readingTime}</span>
-                {lead.inDepth && <span>In-depth</span>}
+                {lead.status && <span className="preview-label">{lead.status}</span>}
               </div>
               <h3><Link href={'/insights/' + lead.slug}>{lead.title}</Link></h3>
               <p>{lead.summary}</p>
-              <Link className="more" href={'/insights/' + lead.slug}>Read the article →</Link>
+              <Link className="more" href={'/insights/' + lead.slug}>{lead.status ? 'Read the preview' : 'Read the article'} →</Link>
             </div>
             {lead.economicsPart === 1 && visual.values
               ? <FeaturedCost costs={visual.values} />

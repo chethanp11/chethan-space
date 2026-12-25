@@ -32,9 +32,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
 
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 76, background: '#10203c', color: 'white', borderBottom: '18px solid ' + accent }}>
-      <div style={{ display: 'flex', alignItems: 'center', color: accent, letterSpacing: 3, fontSize: 27 }}>
+      <div style={{ display: 'flex', alignItems: 'center', color: accent, letterSpacing: 2, fontSize: 24 }}>
         <div style={{ width: 56, height: 4, marginRight: 20, background: accent }} />
         {item.category.toUpperCase() + (item.seriesPart ? '  ·  ' + partLabel(item.seriesPart).toUpperCase() : '')}
+        {item.kind === 'insights' && item.status && '  ·  ' + item.status.toUpperCase()}
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ fontSize: item.title.length > 55 ? 64 : item.title.length > 40 ? 74 : 85, fontWeight: 700, letterSpacing: -3, lineHeight: 1.1 }}>{item.title}</div>

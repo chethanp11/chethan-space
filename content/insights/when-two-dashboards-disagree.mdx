@@ -1,10 +1,14 @@
 ---
-title: Before automating a report, agree on what it measures
-summary: One card purchase lands in two different weeks. An automated report needs a clear definition and someone who owns it.
-date: '2025-12-18'
-tags: [Use cases, Reporting, Workflow automation, Cards, Metric definitions, Data quality]
+title: When AI Inherits the Past
+summary: "A Friday purchase posts on Monday. When an assistant learns a team’s old reporting habit, who decides whether that habit still makes sense?"
+date: '2026-12-25'
+tags: [Use cases, Reporting, Workflow automation, Cards, Metric definitions, Data quality, Institutional knowledge, Legacy practices]
 category: AI Transformation
+transformationPart: 3
+status: More details to come
 ---
+
+There’s a question I’d ask before giving an AI assistant access to years of reporting guidance. Which of those instructions would we still write today?
 
 A customer makes a card purchase late on Friday. The transaction is authorised immediately and posted on Monday. One team counts it in the first week and another in the second.
 
@@ -31,5 +35,27 @@ That one question can save a meeting spent reconciling two different measures. I
 When choosing a reporting use case, I’d ask analysts which reconciliation they repeat every Monday. Here the useful first step might be naming the two measures on the dashboard. If that resolves the questions, there’s little reason to automate a weekly explanation.
 
 If colleagues still need help choosing a measure, test an assistant that asks one clarifying question and links to the agreed definition. Track how many requests come back for rework and ask the measure owner to review the exceptions.
+
+## Give an old rule a chance to retire
+
+Imagine the team used posting dates for years because its authorisation feed arrived late. That choice may have been sensible. Now the feed arrives on time, yet every old report still points the assistant towards Monday. Repetition can make a workaround look like policy.
+
+I’d ask the measure owner to record the original reason, the decision it supports and what would justify changing it. Keep the posting rule for account reconciliation. For point-of-sale activity, test the authorisation date. Preserve the previous definition for historical comparisons and label the change in any trend that spans both periods.
+
+## Test what the organisation has forgotten
+
+A change to a glossary can leave the old practice alive in a saved query, a sample answer and a monthly report template. This is a form of **knowledge debt**. An experienced analyst knows which instructions to ignore. An assistant can retrieve all four with equal enthusiasm.
+
+I’d have the measure owner sign off a small record containing the business question, the event to count, the effective dates, the reason for the choice and the cases that would reopen it. Link each saved query and worked example to that version. Mark the old guidance as historical and retain the evidence behind it.
+
+Then ask the assistant three questions about the same Friday purchase.
+
+1. Which week includes the sale in our current point-of-sale view?
+2. Which week includes it in account reconciliation?
+3. How did the point-of-sale report published under the old rule count it?
+
+The answers should be Friday’s week, Monday’s week and Monday’s week again. A system that always says Friday has also failed. It has lost the ability to explain its own history.
+
+I’d run those questions through the chat, the scheduled report and the dashboard commentary. A retired rule appearing in even one of those channels tells the owner where to look next.
 
 <PracticalLink />

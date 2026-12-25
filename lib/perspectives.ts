@@ -13,6 +13,58 @@ export type Decision = {
 };
 
 export const decisions: Record<string, Decision> = {
+  'paradox-of-abundant-intelligence': {
+    question: "Which brief earns another minute?",
+    options: [
+      ["Repeat", "Same deposit decline", "Same source", "Combine the summaries", "Keep one copy of the figures and links to the underlying reports."],
+      ["New evidence", "One large transfer", "Different explanation", "Check its contribution", "Reconcile the size and timing of the transfer before attributing the decline to it."],
+      ["Missing data", "Branch feed absent", "Comparison incomplete", "Pause the conclusion", "A short exception can change whether the team should act on the headline at all."]
+    ],
+    related: '/projects/context-optimizer-tool',
+    connection: "Compare shorter ways of presenting the same figures. Check whether the missing feed stays visible.",
+    companion: '/lab/context-quality-score',
+    application: "Use the coverage question to decide which gaps deserve time in the meeting.",
+    video: 'memory'
+  },
+  'coordination-in-an-agentic-enterprise': {
+    question: "What should happen to the queued reminder?",
+    options: [
+      ["Still missing", "No upload recorded", "Request still open", "Send one reminder", "Check that this request is still due and that no other sender has already handled it."],
+      ["Just received", "Invoice arrived", "Review pending", "Cancel the old request", "An acknowledgement can confirm receipt without promising that the document passed review."],
+      ["Unreadable copy", "Review complete", "Page is unclear", "Ask for a clearer scan", "Explain what the reviewer needs, so the customer knows why another copy is necessary."]
+    ],
+    related: '/projects/agent-memory-manager',
+    connection: "Compare an earlier observation with a later update. The claims service owns the current document status.",
+    companion: '/frameworks/appflow',
+    application: "Follow the check before delivery and the receipt afterwards to locate duplicate requests.",
+    video: 'review'
+  },
+  'independent-thinking-in-an-ai-enabled-enterprise': {
+    question: "What would change the team’s conclusion?",
+    options: [
+      ["Five summaries", "Same underlying extract", "Similar wording", "One source of evidence", "Agreement may reflect shared input. Identify what the extract cannot explain."],
+      ["Renewal records", "Outflows at maturity", "Compare with prior cycles", "Test the rate explanation", "A pattern around renewal dates warrants investigation. It cannot establish why customers left."],
+      ["Payment calendar", "One large outflow", "Scheduled tax payment", "Reconcile the remainder", "Remove the verified contribution and check how much of the original decline is still unexplained."]
+    ],
+    related: '/projects/selective-routing-algorithm',
+    connection: "Try assigning a second model to the review. Check what fresh evidence it can use before counting its answer as independent.",
+    companion: '/lab/context-quality-score',
+    application: "Compare the coverage of each source before adding another opinion.",
+    video: 'routing'
+  },
+  'continuous-ai-transformation': {
+    question: "Can the team change the reader independently?",
+    options: [
+      ["New layout", "Date in a different place", "Same source and meaning", "Test the new reader", "Confirm the extracted value, page reference and exception handling on both layouts."],
+      ["Inferred date", "Only a cover letter date", "Different meaning", "Keep the review open", "The business owner needs to decide whether an inferred value is useful and how it should be labelled."],
+      ["Rollback", "Previous reader restored", "Exceptions moved", "Reconcile changed files", "Switching software back does not undo decisions that teams have already taken."]
+    ],
+    related: '/projects/context-optimizer-tool',
+    connection: "Check how a missing field survives a change in representation.",
+    companion: '/frameworks/knowledgeflow',
+    application: "Make the definition and applicable edition explicit before comparing two releases.",
+    video: 'review'
+  },
   'architecture-of-trust-in-agentic-ai': {
     question: "Which job should survive the reassignment?",
     options: [

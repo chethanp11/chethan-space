@@ -1,0 +1,45 @@
+---
+title: Designing Organizations for Continuous AI Transformation
+summary: "A bank wants to improve document processing every quarter. Its operations teams need a process they can depend on every morning."
+date: '2026-12-25'
+tags: [Operating model, Change management, Corporate banking, Document extraction]
+category: AI Transformation
+transformationPart: 8
+status: More details to come
+---
+
+A bank can change the model that reads a corporate statement in a week. Changing the meaning of a blank field can take months. Every downstream team has built a different response to that blank.
+
+Suppose a new model starts filling missing dates from the cover letter. Its completion rate looks better. The operations team has just lost the signal it used to ask for a missing statement date.
+
+<Figure />
+
+## Agree on what has to stay stable
+
+I’d ask the business owner to specify what a statement date means, where the evidence must appear and what happens when it is absent. Give the engineering team room to change the model, the document reader and the review screen within those boundaries.
+
+<Decision />
+
+A proposal to infer the date is a separate business decision. Show downstream teams the difference between a date read from the statement and an estimate. Let them decide whether an estimate belongs in their workflow at all.
+
+## Give teams two kinds of change to manage
+
+I’d split the release proposal into two decisions. The engineering team can improve how the reader locates a printed date. The operations owner decides whether an inferred date can ever satisfy a request for a statement. Bundling those decisions into one upgrade gives a model release the power to change business policy.
+
+For the first change I’d give an engineer, or a coding agent, a small assignment with explicit boundaries. Improve extraction on unfamiliar layouts. Return the date with its source page. Leave the field empty when the only date appears in a covering letter. Keep the old reader available for comparison.
+
+For the second change I’d start with the teams that consume the field. A work queue might use an estimate to prioritise follow-up. A process that requires a confirmed date would still need the original evidence. Keep any estimate in a separate field so that each team can decide when to adopt it.
+
+## Turn exceptions into the next release plan
+
+After each rollout, review cases where staff corrected the reader, accepted a blank or had to reopen a file. Pick an example that would have caught the problem before release. Ask the person who spotted it to confirm the expected behaviour, then add it to the shared tests.
+
+I’d track how long it takes to turn a confirmed exception into a test, how often the same problem returns and how many downstream teams have to change their process for each upgrade. Those figures tell a leader whether the organisation is getting better at changing its own systems.
+
+## Practise replacing one component
+
+Run the existing and proposed readers side by side on the same fictional files. Include missing pages, conflicting dates and an unfamiliar layout. Record how many exceptions change queues and whether staff can still trace each value back to its source.
+
+Then switch back. Which decisions would have to be reviewed again? A team that can answer that before a rollout has a practical way to improve one component without asking every other team to redesign its work each quarter.
+
+<PracticalLink />

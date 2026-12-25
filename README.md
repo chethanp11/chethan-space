@@ -84,7 +84,15 @@ featureImage: /images/example.png
 
 For a public project, set `repository` to its GitHub repository name under the configured profile. Project links are generated on the homepage, project index and detail page. All MDX files are public regardless of status.
 
-Publish all writing in `content/insights`. For the eight AI Economics articles, edit the existing MDX file in place to keep shared URLs working. Keep `category: AI Economics` and the numeric `economicsPart` (1 through 8). The homepage and searchable Writing index show the series in part order. The lead chart uses the same monthly costs as the routing essay in `lib/visuals.ts`. My Perspectives has exactly three categories. Use `AI Security` for evaluations, guardrails, governance and monitoring, or `AI Transformation` for use cases, workflow automation and people. These two groups show newest first. Direct links are `/insights#ai-economics`, `/insights#ai-security` and `/insights#ai-transformation`. Set `inDepth: true` on detailed articles to display a small In-depth label in the same list. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their original URLs.
+Edit the articles in `content/insights` in place to preserve shared links. My Perspectives has three numbered series of eight articles each. Use the matching category and part field (1 to 8).
+
+| Series | Part field | Index |
+| --- | --- | --- |
+| AI Economics | `economicsPart` | `/insights#ai-economics` |
+| AI Security | `securityPart` | `/insights#ai-security` |
+| AI Transformation | `transformationPart` | `/insights#ai-transformation` |
+
+Add `status: More details to come` to an article’s frontmatter to keep a readable preview. When the full article is ready, remove that line and update the date. The listing, article notice and social preview use this setting. The lead chart uses the routing essay figures in `lib/visuals.ts`. The Frameworks section combines implementation guides from `content/frameworks` and `content/lab` and preserves their URLs.
 
 Use a unique slug across all collections. Add an entry in `lib/visuals.ts` for the banner and insert one `<Figure />` where the diagram helps explain the example. The social preview at `/share/[slug]` uses the page title, category and accent colour.
 

@@ -13,8 +13,8 @@ export const writingTopics = [
   },
   {
     id: 'ai-transformation', name: 'AI Transformation', icon: 'systems',
-    summary: 'Use cases, workflow automation and people',
-    intro: 'Which tasks should we automate? Start with a decision people make today and ask how their work would change.'
+    summary: 'Bottlenecks, expertise and how teams adapt',
+    intro: 'Eight perspectives on what changes when AI takes on more of the work. Follow the queues, the decisions and the people learning to make them.'
   }
 ] as const;
 

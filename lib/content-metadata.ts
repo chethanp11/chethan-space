@@ -30,7 +30,8 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
   const url = new URL(pathname, siteConfig.url).toString();
 
   const routing = item.slug === 'selective-routing-algorithm';
-  const image = item.kind === 'insights' ? `/share/${item.slug}?v=${item.category === 'AI Security' ? 6 : 5}` : routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
+  const preview = item.kind === 'insights' && item.status;
+  const image = item.kind === 'insights' ? `/share/${item.slug}?v=${preview ? '7-preview' : '7'}` : routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
   const title = routing ? 'Selective model routing — when does a second model earn its place?' : item.title;
 
   return {
@@ -43,7 +44,7 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
       type: 'article',
       url,
       siteName: siteConfig.name,
-      publishedTime: item.date,
+      publishedTime: preview ? undefined : item.date,
       images: [{ url: image, width: 1200, height: 630, type: 'image/png',
         alt: routing ? 'Four tasks and four models, with 16 unrestricted pairs and five selective pairs.' : item.title }]
     },

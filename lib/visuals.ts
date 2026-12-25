@@ -12,6 +12,41 @@ export type Visual = {
 };
 
 export const visuals: Record<string, Visual> = {
+  'paradox-of-abundant-intelligence': {
+    ink: 'teal', symbol: 'clock', layout: 'flow', heading: "Spend the twenty minutes on a decision",
+    rows: [
+      ["12 minutes", "Read six two-minute briefs before anyone asks a question."],
+      ["8 minutes", "Compare the evidence, hear exceptions and decide who follows up."],
+      ["Alternative", "Read the shared facts once. Give the missing feed its own place on the agenda."]
+    ],
+    takeaway: "A shorter pack earns its place if it keeps the exceptions that change decisions."
+  },
+  'coordination-in-an-agentic-enterprise': {
+    ink: 'blue', symbol: 'message', layout: 'flow', heading: "One invoice, two conflicting messages",
+    rows: [
+      ["9:55", "The reminder service queues a request for a missing invoice."],
+      ["10:01", "The claims service records the upload and acknowledges it a minute later."],
+      ["10:03", "The sender acts on the earlier snapshot and asks for the invoice again."]
+    ],
+    takeaway: "A final status check can retire an outdated request before it reaches the customer."
+  },
+  'independent-thinking-in-an-ai-enabled-enterprise': {
+    ink: 'plum', symbol: 'people', layout: 'compare', heading: "What counts as another opinion?",
+    rows: [
+      ["Same source", "Five versions of the same summary all point to interest rates."],
+      ["Separate checks", "Compare renewal activity, large scheduled transfers and feed completeness."]
+    ],
+    takeaway: "A second opinion is useful when it can uncover evidence the first one missed."
+  },
+  'continuous-ai-transformation': {
+    ink: 'rust', symbol: 'documents', layout: 'flow', heading: "What does a filled date mean?",
+    rows: [
+      ["Existing reader", "A blank statement date sends the file for review."],
+      ["New reader", "The reader substitutes a date found on the cover letter."],
+      ["Downstream effect", "The review queue shrinks, but the statement date is still missing."]
+    ],
+    takeaway: "Check how exceptions move through the process before accepting a higher completion rate."
+  },
   'architecture-of-trust-in-agentic-ai': {
     ink: 'blue', symbol: 'people', layout: 'compare', heading: 'Two sources of authority',
     rows: [

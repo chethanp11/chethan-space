@@ -1,0 +1,49 @@
+---
+title: The Coordination Problem in an Agentic Enterprise
+summary: "Two agents each do their job correctly and a customer still gets a request for a document they already sent."
+date: '2026-12-25'
+tags: [Agent coordination, Insurance, Workflow design, Dependencies]
+category: AI Transformation
+transformationPart: 5
+status: More details to come
+---
+
+A customer uploads a repair invoice at 10:01. At 10:02 the claims assistant acknowledges it. At 10:03 a second assistant sends a reminder asking for the same invoice.
+
+The reminder was correct when it was prepared at 9:55. The customer still has a reasonable question. Does anyone here know what I just sent?
+
+<Figure />
+
+## Map the promise to the customer
+
+I’d put three events on one page. The claims service records receipt, the reviewer checks whether the document is usable, and the reminder service decides whether to send. Each event has a different owner. A document can be received and still need a clearer scan.
+
+<Decision />
+
+Giving every agent a copy of every conversation adds more places to reconcile. For this case, I’d give the claims service ownership of document status. The sender checks that status again at release. A reminder for a missing invoice expires when the invoice arrives. A request for a clearer scan needs a reason from the review.
+
+## Make the handoff explicit
+
+I’d draw the invoice request as a dependency in the claim. Receiving evidence closes the request for that document. Assessing the evidence may open a different request. That distinction matters when the customer sends two documents, one readable and one blurred.
+
+A useful engineering exercise is to write down exactly what each service can promise.
+
+- **Intake** returns a receipt with the claim, requested document, time and case version. It can confirm delivery.
+- **Review** records whether that document answers the request. If it needs replacing, the reviewer identifies the problem.
+- **Dispatch** accepts a proposed message tied to an open request and the version it relied on. If the version has changed, it returns the proposal for a fresh decision.
+
+A coordinator can then ask the sender to reconsider a reminder without asking the customer to submit the invoice again. The distinction between “received” and “accepted” survives a handoff between teams, even if one works in a call centre and the other uses an agent.
+
+## Give one team the whole failure
+
+Intake might report a fast acknowledgement. Dispatch might report every reminder sent on time. I’d give the claims owner a third measure. Of the requests we acknowledged as received, how often did we ask for the same item again without explaining why?
+
+For each disputed message, reconstruct the sequence from receipts and dispatch events. A reminder already in transit when the invoice arrives calls for a different response from one released after receipt.
+
+## Rehearse the awkward minute
+
+Move the upload just before, during and just after the scheduled send. Count contradictory messages, genuinely missing invoices that received no reminder and cases left waiting for manual coordination.
+
+If checking again still leaves a gap between reading the status and sending, try reserving the send against the current case version. The extra coordination is worth considering where the timing actually changes what reaches the customer.
+
+<PracticalLink />

@@ -72,8 +72,11 @@ test('writing metadata has unique slugs and dates with reading times for every a
   const writing = getCollectionMeta('insights');
   const slugs = writing.map(item => item.slug);
   assert.equal(new Set(slugs).size, getCollection('insights').length);
-  for (const slug of ['does-human-review-catch-mistakes', 'when-is-a-second-model-worth-it']) {
-    assert.ok(writing.find(item => item.slug === slug)?.inDepth);
+  assert.ok(writing.every(item => item.status === undefined || item.status === 'More details to come'));
+  const routing = writing.find(item => item.slug === 'when-is-a-second-model-worth-it');
+  assert.ok(routing && !routing.status);
+  for (const preview of writing.filter(item => item.status === 'More details to come')) {
+    assert.ok(getItem('insights', preview.slug)?.body.includes('<Decision />'));
   }
   assert.ok(writing.every(item => item.summary && item.readingTime));
   const dates = writing.map(item => item.date ?? '');
@@ -90,7 +93,7 @@ test('the claims comparison stays in its article', () => {
   const writing = getCollectionMeta('insights');
   const comparison = writing.filter(item => getItem('insights', item.slug)?.body.includes('<OrderComparison />'));
   assert.deepEqual(comparison.map(item => item.slug), ['testing-an-agent-with-missing-data']);
-  assert.equal(comparison[0].inDepth, false);
+  assert.equal(comparison[0].category, 'AI Economics');
 });
 
 test('the card servicing example counts the routing fee on every request', () => {
@@ -147,12 +150,12 @@ test('the home menu leads with writing and separates videos and education', () =
   ]);
 });
 
-test('each public video links to an in-depth article with the matching player', () => {
+test('each public video links to a readable article with the matching player', () => {
   assert.equal(new Set(Object.values(videos).map(video => video.id)).size, 3);
   for (const [topic, video] of Object.entries(videos)) {
     assert.match(video.id, /^[a-zA-Z0-9_-]{11}$/);
     const article = getItem('insights', video.article);
-    assert.ok(article?.inDepth);
+    assert.ok(article && article.body.trim());
     assert.equal(article.body.split(`<Video topic="${topic}" />`).length, 2);
   }
   for (const item of [...getCollection('projects'), ...getCollection('insights')]) {
@@ -180,7 +183,7 @@ test('My Perspectives groups all writing under exactly three categories', () => 
   assert.deepEqual(groups.flat().map(item => item.slug).sort(), articles.map(item => item.slug).sort());
   for (const group of groups.slice(1)) {
     assert.ok(group.every(item => !item.economicsPart));
-    assert.deepEqual(group.map(item => item.date), group.map(item => item.date).sort().reverse());
+    assert.deepEqual(group.map(item => item.seriesPart), [1,2,3,4,5,6,7,8]);
   }
   for (const article of articles) {
     assert.doesNotMatch(JSON.stringify(article), /\bAML\b|remediation|anti-money-laundering|reporting transformation/i, article.slug);
@@ -248,4 +251,18 @@ test('AI Security has eight ordered decisions including the three existing case 
   assert.ok(group.every(item => getItem('insights', item.slug)?.body.includes('**Further reading**')));
   assert.ok(topicArticles(getCollectionMeta('insights'), 'AI Economics')
     .every(item => item.seriesPart === item.economicsPart));
+});
+
+test('AI Transformation retains the four case study URLs in the numbered series', () => {
+  const articles = getCollectionMeta('insights').reverse();
+  const series = topicArticles(articles, 'AI Transformation');
+  assert.deepEqual(series.map(item => item.slug), [
+    'from-dashboards-to-decision-systems', 'paradox-of-abundant-intelligence',
+    'when-two-dashboards-disagree', 'when-is-a-fix-verified',
+    'coordination-in-an-agentic-enterprise', 'independent-thinking-in-an-ai-enabled-enterprise',
+    'teaching-teams-to-question-ai', 'continuous-ai-transformation'
+  ]);
+  const subset = topicArticles(articles.filter(item => item.tags.includes('Leadership')), 'AI Transformation');
+  assert.deepEqual(subset.map(item => item.seriesPart), [1,6,7]);
+  assert.ok(series.every(item => getItem('insights', item.slug)?.status === item.status));
 });
