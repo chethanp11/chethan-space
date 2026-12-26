@@ -58,7 +58,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             source={item.body}
             components={{
               ...mdxComponents,
-              ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id="article-video"><Video topic={topic} /></div> }),
+              ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,
               Decision: () => <ArticleDecision key={item.slug} slug={item.slug} />,
               PracticalLink: () => <PracticalLink slug={item.slug} />

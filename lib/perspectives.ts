@@ -184,17 +184,17 @@ export const decisions: Record<string, Decision> = {
     connection: "Context Optimizer compares two representations of this payment extract. The same data took 29 tokens in compact JSON and 23 in TOON with o200k_base. In the walkthrough you can inspect six inputs, change the minimum saving and check the answer for each."
   },
   'when-is-a-second-model-worth-it': {
-    question: "Which card question can take the cheaper route?",
+    question: "What does the reader need?",
     options: [
-      ["Definition", "What is a statement date?", "Approved glossary", "Use a lookup", "A maintained definition may answer this without a model call."],
-      ["Public guidance", "How do I read a statement?", "Approved product guide", "Test the cheaper route", "Only draft general guidance when the source and evaluation support that use."],
-      ["Personal dispute", "Why was I charged twice?", "Account-specific evidence", "Use the dispute workflow", "Changing models cannot establish whether a charge is a duplicate. The case needs the right records and authority."]
+      ["Summary", "What moved?", "Portfolio totals", "Small draft", "Report the arrears rate and quarterly loss on their own terms."],
+      ["Variance", "Where did losses rise?", "Cohort movements", "Reconcile first", "Older accounts add $25,000. Other accounts offset $5,000."],
+      ["Cause", "What caused the increase?", "Evidence incomplete", "Investigate", "A contribution is not proof of a cause. Check the affected groups before making a claim."]
     ],
     companion: '/lab/context-quality-score',
-    application: "Check whether the evidence is complete before choosing a model for the explanation.",
+    application: "Check definitions, dates and populations before delegating an explanation.",
     video: 'routing',
     related: '/projects/selective-routing-algorithm',
-    connection: "The Selective Routing Algorithm lets me give one step a second model while keeping three steps fixed. That gives five task–model pairs to check instead of sixteen. The walkthrough lets you change volume and testing costs."
+    connection: "The portfolio lab compares three policies. Try a missing cohort or an unavailable model to see why they need different responses."
   },
   'does-human-review-catch-mistakes': {
     question: "Should this insurance claim letter go out?",

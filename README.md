@@ -123,3 +123,9 @@ Keep `WEB_ANALYTICS_TOKEN` in a secret production-only environment variable scop
 Each article includes one `<Decision />`. Add a matching entry in `lib/perspectives.ts` with a question, alternative inputs, the decision for each input and a primary resource (`related` plus `connection`). Add the complementary resource (`companion` plus `application`) so there is one tool and one framework. Assign a key from `lib/videos.ts` to `video`. The original article embeds the player inline. Other articles offer the clip as a related video. Tools and frameworks remain separate destinations.
 
 Use fictional examples only. To check the recorded measurements in `lib/format-examples.ts` and `lib/tool-samples.ts`, run [the optimizer comparison](https://github.com/chethanp11/context-optimizer-tool/blob/main/docs/EXAMPLES.md) and [the memory example](https://github.com/chethanp11/agent-memory-manager/blob/main/examples/delivery.py). Keep the website diagrams in `public/images/tools` in sync with their source repositories. Before publishing, run `npm test`, `npm run typecheck`, `npm run lint` and `npm run build`.
+
+## AI Economics 01
+
+The existing article URL and series position are unchanged. Copy the generated router lab index.html to public/portfolio-routing.html after each simulator change. The PortfolioLab MDX component embeds this self-contained asset. The cover data, portfolio test and case decision belong to the same synthetic scenario. Use the package manager recorded by the repository, then run npm test, npm run typecheck and npm run build. Verify the iframe on mobile and the video and article links before release.
+
+The video index reads lib/videos.ts. Keep the two companion keys distinct. The original routing walkthrough remains the resource link target. Check all three players on the article when revising it.

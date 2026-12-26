@@ -14,7 +14,7 @@ function Poster({ topic }: { topic: VideoKey }) {
           <path d="M14 59 90 89 166 59" opacity=".45" />
           <path d="M62 52 90 41 118 52 90 63Z" fill="currentColor" />
         </g>
-      ) : topic === 'routing' ? <>
+      ) : topic.startsWith('routing') ? <>
         <path d="M4 80h38c39 0 19-54 62-54h30M42 80c39 0 19 54 62 54h30M52 80h82" />
         <path d="m42 56 24 24-24 24-24-24Z" fill="#2c4782" />
         <circle cx="42" cy="80" r="6" fill="currentColor"/>
@@ -32,7 +32,7 @@ export function Video({ topic, listing = false }: { topic: VideoKey; listing?: b
   const [playing, setPlaying] = useState(false);
   const video = videos[topic];
   return (
-    <div className={`not-prose film film-${topic} ${listing ? '' : 'inline-film'}`}>
+    <div className={`not-prose film film-${topic.startsWith('routing') ? 'routing' : topic} ${listing ? '' : 'inline-film'}`}>
       <div className="player">
         {playing ? (
           <iframe title={video.title} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}

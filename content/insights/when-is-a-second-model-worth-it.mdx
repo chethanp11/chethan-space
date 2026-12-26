@@ -1,86 +1,107 @@
 ---
 title: The Cost of Choosing the Wrong Model
-summary: A second model can cut the price of a routine summary. How many retries or extra releases would wipe out the saving?
+summary: A cheaper draft saves 1.5 cents. Follow a fictional card portfolio from the first model call to an accepted answer, then change the assumptions to see when routing pays back.
 date: '2026-12-25'
-tags: [Portfolio reporting, Selective Model Router, Model routing, Credit cards, Evaluation, Engineering costs]
+tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
 category: AI Economics
 economicsPart: 1
 ---
 
-“Summarise this month’s card portfolio” and “Why did losses rise when arrears fell?” might arrive in the same reporting queue. I’d happily test a smaller model on the first. The second may require checking whether the measures refer to the same accounts and the same months.
+I started looking at model routing because of token costs. Then I had a question about the next release. If I change a prompt on Friday, how much of the application will we need to evaluate again?
 
-The expensive mistake can go either way. A capable model may be wasted on a routine summary. A cheaper one can cost two calls and an analyst’s afternoon if it confidently explains a change in the wrong population.
+Take a fictional card portfolio. A smaller model could save $1,200 a month on routine drafts. After the extra engineering and evaluation work, the monthly saving comes down to $400. If just **two more answers in every thousand** need a $2 human review, even that saving disappears.
 
-## Where routing breaks even
+I’d give the application a way to change models. I’d leave most assignments fixed until I could explain who would test a new route, how often we’d use it and when we’d recover the investment.
 
-I’d use my Selective Model Router to replay both kinds of request against one capable model and a routed alternative. Keep the acceptance criteria fixed. Can a reviewer trace each number and distinguish a plausible explanation from one supported by the data?
+## The difference between a summary and an explanation
 
-Divide the total spend on each path by its accepted answers. Include routing, evaluation, retries, fallback calls and reviewer time, even on requests that never pass. Report the acceptance rate for each type of question separately. Then increase the share of unusual cases until routing loses its advantage.
+“Summarise this quarter’s portfolio” sounds straightforward. The quarter-end arrears rate fell from 3.2% to 2.8%. Losses during the quarter rose from $100,000 to $120,000. A short summary can report both figures accurately.
 
-There’s a second variable I’d change in that test. How often do we release a new version?
+Now someone asks, “Why did losses rise when arrears fell?”
 
-## A second model in card servicing
+The arrears rate is a snapshot. The losses accumulated over a period. The accounts contributing to the two measures may differ. I’d check the definitions, dates and populations before asking a model to explain anything.
 
-A credit card servicing team drafts replies to 20,000 customer messages a month. A second model can handle some of the drafts for half the price. Would I add it?
-
-I’d ask how often the team changes its product guidance. A new statement layout or a revised dispute process can mean another round of checks across both models. Those checks can change the answer even when the model prices stay the same.
-
-The service, volumes and dollar amounts below are fictional.
-
-<Video topic="routing" />
-
-## Start with three questions about a statement
-
-> What does “statement date” mean?
-
-> Where can I see the interest calculation on my statement?
-
-> The same payment appears twice. Can you reverse it?
-
-The first may need a glossary. The second could be answered from the approved guide for a specific card edition. The third is a request to investigate and potentially act on an account. I wouldn’t rely on message length to separate these cases.
+In our example, a calculation shows that losses on older accounts rose by $25,000. Losses on other accounts fell by $5,000. That reconciles the $20,000 increase. It tells us where to investigate. It doesn’t establish why those older accounts deteriorated.
 
 <Decision />
 
-I’d start with a narrow rule. Only general explanations supported by a current public product guide qualify for the lower-cost route. Questions about individual transactions follow the existing authorised process. A request to take action also needs its own permission checks, whichever model drafts the reply.
+An analyst might catch that distinction while reviewing the plan. Someone reading a conversational answer may never see the plan. I’d test those experiences separately and count the time people spend steering the system.
 
-## Price the change across the whole service
+## Three ways to assign the work
 
-After removing the questions that a simple lookup can answer, assume we have 20,000 monthly requests. Half qualify for the second model. The original model costs $0.10 per draft and the alternative costs $0.05.
+First, I’d remove avoidable calls. Once the account groups and dates are clear, a query can add the figures and check that they reconcile. Then I’d compare three ways of handling the planning and drafting that remain.
 
-Moving 10,000 drafts saves $500 in model calls. But every request passes through the routing decision at $0.005 each. That adds $100. Each release adds another $300 to rerun affected cases and review disagreements. I’m counting only the extra testing the team takes on.
+| Design | Planning | Drafting |
+| --- | --- | --- |
+| A · One model | Medium | Medium |
+| B · Fixed specialists | Capable | Medium |
+| C · Selective routing | Capable | Small for routine work, Medium for exceptions |
+
+A is the first design I’d test. For this illustration, assume that repeated runs agree on the material conclusions 95% of the time for A and 99% for B and C. The team requires 98%. Those are inputs to the exercise, not observations about real models. If A meets the same standard, it wins on cost here.
+
+**B is the comparison that matters for C.** Both use the same planner. The difference tells us what we gain by letting one step choose between two approved models.
 
 <Figure />
 
-With one release, model calls cost $1,500, routing costs $100 and extra tests cost $300. The team comes out $100 ahead. Change shared guidance mid-month and rerun the same checks, and costs reach $2,200.
+## Follow the $1,200
 
-## Work backwards from the decision
+Assume 100,000 requests a month, with one plan and one draft per request before rework. In both designs, the plan costs $0.04. A Medium draft costs $0.02. A Small draft costs $0.005. The 80,000 routine drafts save $0.015 each.
 
-At this volume the team needs 8,000 eligible messages to cover one release. Two releases raise that threshold to 14,000. The mix of requests matters as much as the total.
+| Monthly change from B to C | Effect on savings |
+| --- | ---: |
+| 80,000 routine drafts | +$1,200 |
+| 2,000 unnecessary Small drafts and repeat plans | −$90 |
+| Routing all 100,000 requests | −$100 |
+| Additional maintenance | −$310 |
+| Extra checks for one release | −$300 |
+| **Operating saving** | **$400** |
 
-A billing issue might double the queue overnight. Most new questions could concern individual transactions. The team pays to route each one and sends very few to the cheaper model.
+The 2,000 cases are 10% of the 20,000 complex requests. Each needs a Medium draft either way. I’ve charged C only for the wasted Small draft and the repeat plan. Charging it again for the final Medium draft would overstate the cost of the mistake.
 
-A $100 margin also leaves little room for rework. If each correction takes $5 of staff time, twenty extra corrections use up the entire saving. Some errors, such as promising a reversal that nobody has approved, would rule out the change on quality grounds alone.
+Both budgets include the same retries, reserve calls and review effort. They cancel out in the comparison and stay in the cost of delivering an answer.
 
-## Test the choice separately from the reply
+## What does an accepted answer cost?
 
-1. **Answer quality.** Give each model the same card guide. Include an older statement layout and a missing clause. Check the specific text used to support the reply.
-2. **Routing quality.** Compare “What is a duplicate charge?” with “Is this transaction a duplicate?” Only the second requires an account lookup.
-3. **Conversation quality.** Start with a general question, then ask for a reversal. The assistant needs to recognise that the customer is now asking for an action.
+I’d divide all spending over the period, including failed attempts and setup, by the number of answers that passed review. I’d also show acceptance separately for routine and unusual requests. Averages can hide a system that does well on summaries and struggles with every investigation.
 
-I’d keep some conversations aside until the routing rules are settled. Otherwise I could tune the rules to the test cases and still know very little about tomorrow’s queue.
+With 99% acceptance assumed in both groups, each design delivers 99,000 accepted answers a month. B costs $8,542 a month. C costs $8,142 plus an initial 80 hours of engineering at $60 an hour. Over 24 months, that works out to **8.63 cents per accepted answer for B and 8.43 cents for C**.
 
-## How many model choices do we need?
+At the starting mix, 60,397 monthly requests cover the extra recurring cost. Recovering the $4,800 build takes 12 months at 100,000 requests. If the application is due for replacement in nine months, I’d stay with B.
 
-In my four-step example, giving every step four model choices creates up to 256 assignments if every combination is reachable. Giving only one step a second model leaves two paths.
+<PortfolioLab />
 
-<RoutingDiagram name="comparison" />
+Try the extra review scenario. Just 200 more reviews a month absorb $400. That’s why I’d measure corrections during a pilot, even if the model invoice looks encouraging.
 
-I wouldn’t test every theoretical path equally. I’d spend time on routes that are common, routes that carry a costly mistake and switches between general questions and individual account requests.
+<Video topic="routingEconomics" />
 
-## What I’d recommend
+## When the planner gets it wrong
 
-Run both paths side by side on approved test cases. Keep the existing service in control while reviewers compare drafts. Record which product guides, prompts and tools each path relies on. When a guide changes, the release owner can then explain which tests need to run again.
+I think of an architect working with a junior developer. The architect decides what to investigate and delegates a defined task. The developer needs a way to flag an assumption that no longer holds.
 
-If the numbers hold through a typical release cycle and the second route passes the quality checks, introduce it for one class of general questions. Keep the ability to switch that group back. I’d agree up front on the mistakes that would trigger that decision.
+The planner uses metric definitions, available tools and the evidence required for the answer to assess difficulty. The router picks an approved model. In the replay, a routine summary costs $0.045 in model calls. An explanation correctly identified at the outset costs $0.060. A mistaken first draft followed by replanning costs $0.105.
+
+Those three cases require different responses. If the task changes, go back to the planner. If the chosen model is unavailable, check an approved reserve. If a cohort is missing, hold the answer and resolve the data gap. A more capable model cannot supply a missing record.
+
+<Video topic="routingPlanner" />
+
+## What changes on Friday?
+
+Suppose the planning and drafting agents share a prompt. The planner has one approved model and the drafter has two. At 100 examples per pair, the change triggers 300 component checks. We still need to test route selection and follow the output through quality review and release.
+
+<Video topic="routing" />
+
+The [existing walkthrough](https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s) shows why the number of possible paths grows so quickly. I’d keep the approved set small, qualify each pairing and replay affected downstream workflows. A new model release gives me another candidate to evaluate. Replacing a model changes the baseline. Routing adds choices that the team has to support simultaneously.
+
+## When would I change my mind?
+
+[RouteLLM](https://arxiv.org/abs/2406.18665) demonstrated cost savings on benchmark tasks. [LLMRouterBench](https://arxiv.org/abs/2601.07206) found that several routers struggled to beat a simple baseline consistently. Neither study can tell me how many extra reviews a particular reporting team will need.
+
+In the simulation, halving model prices makes C cost $8,520 more than B over two years. Tripling demand at the original prices makes C save $53,280. Change one assumption at a time. Cheaper models and higher usage can pull the decision in opposite directions.
+
+I’d start with one medium model, specialise where evaluations reveal a gap, and trial a second route on one task. I’d replay the same held-out questions through each design, check figures and unsupported claims, and record retries, latency and reviewer minutes. I’d stop a route that fails a critical check even if the cost looks attractive.
+
+I’d revisit that choice when usage, pricing, review effort or the release schedule changes. The option to route has long-term value. Each active route still has to pay for the work of keeping it dependable.
+
+[Run the portfolio lab in the Selective Routing Algorithm repository](https://github.com/chethanp11/selective-routing-algorithm/tree/main/lab)
 
 <PracticalLink />

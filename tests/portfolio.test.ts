@@ -108,11 +108,13 @@ test('the claims comparison stays in its article', () => {
   assert.equal(comparison[0].category, 'AI Economics');
 });
 
-test('the card servicing example counts the routing fee on every request', () => {
-  const baseline = 20_000 * 0.10;
-  const extraRoute = baseline - 10_000 * 0.05 + 20_000 * 0.005;
+test('portfolio operating costs include shared exceptions and support', () => {
+  const shared = 2_000 * 0.02 + 200 * 0.01 + 1_000 * 2;
+  const fixed = 100_000 * 0.06 + shared + 500;
+  const routed = fixed - 1_200 + 90 + 100 + 310 + 300;
   assert.equal(visuals['when-is-a-second-model-worth-it'].currency, 'USD');
-  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [baseline, extraRoute + 300, extraRoute + 600]);
+  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [4_000 + shared + 300, fixed, routed]);
+  assert.ok(getItem('insights','when-is-a-second-model-worth-it')!.body.includes('<PortfolioLab />'));
 });
 
 test('career references stay out of essays, perspectives and other published content', () => {
@@ -163,7 +165,7 @@ test('the home menu leads with writing and separates videos and education', () =
 });
 
 test('each public video links to a readable article with the matching player', () => {
-  assert.equal(new Set(Object.values(videos).map(video => video.id)).size, 3);
+  assert.equal(new Set(Object.values(videos).map(video => video.id)).size, 5);
   for (const [topic, video] of Object.entries(videos)) {
     assert.match(video.id, /^[a-zA-Z0-9_-]{11}$/);
     const article = getItem('insights', video.article);

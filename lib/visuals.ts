@@ -114,10 +114,10 @@ export const visuals: Record<string, Visual> = {
     takeaway: "All 100 letters received a decision. Review caught 60% of the planted errors."
   },
   'when-is-a-second-model-worth-it': {
-    ink: 'plum', symbol: 'decision', layout: 'bars', heading: 'What a second model costs per month',
-    rows: [['One model', 'All 20,000 requests follow the original route.'], ['Two models · one release', 'Model calls, routing and one round of additional tests.'], ['Two models · two releases', 'A mid-month prompt change requires a second round of tests.']],
-    currency: 'USD', values: [2000, 1900, 2200],
-    takeaway: 'Illustrative monthly costs in US dollars. At the same volume, a second release turns a $100 saving into $200 of extra cost.'
+    ink: 'blue', symbol: 'routing', layout: 'bars', heading: 'Operating cost at 100,000 requests a month',
+    rows: [['One medium model', 'Below the assumed consistency target.'], ['Fixed specialists', 'One capable planner and one medium drafter.'], ['Selective routing', 'Only the drafter can switch models.']],
+    currency: 'USD', values: [6342, 8542, 8142],
+    takeaway: 'Fictional monthly amounts before setup. Routing saves $400 a month over fixed specialists. The initial build costs $4,800.'
   },
   'testing-an-agent-with-missing-data': {
     ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: "The missing week",

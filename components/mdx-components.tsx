@@ -19,6 +19,12 @@ export function Callout({ title, children }: { title?: string; children: React.R
 }
 
 export const mdxComponents = {
+  PortfolioLab: () => (
+    <div className="not-prose my-8">
+      <a href="/portfolio-routing.html" target="_blank" rel="noopener noreferrer">Open the portfolio routing lab in a new tab</a>
+      <iframe title="Compare costs, replay a portfolio request or plan a release" src="/portfolio-routing.html" loading="lazy" style={{width:'100%', height:'min(82vh, 880px)',border:'none', marginTop:'1rem'}} />
+    </div>
+  ),
   FormatResults, ToolDiagram, FormatLab, PacketLab, Video, Callout, RoutingDiagram, RoutingTrace, RoutingCosts, OrderComparison, AppFlowDemo, KnowledgeDemo, ContextDemo,
   a: (props: ComponentProps<'a'>) => <a className="rounded px-1 transition hover:bg-brand-sky hover:text-brand-navy" {...(props.href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props} />,
   h2: (props: ComponentProps<'h2'>) => <h2 className="scroll-mt-24" {...props} />,

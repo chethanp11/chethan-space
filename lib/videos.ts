@@ -1,4 +1,14 @@
 export const videos = {
+  routingEconomics: {
+    id: 'PkHlRWbKfAc', duration: '2:04', topic: 'Routing economics',
+    title: 'When does AI model routing actually save money?',
+    article: 'when-is-a-second-model-worth-it'
+  },
+  routingPlanner: {
+    id: 'HVwal_nJEIg', duration: '2:09', topic: 'Planning and routing',
+    title: 'When a portfolio summary needs a better plan',
+    article: 'when-is-a-second-model-worth-it'
+  },
   routing: {
     id: 'fV84oBQuaVo', duration: '1:31', topic: 'Model routing',
     title: 'Is model routing worth the cost of evaluation?',
