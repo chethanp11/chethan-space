@@ -2,7 +2,7 @@ export const videos = {
   routingEconomics: {
     poster: '/images/economics-01/economics.webp',
     id: 'PkHlRWbKfAc', duration: '2:05', topic: 'Routing economics',
-    title: 'When does AI model routing actually save money?',
+    title: 'When Does Model Routing Become Economically Justified?',
     article: 'when-is-a-second-model-worth-it'
   },
   routingPlanner: {

@@ -126,6 +126,8 @@ Use fictional examples only. To check the recorded measurements in `lib/format-e
 
 ## AI Economics 01
 
+[When Does Model Routing Become Economically Justified?](https://chethan-space.vercel.app/insights/when-is-a-second-model-worth-it)
+
 The existing article URL and series position are unchanged. Copy the generated router lab index.html to public/portfolio-routing.html after each simulator change. The PortfolioLab MDX component embeds this self-contained asset. The cover data, portfolio test and case decision belong to the same synthetic scenario. Use the package manager recorded by the repository, then run npm test, npm run typecheck and npm run build. Verify the iframe on mobile and the video and article links before release.
 
 The video index reads lib/videos.ts. Keep the two companion keys distinct. The original routing walkthrough remains the resource link target. Check all three players on the article when revising it.

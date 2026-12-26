@@ -42,19 +42,24 @@ test('individual articles retain their own share cards', () => {
   assert.equal(String(twitter.images[0]).split('?')[0], `/share/${item.slug}`);
 });
 
-test('the cost of choosing the wrong model uses a dedicated card and three distinct covers', async () => {
+test('AI Economics 01 uses a dedicated card and three distinct covers', async () => {
   const item = getCollection('insights').find(article => article.slug === 'when-is-a-second-model-worth-it');
   assert.ok(item);
   const { openGraph, twitter } = createContentMetadata(item, '/insights/' + item.slug);
   assert.ok(Array.isArray(openGraph?.images));
   const [card] = openGraph.images;
   assert.ok(typeof card === 'object' && 'url' in card);
+  assert.equal(item.title, 'When Does Model Routing Become Economically Justified?');
+  assert.equal(openGraph.title, item.title);
+  assert.equal(twitter?.title, item.title);
+  assert.equal(card.alt, item.title + ' Two tracks lead to different costs.');
   assert.equal(card.type, 'image/jpeg');
-  assert.equal(card.url, '/share/' + item.slug + '?v=9');
+  assert.equal(card.url, '/share/' + item.slug + '?v=10');
   assert.deepEqual(twitter?.images, [card.url]);
   const directory = 'public/images/economics-01/';
   assert.equal(readFileSync(directory + 'share.jpg').readUInt16BE(0), 0xffd8);
   const { videos } = await import('../lib/videos.ts');
+  assert.equal(videos.routingEconomics.title, item.title);
   const posters = Object.values(videos).filter(v => v.article === item.slug).map(v => {
     assert.ok('poster' in v);
     assert.equal(readFileSync('public' + v.poster).toString('ascii', 8, 12), 'WEBP');
