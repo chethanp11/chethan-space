@@ -7,8 +7,8 @@ export const videos = {
   },
   routingPlanner: {
     poster: '/images/economics-01/planner.webp',
-    id: 'HVwal_nJEIg', duration: '2:09', topic: 'Planning and routing',
-    title: 'When a portfolio summary needs a better plan',
+    id: 'HVwal_nJEIg', duration: '2:09', topic: 'Routing by task complexity',
+    title: 'How Does Model Routing Adapt as Tasks Get Harder?',
     article: 'when-is-a-second-model-worth-it'
   },
   routing: {
