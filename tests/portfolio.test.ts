@@ -300,3 +300,24 @@ test('routing pages keep the simulator and three video chapters connected', () =
       assert.equal(page.body.split('<Video topic="' + topic + '" />').length, 2);
   }
 });
+
+test('the architecture comparison leads to the workbench and the request example leads to runnable code', () => {
+  const article = getItem('insights', 'when-is-a-second-model-worth-it')!.body;
+  const guide = getItem('projects', 'selective-routing-algorithm')!.body;
+  const toolCard = article.match(/<aside id="selective-routing"[^]*?<\/aside>/)?.[0];
+  const codeCard = guide.match(/<aside className="github-invite"[^]*?<\/aside>/)?.[0];
+  assert.ok(toolCard && codeCard);
+  assert.ok(article.indexOf('id="architectureView"') < article.indexOf(toolCard));
+  assert.ok(article.indexOf(toolCard) < article.indexOf('id="workflows"'));
+  assert.ok(toolCard.includes('href="/projects/selective-routing-algorithm"'));
+  assert.ok(article.includes('href="#selective-routing"'));
+  assert.ok(article.includes('/projects/selective-routing-algorithm#combinations'));
+  assert.ok(guide.includes('id="combinations"'));
+  assert.ok(guide.indexOf('id="heroView"') < guide.indexOf(codeCard));
+  assert.ok(guide.indexOf(codeCard) < guide.indexOf('id="design"'));
+  const repo = 'https://github.com/chethanp11/selective-routing-algorithm';
+  for (const path of ['', '/blob/main/routing_plan.py', '/blob/main/router.py', '/blob/main/docs/INTEGRATION.md']) {
+    assert.ok(codeCard.includes('href="' + repo + path + '"'));
+  }
+  assert.ok(codeCard.includes('python3 -m demo.build'));
+});

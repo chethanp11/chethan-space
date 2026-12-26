@@ -8,6 +8,7 @@ import type { VideoKey } from '@/lib/videos';
 import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
+import { Icon } from './icons';
 import { Figure } from './figure';
 import { Fragment, type ComponentProps } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -64,6 +65,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             source={item.body}
             components={{
               ...mdxComponents,
+              ...(routing === 'tool' && { GitHubMark: () => <Icon name="github" /> }),
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),
               ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,

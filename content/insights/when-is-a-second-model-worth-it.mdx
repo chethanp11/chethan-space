@@ -8,7 +8,7 @@ category: AI Economics
 economicsPart: 1
 ---
 <nav className="jumps" aria-label="Shortcuts">
-<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#engineering">Engineering ↓</a>
+<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">Routing tool ↓</a>
 </nav>
 <details className="mobile">
 <summary>In this article</summary>
@@ -53,6 +53,7 @@ In this article
 <Para>At 100,000 requests a month, two additional reviews per thousand at $2 each would absorb the entire $400.</Para>
 </figure>
 <Para>That last number is the one I’d want to check in a pilot. A team could see its model bill come down while its analysts spend more time correcting answers.</Para>
+<Para><strong>I’d design for routing from day one and start with fixed assignments.</strong> Before giving a task a second model, I’d ask what it buys us over the simplest fixed setup that meets our requirements. Only then would I decide how to choose between the two models for each request.</Para>
 <Para className="note">All costs, volumes and quality scores here are assumptions for a worked example. The calculator uses scripted scenarios and makes no live model calls.</Para>
 </section>
 <section id="choices">
@@ -93,7 +94,7 @@ In this article
 <div className="tag num">
 03 &nbsp; / &nbsp; Architecture
 </div>
-<h2>Give one task a choice</h2>
+<h2>Which task needs a choice of models?</h2>
 <Para>I’d start by taking unnecessary model calls out of the workflow. A query can retrieve the approved figures. A calculation can check whether the parts add up. That leaves two tasks for this comparison. The first call plans the work. The second drafts the answer.</Para>
 <figure>
 <figcaption>How would you assign the work?</figcaption>
@@ -118,9 +119,20 @@ Draft<b>Small or Medium</b>
 The reserve for an unavailable model is separate from these everyday assignments.
 </div>
 </figure>
-<Para>I’d keep the approved assignments in one place so we can change them without rewriting each agent. That is as far as I’d go initially. If one medium model handles both tasks well, I’d stay with A.</Para>
-<Para>If planning falls short, I’d try a more capable planner and keep the drafter fixed. That gives us B. Once B works, I can measure what C adds by letting the routing rules choose a model for each draft.</Para>
-<Para className="ref">The <a href="/projects/selective-routing-algorithm#design">Selective Routing Algorithm</a> shows how to approve the options for a task before the first request arrives.</Para>
+<Para>I’d keep the assignments in one place so we can change them without rewriting each agent. If Medium handles both tasks well, I’d stay with A. If it struggles with planning, I’d give that job to Capable and leave every draft with Medium. That gives us B.</Para>
+<Para>Now suppose Small can write a routine summary just as well as Medium. Should I let the application choose between them? I’d keep planning fixed and test that choice only for drafting. That’s C, <strong>selective routing</strong>.</Para>
+<Para>Compared with letting every model handle every task, C limits what we need to test. Compared with B, it adds a model to test and a decision that can go wrong. <strong>Would I save enough on routine drafts to cover that extra work?</strong></Para>
+<aside id="selective-routing" className="tool-invite" aria-labelledby="tool-invite-title">
+<div>
+<div className="tag">
+Engineering tool
+</div>
+<h3 id="tool-invite-title">Selective Routing Algorithm</h3>
+<Para>Choose the drafters for this portfolio, trace two requests and see what needs retesting when the prompt changes.</Para>
+<a className="route-action" href="/projects/selective-routing-algorithm">Explore the routing tool <span aria-hidden="true">→</span></a>
+</div>
+<img src="/images/economics-01/selector.jpg" width="160" height="160" alt="" />
+</aside>
 </section>
 <section id="workflows">
 <div className="tag num">
@@ -303,7 +315,30 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <a href="#simulator">Try Plan tests in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/portfolio.py">See the test planner →</a>
 </div>
 </figure>
-<Para>The <a href="/projects/selective-routing-algorithm#evaluation">engineering example</a> goes a step further. Four tasks with four choices each give 16 task–model pairs and up to 256 assignments. Allow a choice of two models for just one task and the same workflow has five pairs and two assignments. These counts describe the design. They don’t tell us how many end-to-end tests will be sufficient.</Para>
+<Para>The evaluation video uses a separate example with four tasks and four models. Suppose each task runs once. What changes if only the coding step can choose between two models?</Para>
+<div className="table route-scope">
+<table>
+<caption>Four tasks · 100 test cases per approved task–model pair</caption>
+<thead>
+<tr>
+<th scope="col">Policy</th><th scope="col">Pairs</th><th scope="col">Possible<br />assignments</th><th scope="col">Component<br />checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Fixed</th><td>4</td><td>1</td><td>400</td>
+</tr>
+<tr className="selective-row">
+<th scope="row">Selective</th><td>5</td><td>2</td><td>500</td>
+</tr>
+<tr>
+<th scope="row">Unrestricted</th><td>16</td><td>Up to 256</td><td>1,600</td>
+</tr>
+</tbody>
+</table>
+</div>
+<Para>Selective routing saves 1,100 component checks against unrestricted routing. It still adds 100 to the fixed design. I’d ask what we get for those extra 100 checks.</Para>
+<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/projects/selective-routing-algorithm#combinations">Change the model choices in the evaluation planner →</a></Para>
 <div className="movie" id="video-evaluation">
 <Video topic="routing" />
 <div className="chap">
@@ -357,7 +392,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </figure>
 <Para>At three releases a month, the additional testing bill is $900. To cover the $200 monthly shortfall and recover the build over 24 months, we need to save $400 of that $900 each month. That’s about 44.4% before paying for automation.</Para>
 <Para>Cutting evaluation costs by 75% brings the monthly saving back to $475. Over two years that leaves $6,600. If we need to spend more than that to automate tests for this application alone, we’ve lost the advantage again. I’d also want evidence that the faster tests catch the same failures.</Para>
-<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. When both models become cheaper, the saving on each routine draft shrinks. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
+<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/projects/selective-routing-algorithm#design">Medium half-price in the assignment planner</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
 <Para className="ref">The research gives me a reason to test both sides. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2406.18665">RouteLLM</a> reported savings on benchmark tasks. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2601.07206">LLMRouterBench</a> found several approaches struggled to beat a simple baseline consistently. Neither tells me how many extra reviews this portfolio would need.</Para>
 </section>
 <section id="rule">
@@ -382,7 +417,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </li>
 <li>
 <div>
-<b>Does routing earn back its cost in time?</b><Para><b>Yes</b> · Pilot against the cheapest fixed option that passes. <br /><b>No</b> · Stay fixed and reassess when prices, volumes or testing costs change.</Para>
+<b>Does the extra route justify its cost?</b><Para><b>Yes</b> · Pilot if it pays back in time or meets a requirement the fixed options miss at an acceptable cost. <br /><b>No</b> · Stay fixed and reassess when prices, volumes or testing costs change.</Para>
 </div>
 </li>
 <li>
@@ -393,7 +428,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </ol>
 </figure>
 <Para>In this example, I’d take selective drafting into a pilot. Before switching it on, I’d ask the reviewers to count one thing in particular. <strong>For every thousand answers, how many more did they have to correct?</strong></Para>
-<Para>At two additional $2 reviews per thousand, our entire monthly saving is gone. That’s a number I’d want alongside the token bill at the next release review.</Para>
+<Para>At two additional $2 reviews per thousand, our entire monthly saving is gone. I’d keep the option to switch models, but leave drafting with Medium until the numbers change.</Para>
 </section>
 <details>
 <summary>Try a summary, a breakdown or a question about cause</summary>
