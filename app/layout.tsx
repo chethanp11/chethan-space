@@ -6,30 +6,20 @@ import './globals.css';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { siteConfig } from '@/lib/site';
+import { createPageMetadata } from '@/lib/content-metadata';
+
+const homeTitle = `${siteConfig.author} — ${siteConfig.title}`;
+const homeDescription = 'I share tools and practical lessons on what AI costs, how to test it and when teams can trust it.';
 
 export const metadata: Metadata = {
+  ...createPageMetadata(homeTitle, homeDescription, '/'),
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.author} — ${siteConfig.title}`,
+    default: homeTitle,
     template: `%s — ${siteConfig.author}`
   },
   description: siteConfig.description,
-  alternates: { canonical: '/' },
-  icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' },
-  openGraph: {
-    type: 'website',
-    url: siteConfig.url,
-    title: `${siteConfig.author} — ${siteConfig.title}`,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [{ url: '/og', width: 1200, height: 630 }]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `${siteConfig.author} — ${siteConfig.title}`,
-    description: siteConfig.description,
-    images: ['/og']
-  }
+  icons: { icon: '/icon.svg', shortcut: '/icon.svg', apple: '/icon.svg' }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

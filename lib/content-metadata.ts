@@ -1,6 +1,15 @@
 import type { Metadata } from 'next';
 import type { ContentItem } from './content';
-import { siteConfig } from './site';
+import { siteConfig } from './site.ts';
+
+export const shareImagePath = '/images/chethan-trusted-ai-v1.jpg';
+const shareImage = {
+  url: new URL(shareImagePath, siteConfig.url).toString(),
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Illustrated portrait of Chethan Puttegowda, Principal AI Engineer. Helping teams build AI they can trust.'
+};
 
 export function createPageMetadata(title: string, description: string, pathname: string): Metadata {
   const url = new URL(pathname, siteConfig.url).toString();
@@ -15,13 +24,13 @@ export function createPageMetadata(title: string, description: string, pathname:
       type: 'website',
       url,
       siteName: siteConfig.name,
-      images: [{ url: '/og', width: 1200, height: 630 }]
+      images: [shareImage]
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: ['/og']
+      images: [shareImage]
     }
   };
 }
