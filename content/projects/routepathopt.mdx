@@ -1,0 +1,46 @@
+---
+title: RoutePathOpt
+summary: Which step in an agent workflow should switch models? Follow a card portfolio request through three stages and see why the answer changes with volume.
+date: '2026-12-27'
+tags: [Model routing, Python, Simulation]
+category: Engineering tools
+status: Public
+featured: true
+---
+
+A portfolio manager asks for the monthly change in card spending. Later she asks which customer groups drove the change. Both answers need a sound plan and a short summary. Does the routine request need the same analysis model as the investigation?
+
+I built **RoutePathOpt** to work out where that choice pays for itself. It’s a private Python package that compares small, sequential workflows offline. This walkthrough uses fictional prices and assumed outcomes. It makes no model calls.
+
+## What changes with volume?
+
+Switch between two runs of the same example. The workload is 80% routine summaries and 20% investigations. The only input that changes is the number of requests per month.
+
+<RoutePathExample />
+
+A **path** assigns one model to each stage. A **policy** says which path to use for each kind of request. The two paths above the break-even point share a planner and a drafter. Only analysis needs a routing decision.
+
+## How the package finds the answer
+
+1. **Describe the work.** Supply the ordered stages, eligible models, workload mix and cost of each call. Set minimum acceptance and coverage, maximum critical errors and a time limit for each request type.
+2. **Check every eligible path.** With two models and three stages there are eight paths. In this example both requests need Capable for planning. Investigations also need it for analysis. That leaves four paths for summaries and two for investigations.
+3. **Compare whole policies.** Pair each summary path with each investigation path. Eight of the original 64 mappings qualify. The package checks the outcome of the whole sequence, including any extra correction cost when two models work poorly together.
+4. **Test each switch.** Fix one stage at a time and find the cheapest remaining policy. This shows what we lose by removing a choice. At 10,000 requests, fixing analysis costs an extra $160 a month. Fixing either of the other stages costs nothing.
+
+<Figure />
+
+## Where the savings come from
+
+Small costs one cent a call and Capable costs four. A fixed path uses Capable twice and Small once, or nine cents per request. Switching analysis to Small on a routine request saves three cents.
+
+At 10,000 requests, the 8,000 routine cases save $240. Testing and maintaining a second path costs an assumed $80 a month. That leaves **$160**. At 2,000 requests, the same switch saves only $48 before upkeep.
+
+The extra path first pays at **3,334 monthly requests** under this mix. That threshold moves if the mix, model prices, rework or testing effort changes.
+
+## What would I check before a pilot?
+
+The package returns a proposed model assignment for each request type, the costs, the effect of fixing each stage and any unmet requirements. If no policy covers both groups, it explains why. It cannot activate a route in a live application.
+
+Here we assume every eligible output is accepted and the request type is known up front. In practice I’d replay the same cases under both policies and inspect missed investigations, repeat work and latency. A cheaper draft can still lead to a more expensive accepted answer.
+
+[Compare strategies in the Routing Assessment Framework](/frameworks/routing-assessment-framework) or [return to the economics of model routing](/insights/when-is-a-second-model-worth-it).

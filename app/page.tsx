@@ -42,7 +42,7 @@ export default function HomePage() {
             <div><p className="kicker">Enterprise AI</p><h2>Engineering tools</h2></div>
             <Link className="more" href="/projects">Browse tools →</Link>
           </div>
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-5 lg:grid-cols-3">
             {projects.map(item => <ContentCard key={item.slug} item={item} href={`/projects/${item.slug}`} />)}
           </div>
         </div>

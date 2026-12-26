@@ -4,6 +4,16 @@ import { ProjectArt } from './project-art';
 
 function Drawing({ symbol }: Pick<Visual, 'symbol'>) {
   switch (symbol) {
+    case 'routing':
+      return <>
+        <path d="M41 90H74C111 90 99 43 138 43H182C221 43 209 90 246 90H279" strokeWidth="5"/>
+        <path d="M74 90C111 90 99 137 138 137H182C221 137 209 90 246 90" strokeWidth="5" strokeDasharray="5 8"/>
+        {[41,279].map(x => <g key={x}><circle cx={x} cy="90" r="19" fill="white"/><circle cx={x} cy="90" r="7" fill="currentColor"/></g>)}
+        {[43,137].map(y => <g key={y}>
+          <rect x="129" y={y-19} width="62" height="38" rx="9" fill={y===43 ? 'currentColor' : 'white'}/>
+          <path d={y===43 ? 'M147 43h26' : 'M147 131h26m-26 12h26'} stroke={y===43 ? 'white' : 'currentColor'} strokeWidth="4"/>
+        </g>)}
+      </>;
     case 'memory':
       return <>
         {[56,28,0].map(offset => <g key={offset} transform={`translate(0 ${offset})`}>

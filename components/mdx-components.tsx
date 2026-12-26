@@ -1,3 +1,4 @@
+import { RoutePathExample } from './route-path-example';
 import { PortfolioLab } from './routing/portfolio-lab';
 import { FormatResults } from './format-results';
 import { FormatLab, PacketLab } from './tool-labs';
@@ -20,6 +21,7 @@ export function Callout({ title, children }: { title?: string; children: React.R
 }
 
 export const mdxComponents = {
+  RoutePathExample,
   PortfolioLab,
   FormatResults, ToolDiagram, FormatLab, PacketLab, Video, Callout, RoutingDiagram, RoutingTrace, RoutingCosts, OrderComparison, AppFlowDemo, KnowledgeDemo, ContextDemo,
   a: (props: ComponentProps<'a'>) => <a className="rounded px-1 transition hover:bg-brand-sky hover:text-brand-navy" {...(props.href?.startsWith('https://') ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...props} />,

@@ -233,7 +233,13 @@ test('each perspective has its own decision and a real tool or framework', () =>
     assert.equal(item.body.split('<PracticalLink />').length, 2);
     assert.doesNotMatch(JSON.stringify([item, decision, visuals[item.slug]]), /Indiranagar|cycle shop|print shop|furniture|parcel|warehouse|courier|chairs/i);
   }
-  assert.deepEqual(new Set(Object.values(decisions).map(d => d.related)), new Set(targets));
+  // The private package is introduced in the article body, beside the test counts.
+  const links = new Set(Object.values(decisions).map(d => d.related));
+  const walkthrough = '/projects/routepathopt';
+  const article = getItem('insights','when-is-a-second-model-worth-it')!;
+  assert.ok(article.body.includes('href="' + walkthrough + '"'));
+  links.add(walkthrough);
+  assert.deepEqual(links, new Set(targets));
 });
 
 test('format decisions use the measured unit, threshold, ties and fallback', () => {

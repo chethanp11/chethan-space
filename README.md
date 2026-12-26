@@ -138,3 +138,7 @@ The [Routing Assessment Framework](https://chethan-space.vercel.app/frameworks/r
 The homepage and article use the same video IDs, runtimes and local posters from `lib/videos.ts`. Keep the original evaluation walkthrough as the resource link. When replacing a companion video, check the chapter links against its final captions and test all three players on the article.
 
 For AI Economics 01, the reading list and article header use the square illustration in public/images/economics-01. The share route returns the 1200 × 630 JPEG in that directory. Increment the image version in lib/content-metadata.ts after replacing it. Check each poster at phone width and ensure the play button clears the headline. The home comparison uses fixed specialists and selective drafting at 100,000 requests. One release is included in both starting costs.
+
+### RoutePathOpt walkthrough
+
+The Engineering Tools collection includes a public explanation of a private offline package. Keep its repository field empty. The two comparison states are illustrative results for the 80/20 portfolio example. Reconcile them with the package before changing the figures. The article and framework link to this page near the evaluation example. No credentials, model calls or private dependencies are needed.
