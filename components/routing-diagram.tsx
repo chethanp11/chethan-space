@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-// Desktop diagrams mirror chethanp11/selective-routing-algorithm/docs/diagrams.
+// Desktop diagrams mirror chethanp11/routing-assessment-framework/docs/diagrams.
 // Narrow layouts preserve the same relationships with larger labels.
 const diagrams = {
   comparison: {

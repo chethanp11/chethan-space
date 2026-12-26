@@ -48,12 +48,12 @@ export function createPageMetadata(title: string, description: string, pathname:
 export function createContentMetadata(item: ContentItem, pathname: string): Metadata {
   const url = new URL(pathname, siteConfig.url).toString();
 
-  const routing = item.slug === 'selective-routing-algorithm';
+  const routing = item.slug === 'routing-assessment-framework';
   const preview = item.kind === 'insights' && item.status;
   const portfolio = item.kind === 'insights' && item.slug === 'when-is-a-second-model-worth-it';
-  const image = portfolio ? `/share/${item.slug}?v=10` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? '/share/selective-routing-algorithm?v=3' : `/share/${item.slug}?v=3`;
+  const image = portfolio ? `/share/${item.slug}?v=11` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? `/share/${item.slug}?v=4` : `/share/${item.slug}?v=3`;
   const alt = portfolio ? `${item.title} Two tracks lead to different costs.`
-    : routing ? 'Selective Routing Algorithm. A switch chooses one of three model paths.' : item.title;
+    : routing ? 'Routing Assessment Framework. A switch chooses one of three model paths.' : item.title;
   const title = item.title;
 
   return {

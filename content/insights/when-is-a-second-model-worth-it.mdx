@@ -1,6 +1,6 @@
 ---
-title: When Does Model Routing Become Economically Justified?
-summary: "I’d design for routing from day one. I’d switch it on only when we can test every route and recover the cost before the application changes again."
+title: When Is Model Routing Worth the Cost?
+summary: "A cheaper draft can mean more work for the team. I’d compare one model, fixed specialists and selective routing before deciding which design deserves a pilot."
 readingTime: "12 min read"
 date: '2026-12-25'
 tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
@@ -8,7 +8,7 @@ category: AI Economics
 economicsPart: 1
 ---
 <nav className="jumps" aria-label="Shortcuts">
-<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">Routing tool ↓</a>
+<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">Routing assessment ↓</a>
 </nav>
 <details className="mobile">
 <summary>In this article</summary>
@@ -125,11 +125,11 @@ The reserve for an unavailable model is separate from these everyday assignments
 <aside id="selective-routing" className="tool-invite" aria-labelledby="tool-invite-title">
 <div>
 <div className="tag">
-Engineering tool
+Interactive framework
 </div>
-<h3 id="tool-invite-title">Selective Routing Algorithm</h3>
-<Para>Choose the drafters for this portfolio, trace two requests and see what needs retesting when the prompt changes.</Para>
-<a className="route-action" href="/projects/selective-routing-algorithm">Explore the routing tool <span aria-hidden="true">→</span></a>
+<h3 id="tool-invite-title">Routing Assessment Framework</h3>
+<Para>Would a second drafter earn its place in your application? Change the workload, model prices or release frequency. Compare the three strategies, trace a request and see what your team would have to retest.</Para>
+<a className="route-action" href="/frameworks/routing-assessment-framework">Assess your routing strategy <span aria-hidden="true">→</span></a>
 </div>
 <img src="/images/economics-01/selector.jpg" width="160" height="160" alt="" />
 </aside>
@@ -283,7 +283,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </div>
 </div>
 <div className="ref">
-<a href="#simulator">Return to the routing simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/economics.cjs">Inspect the calculation →</a>
+<a href="#simulator">Return to the routing simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/lab/economics.cjs">Inspect the calculation →</a>
 </div>
 </figure>
 <Para>Return to the baseline prices and run three releases a month. The extra two rounds of testing cost $600. The same route now costs $200 more each month. I’d ask how often we expect to release changes before asking for a better token price.</Para>
@@ -312,7 +312,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <summary>Why the test estimate differs from the release budget</summary><Para>This separate planning example includes an optional quality-checking agent. It allows two checks per affected stage, three per task needing a routing replay and 100 per changed pair. At 30 seconds per check and $60 an hour, 311 checks cost $155.50 in labour. The $300 above is an independent assumption for the extra cost of a full release. Adding the two would double count some work.</Para>
 </details>
 <div className="ref">
-<a href="#simulator">Try Plan tests in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/portfolio.py">See the test planner →</a>
+<a href="#simulator">Try Plan tests in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/EVALUATION.md">See the test planner →</a>
 </div>
 </figure>
 <Para>The evaluation video uses a separate example with four tasks and four models. Suppose each task runs once. What changes if only the coding step can choose between two models?</Para>
@@ -338,7 +338,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </table>
 </div>
 <Para>Selective routing saves 1,100 component checks against unrestricted routing. It still adds 100 to the fixed design. I’d ask what we get for those extra 100 checks.</Para>
-<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/projects/selective-routing-algorithm#combinations">Change the model choices in the evaluation planner →</a></Para>
+<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/frameworks/routing-assessment-framework#combinations">Change the model choices in the evaluation planner →</a></Para>
 <div className="movie" id="video-evaluation">
 <Video topic="routing" />
 <div className="chap">
@@ -361,7 +361,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <Para>The first draft misses the comparison. The planner asks a tool to reconcile both groups and Medium writes the revised answer. Model calls cost $0.105.</Para>
 </div>
 <div className="ref">
-<a href="#simulator">Trace a request in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/traces.json">Inspect the scripted cases →</a>
+<a href="#simulator">Trace a request in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/PORTFOLIO_WALKTHROUGH.md">Follow the worked cases →</a>
 </div>
 </figure>
 <Para>Older accounts contributed an additional $25,000. Losses on other accounts fell by $5,000. That reconciles the $20,000 increase. It tells us where to investigate. We still need evidence to say why the older accounts deteriorated.</Para>
@@ -392,7 +392,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </figure>
 <Para>At three releases a month, the additional testing bill is $900. To cover the $200 monthly shortfall and recover the build over 24 months, we need to save $400 of that $900 each month. That’s about 44.4% before paying for automation.</Para>
 <Para>Cutting evaluation costs by 75% brings the monthly saving back to $475. Over two years that leaves $6,600. If we need to spend more than that to automate tests for this application alone, we’ve lost the advantage again. I’d also want evidence that the faster tests catch the same failures.</Para>
-<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/projects/selective-routing-algorithm#design">Medium half-price in the assignment planner</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
+<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/frameworks/routing-assessment-framework#design">Medium half-price in the framework</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
 <Para className="ref">The research gives me a reason to test both sides. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2406.18665">RouteLLM</a> reported savings on benchmark tasks. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2601.07206">LLMRouterBench</a> found several approaches struggled to beat a simple baseline consistently. Neither tells me how many extra reviews this portfolio would need.</Para>
 </section>
 <section id="rule">
@@ -436,13 +436,14 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </details>
 <div id="engineering">
 <div className="tag">
-Explore the engineering
+From assessment to pilot
 </div>
-<h2>Try the decision yourself</h2>
+<h2>How would you test this on your workload?</h2>
+<Para>Start with the simplest fixed design that meets your requirements. The framework helps you decide which alternative deserves a trial. The Python examples let your team compare the same questions under both designs and identify answers gained or lost.</Para>
 <div className="resources">
-<a href="#simulator"><b>Return to the simulator ↑</b>Compare costs, trace a request or plan the checks for a release.</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/tree/main/lab"><b>Reproduce the calculations on GitHub →</b>Run the portfolio simulation and scripted replays locally without an API key.</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm"><b>Inspect the routing implementation →</b>Follow the selection rules, reserve policy and evaluation tests in the repository.</a>
+<a href="/frameworks/routing-assessment-framework"><b>Open the Routing Assessment Framework →</b>Test which strategy fits your workload and quality requirements.</a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/PILOT.md"><b>Plan a paired pilot →</b>Compare the same cases, count corrections and investigate differences in coverage.</a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework"><b>Run the assessment on GitHub →</b>Reproduce the example offline, then replace the assumptions with your own evidence.</a>
 </div>
 </div>
 </article>

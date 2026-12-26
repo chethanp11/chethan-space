@@ -49,17 +49,17 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
   assert.ok(Array.isArray(openGraph?.images));
   const [card] = openGraph.images;
   assert.ok(typeof card === 'object' && 'url' in card);
-  assert.equal(item.title, 'When Does Model Routing Become Economically Justified?');
+  assert.equal(item.title, 'When Is Model Routing Worth the Cost?');
   assert.equal(openGraph.title, item.title);
   assert.equal(twitter?.title, item.title);
   assert.equal(card.alt, item.title + ' Two tracks lead to different costs.');
   assert.equal(card.type, 'image/jpeg');
-  assert.equal(card.url, '/share/' + item.slug + '?v=10');
+  assert.equal(card.url, '/share/' + item.slug + '?v=11');
   assert.deepEqual(twitter?.images, [card.url]);
   const directory = 'public/images/economics-01/';
   assert.equal(readFileSync(directory + 'share.jpg').readUInt16BE(0), 0xffd8);
   const { videos } = await import('../lib/videos.ts');
-  assert.equal(videos.routingEconomics.title, item.title);
+  assert.equal(videos.routingEconomics.title, 'When Does Model Routing Become Economically Justified?');
   assert.equal(videos.routingPlanner.title, 'How Does Model Routing Adapt as Tasks Get Harder?');
   assert.equal(videos.routingEconomics.id, 'pPp-ubfTNmI');
   assert.equal(videos.routingPlanner.id, 'QmAGK52ahIE');
@@ -74,4 +74,17 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
     return v.poster;
   });
   assert.equal(new Set(posters).size, 3);
+});
+
+test('the assessment lives in Frameworks and links to the assessment repository', () => {
+  const slug = 'routing-assessment-framework';
+  const entry = getCollection('frameworks').find(item => item.slug === slug);
+  assert.ok(entry);
+  assert.equal(entry.title, 'Routing Assessment Framework');
+  assert.equal(entry.repository, slug);
+  assert.ok(!getCollection('projects').some(item => item.slug === slug || item.slug === 'selective-routing-algorithm'));
+  const { alternates, openGraph, twitter } = createContentMetadata(entry, '/frameworks/' + slug);
+  assert.equal(alternates?.canonical, '/frameworks/' + slug);
+  assert.equal(openGraph?.title, entry.title);
+  assert.deepEqual(twitter?.images, ['/share/' + slug + '?v=4']);
 });

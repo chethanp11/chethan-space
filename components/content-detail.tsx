@@ -29,7 +29,7 @@ type ContentDetailProps = {
 };
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
-  const routing = item.slug === 'selective-routing-algorithm' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
+  const routing = item.slug === 'routing-assessment-framework' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
   const visual = visuals[item.slug];
   const part = item.seriesPart;
   const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;
@@ -49,8 +49,8 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             <div className="byline">
               {!routing && <span>Example</span>}
               {routing === 'article' && <a className="more" href="#simulator">Try the routing simulator ↓</a>}
-              {routing === 'tool' && <a className="more" href="#design">Assign models ↓</a>}
-              {topic && !routing && <a className="more" href="#resources">Tool, framework &amp; video ↓</a>}
+              {routing === 'tool' && <a className="more" href="#design">Compare strategies ↓</a>}
+              {topic && !routing && <a className="more" href="#resources">Related resources &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
             </div>

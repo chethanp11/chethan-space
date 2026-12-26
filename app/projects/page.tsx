@@ -8,7 +8,7 @@ import { createPageMetadata } from '@/lib/content-metadata';
 
 export const metadata: Metadata = createPageMetadata(
   'Projects',
-  'Engineering tools and implementation guides for teams building enterprise AI.',
+  'Engineering tools and assessment frameworks for teams building enterprise AI.',
   '/projects'
 );
 

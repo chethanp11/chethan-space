@@ -46,7 +46,14 @@ function compute(){
  const profit=curve[0]+4800,top=Math.max(...rows.map(r=>r.first.monthly));
  put('compare','<div class="compareHead"><b>Monthly operating cost</b><span>Agreement</span></div>'+rows.map(r=>'<div class="barrow '+(!r.eligible?'excluded':'')+'"><div>'+mark(r.id)+' <b>'+names[r.id]+'</b><strong>'+usd(r.first.monthly)+'</strong><span>'+r.score+'%</span></div><div class="bar"><i style="width:'+r.first.monthly/top*100+'%;background:'+(r.eligible?(r.id===choice?'#007b71':'#3761dc'):'#9baec6')+'"></i></div><div class="barNote">'+(r.why?'Excluded · '+r.why:usd(r.total)+' over '+p.months+' months, including setup')+'</div></div>').join('')+
  metrics([['C vs B per month',signed(profit)],['C pays back',calc.payback?'Month '+calc.payback:profit>0?'Beyond term':'Never'],['C vs B after setup',signed(net)]])+
- msg(choice?'Recommended · '+choice+' · '+names[choice]:'Hold for review',!choice?'No design meets the current requirements. Review the scores before selecting a route.':choice==='C'?'The reduction in drafting cost covers the extra work and the build within '+p.months+' months.':choice==='A'?'One model meets the requirements at the lowest total cost.':!rows[2].eligible?'C is excluded. '+rows[2].why+'.':net<=0?'Routing would not recover its extra cost within '+p.months+' months.':'The fixed design has the lowest eligible total.',!choice));
+ msg(choice?'Assessment · '+choice+' · '+names[choice]:'Hold for review',!choice?'No design meets the current requirements. Review the scores before selecting a route.':choice==='C'?'The reduction in drafting cost covers the extra work and the build within '+p.months+' months.':choice==='A'?'One model meets the requirements at the lowest total cost.':!rows[2].eligible?'C is excluded. '+rows[2].why+'.':net<=0?'Routing would not recover its extra cost within '+p.months+' months.':'The fixed design has the lowest eligible total.',!choice));
+ const next={
+  A:['Keep one model','Check that Medium can plan the difficult cases. Reconsider a specialist only if you find a repeatable gap.'],
+  B:['Keep assignments fixed','Use Capable for planning and Medium for every draft. Revisit the decision if prices, release frequency or correction rates change.'],
+  C:['Pilot a second drafter','Keep planning fixed. Replay the same unseen cases with B and C, then count extra corrections per thousand answers before enabling a route.']
+ };
+ const [heading,action]=next[choice]||['Pause the decision','No strategy clears the requirements. Recheck the evidence and the quality threshold before proposing a trial.'];
+ put('assessmentResult',msg(heading,action,!choice));
  $('apply').disabled=!choice;
  put('retirement',msg(profit>0?'Keeping C saves '+usd(profit)+' a month against B.':profit<0?'Returning to B saves '+usd(-profit)+' a month.':'B and C cost the same to operate.',!rows[2].eligible?'C fails the current requirements. Investigate before using it.':!rows[1].eligible?'B does not meet the current requirements. Qualify an alternative before switching.':'This comparison leaves out the original build and any one-off migration cost. Recheck the affected cases before switching.',!rows[2].eligible))
 }
@@ -202,7 +209,7 @@ function render(){
  $('decisionJson').textContent='Correct the inputs to see the decision.';
  valid=!invalid('#design')&&num('review')+num('extra')/10<=100;
  $('warning').textContent=valid?'':'Check the highlighted inputs. Use non-negative rates and a combined review rate of at most 100%. Results pause until the inputs are valid.';
- if(!valid){$('apply').disabled=true;$('retireDemo').disabled=true;['compare','retirement','runView','heroView','sync'].forEach(k=>put(k,'<p>Check the assignment inputs to resume.</p>'));return}
+ if(!valid){$('apply').disabled=true;$('retireDemo').disabled=true;['compare','retirement','assessmentResult','runView','heroView','sync'].forEach(k=>put(k,'<p>Check the assignment inputs to resume.</p>'));return}
  $('retireDemo').disabled=false;compute();showPolicy();
  runOK=!invalid('#runtime');
  if(runOK)run();else{['runView','heroView'].forEach(k=>put(k,'<p>Enter a score from 0 to 1 and valid request limits to continue.</p>'))}

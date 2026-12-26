@@ -29,8 +29,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       headers: { 'Content-Type': 'image/jpeg' }
     });
   }
-  if (slug === 'selective-routing-algorithm') {
-    return new ImageResponse(<RoutingShare />, { width: 1200, height: 630 });
+  if (slug === 'routing-assessment-framework') {
+    return new ImageResponse(<RoutingShare title={item.title} />, { width: 1200, height: 630 });
   }
   const decision = decisions[slug];
   const resources = decision && [decision.related, decision.companion].map(path =>

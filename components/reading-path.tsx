@@ -54,7 +54,7 @@ export function PracticalLink({ slug }: { slug: string }) {
 }
 
 export function RelatedWriting({ slug, kind }: { slug: string; kind: ContentKind }) {
-  if (kind === 'insights' || slug === 'selective-routing-algorithm') return null;
+  if (kind === 'insights' || slug === 'routing-assessment-framework') return null;
   const articles = getCollectionMeta('insights').filter(item => decisions[item.slug]?.related === `/${kind}/${slug}`);
   if (!articles.length) return null;
   return (

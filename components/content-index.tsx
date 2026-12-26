@@ -67,7 +67,7 @@ export function ContentIndex({ items, basePath }: { items: ContentMeta[]; basePa
           ) : null;
         })
       ) : (
-      <div className="grid gap-5 lg:grid-cols-3">
+      <div className={basePath === '/projects' ? 'grid gap-5 md:grid-cols-2' : 'grid gap-5 lg:grid-cols-3'}>
         {filtered.map((item) => <ContentCard key={item.slug} item={item} href={`${basePath}/${item.slug}`} />)}
       </div>)}
       <p className="sr-only" aria-live="polite">{filtered.length} {filtered.length === 1 ? 'result' : 'results'} found.</p>

@@ -1,21 +1,21 @@
 ---
-title: Selective Routing Algorithm
-summary: "Start with one model per task. Try a second model for drafting, follow the decision on a single request and see what changes at the next release."
-readingTime: "Interactive guide"
+title: Routing Assessment Framework
+summary: "Compare one model, fixed specialists and selective routing. Assess cost, answer quality and testing effort to decide which strategy deserves a pilot."
+readingTime: "Interactive assessment"
 date: '2026-12-22'
-tags: [Python, Model routing, AI evaluation]
-category: Model routing
+tags: [Model routing, AI economics, Evaluation]
+category: Frameworks
 status: Public
 featured: true
-repository: selective-routing-algorithm
+repository: routing-assessment-framework
 ---
 <section className="requestHero">
 <div className="requestIntro">
 <div className="eyebrow">
 <a href="/insights/when-is-a-second-model-worth-it">← AI Economics 01 · Read the article</a>
 </div>
-<h2>What changes when the question gets harder?</h2>
-<Para>I’d keep the planner fixed. A routine summary may need only Small, while a breakdown by account group may need Medium. Try both questions, then see what happens if the first draft misses the breakdown.</Para>
+<h2>Which requests need a different model?</h2>
+<Para>Start with a card portfolio. A summary needs a total. A breakdown needs evidence from both groups. Try each request, then see what a missed detail costs. In this trial only the drafting step can switch models.</Para>
 <div className="pick js" id="quick">
 <button data-req="summary">Summary</button><button data-req="variance">Breakdown</button><button data-req="hidden">Missed detail</button>
 </div>
@@ -25,33 +25,33 @@ repository: selective-routing-algorithm
 <div className="canvas">
 <div id="heroView" aria-live="polite" className="output">
 </div>
-<a href="#runtime">Inspect the decision <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+<a href="#runtime">Inspect the request <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </section>
 <aside className="github-invite" id="implementation" aria-labelledby="github-invite-title">
 <div className="git-summary">
 <div className="git-label">
-<GitHubMark /> GitHub · Python toolkit
+<GitHubMark /> GitHub · Assessment toolkit
 </div>
-<h2 id="github-invite-title">Build your own selective router</h2>
-<Para>This page simulates the full workflow. In the Python reference implementation, <a target="_blank" rel="noopener noreferrer" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/routing_plan.py">routing_plan.py</a> compares one model with a pair for a single task and plans retests. <a target="_blank" rel="noopener noreferrer" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/router.py">router.py</a> selects an eligible model, checks the reserve if needed and flags requests for review.</Para>
+<h2 id="github-invite-title">Test the decision on your own workload</h2>
+<Para>Run the example offline, then replace the assumed prices and workload mix. Compare the same cases under fixed and selective routing. Which answers did you gain, which did you lose, and how much extra review did they require?</Para>
 <div className="git-actions">
-<a className="route-action" href="https://github.com/chethanp11/selective-routing-algorithm" target="_blank" rel="noopener noreferrer">Explore on GitHub <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-<a href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/INTEGRATION.md" target="_blank" rel="noopener noreferrer">Integration guide <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a className="route-action" href="https://github.com/chethanp11/routing-assessment-framework" target="_blank" rel="noopener noreferrer">Run the assessment on GitHub →</a>
+<a href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/PILOT.md" target="_blank" rel="noopener noreferrer">Plan a paired pilot →</a>
 </div>
 </div>
 <div className="git-demo">
-<h3>Try the offline demo</h3>
+<h3>Compare the same eight cases</h3>
 <Para>Python 3.10+ · No API key</Para>
-<code>python3 -m demo.build</code>
-<Para>Run from the repository root. In the demo, reduce coding requests from 100,000 to 10,000 a month. The fixed model now costs less.</Para>
+<code>python3 -m examples.portfolio.pilot</code>
+<Para>Run from the repository root. The synthetic cases show how to evaluate a strategy. A deployment decision needs independent grades and measured costs.</Para>
 </div>
 </aside>
-<nav className="modules" aria-label="Routing modules">
-<a href="#design"><span>01</span> Assign<span className="wide"> models</span></a><a href="#runtime"><span>02</span> Trace<span className="wide"> a request</span></a><a href="#evaluation"><span>03</span> Plan tests</a><button className="js plain" id="reset" aria-label="Reset all settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> <span className="wide">Reset all</span></button>
+<nav className="modules" aria-label="Assessment steps">
+<a href="#design"><span>01</span> Compare<span className="wide"> strategies</span></a><a href="#runtime"><span>02</span> Trace<span className="wide"> a request</span></a><a href="#evaluation"><span>03</span> Plan tests</a><button className="js plain" id="reset" aria-label="Reset all settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> <span className="wide">Reset all</span></button>
 </nav>
 <div className="opening">
-<Para><strong>Why limit the choice?</strong> If every model can handle every task, a single prompt change can mean retesting every model. Allowing a choice only for drafting keeps that work smaller. Even then, I’d keep drafting fixed unless a second model saves enough to cover the extra work or handles a case the fixed model cannot.</Para>
+<Para><strong>What would justify a change?</strong> I’d start with one model. If planning needs more capability, I’d give it a specialist and keep drafting fixed. I’d test a choice of drafters only if it covers a gap or saves enough to pay for the extra checks.</Para>
 <Para className="muted"><strong>Try one change across all three steps.</strong> Select <b>Medium half-price</b> and <b>Use recommendation</b> below. Trace the routine summary, then see which drafting option drops out and what still needs testing. All three steps share one trial policy. Prices, scores and portfolio data are illustrative. No live models are called.</Para>
 </div>
 <details id="architecture" className="architecture">
@@ -64,14 +64,14 @@ repository: selective-routing-algorithm
 <div className="output" id="nodeInfo">
 </div>
 <Para>I’d let one application call a routing function directly. A shared service becomes useful when several applications have to enforce the same policies or share capacity. The application still owns data checks, retries after a failed call and the review queue.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/ARCHITECTURE.md">Read the architecture notes <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/ARCHITECTURE.md">Read the architecture notes <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 </details>
 <section id="design" className="module">
 <div className="eyebrow">
-01 &nbsp; / &nbsp; Model assignment planner
+01 &nbsp; / &nbsp; Strategy comparison
 </div>
-<h2>Which models should each task use?</h2>
+<h2>Is routing worth the extra cost?</h2>
 <Para className="deck">Start with the simplest design that meets the quality requirement. Compare the extra cost of routing with what it saves over the application’s useful life.</Para>
 <div className="panel">
 <div className="heading">
@@ -119,7 +119,7 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <Para>Exclude designs below the agreement floor or without the required drafting scores. Choose the lowest total cost including setup, preferring a fixed option on ties. Agreement measures repeatability. Correctness still needs a separate test.</Para>
 <Para>C pays $4,800 to build, $310 extra upkeep per month, $0.001 per request and the extra testing charge. A missed comparison adds a repeat plan and a Small draft. A and B include $200 and $300 in monthly support and $100 and $200 in evaluation per release, respectively. C adds its incremental costs to B. The example allows 2% Medium retries, reserve substitution for 1% of complex drafts and $2 per review. Accepted answers are assumed to be 99% of requests. Transient outages in a single replay do not change this monthly forecast.</Para>
 <Para>The browser includes planning, drafting, retries, review and release costs. For a single task in Python, supply representative requests, their frequency and the extra cost of supporting a pair. Test the proposal on separate examples before approving it.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/routing_plan.py">Inspect recommend_route() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/routing_plan.py">Inspect recommend_route() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </details>
 <div className="trial">
 <div>
@@ -150,9 +150,9 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 </section>
 <section className="module" id="runtime">
 <div className="eyebrow">
-02 &nbsp; / &nbsp; Runtime routing explorer
+02 &nbsp; / &nbsp; Request trace
 </div>
-<h2>How does the router choose a model?</h2>
+<h2>How does the strategy handle a difficult request?</h2>
 <Para className="deck">The application supplies the task and its difficulty. The router picks the cheapest eligible primary. If none qualify, it checks the approved reserve. If that also fails, the request goes to review.</Para>
 <div className="panel">
 <div className="heading">
@@ -182,7 +182,7 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <pre className="record" id="decisionJson"></pre>
 </details>
 <div className="outlinks">
-<a href="#evaluation">Plan tests for this case <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/router.py">Router and dispatcher <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/portfolio.py">Scripted replays <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="#evaluation">Plan tests for this case <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/router.py">Router and dispatcher <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/lab/portfolio.py">Scripted replays <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 </div>
 <Para className="deck">Ask for the breakdown, then remove one group of accounts. The planner should ask for evidence. Switching models cannot complete an incomplete extract.</Para>
@@ -202,15 +202,15 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <div id="codeResult" className="output">
 </div>
 <Para>A routine call costs $0.00216 on C instead of $0.00720 on D, saving $0.00504. Here each call uses 1,000 input and 200 expected output tokens. Allowing 25% more output raises D’s budget requirement from $0.00720 to $0.00800. The approved reserve E stays out of the primary competition. These names and prices are independent of the banking example.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/demo/build.py">See the coding example <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/demo/build.py">See the coding example <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 </details>
 </section>
 <section className="module" id="evaluation">
 <div className="eyebrow">
-03 &nbsp; / &nbsp; Evaluation planner
+03 &nbsp; / &nbsp; Release assessment
 </div>
-<h2>What needs retesting after a change?</h2>
+<h2>How much work will the next release take?</h2>
 <Para className="deck">If a shared instruction changes, I’d check every model that can receive it. Then I’d follow the result through the workflow. A passing component test can still leave the wrong figure in the final answer.</Para>
 <div className="panel" id="release">
 <div className="heading">
@@ -233,7 +233,7 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <Para>The comparison starts with primary assignments. Include the reserve when it can receive the change. This labour estimate is separate from the extra release budget in the pricing example. Adding both could count the same work twice.</Para>
 </details>
 <div className="outlinks">
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/routing_plan.py">Inspect evaluation_plan() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/EVALUATION.md">Evaluation guide <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/routing_plan.py">Inspect evaluation_plan() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/EVALUATION.md">Evaluation guide <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 </div>
 <h3 id="combinations" className="standalone">How many model combinations do we need to test?</h3>
@@ -258,9 +258,12 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 </section>
 <section className="end" id="retire">
 <div className="eyebrow">
-After the pilot
+Your assessment
 </div>
-<h2>Would you keep the route?</h2>
+<h2>What would you take forward?</h2>
+<Para className="deck">This recommendation follows the assumptions in step 1. You can explore a different trial in steps 2 and 3 without changing it.</Para>
+<div className="output" id="assessmentResult" aria-live="polite"></div>
+<h3>Would you keep a route already in use?</h3>
 <Para className="deck">I’d replay the same unseen cases through the fixed and selective designs. Compare accepted answers, unsupported claims, retries, reviewer minutes and response time by task. Disable a route that fails a critical check.</Para>
 <div className="output" id="retirement">
 </div>
@@ -270,20 +273,22 @@ After the pilot
 </div>
 </section>
 <section className="resources" id="python">
-<h2>Run the card portfolio example locally</h2>
-<Para>The offline demo above uses a coding task. For the banking example, start in the portfolio lab. Run the scripted cases, then replace the illustrative prices and task scores with your own measurements and test against your fixed setup.</Para>
+<h2>Take the assessment into a pilot</h2>
+<Para>Use the portfolio example to test a price change. For a pilot, replay representative questions against your best fixed design and the proposed alternative. Ask reviewers to grade the answers without seeing the model names. Track corrections per thousand answers, elapsed time and cost per accepted answer.</Para>
 <div className="resourceLinks">
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/tree/main/lab">Card portfolio lab <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/economics.cjs">Cost calculation <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/test_selective.py">Routing tests <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm">GitHub repository <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/CONFIGURATION.md">Change the assumptions →</a>
+<a href="https://github.com/chethanp11/routing-assessment-framework/blob/main/docs/INTEGRATION.md">Integration guide →</a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/tree/main/lab">Card portfolio lab <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/lab/economics.cjs">Cost calculation <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework/blob/main/test_selective.py">Routing tests <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routing-assessment-framework">GitHub repository <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 <details>
-<summary>Run the existing examples locally</summary><Para>Use Python 3.10+ and Node.js 18+ from the repository root. The portfolio replay writes its example trace file. No API key is required.</Para><pre>python3 -m unittest test_selective lab.test_lab<br />node --test lab/test.cjs<br />python3 -m lab.portfolio<br />node lab/economics.cjs</pre><Para>The last command writes the nine example scenarios to lab/results.json.</Para>
+<summary>Reproduce the portfolio assessment</summary><Para>Use Python 3.10+ from the repository root. The first run recommends C. The second applies B to a local trial after Medium becomes cheaper. The third compares the same synthetic cases under B and C.</Para><pre>python3 -m examples.portfolio.run<br />python3 -m examples.portfolio.run --scenario medium-half-price --apply<br />python3 -m examples.portfolio.pilot</pre><Para>The last command writes the nine example scenarios to lab/results.json.</Para>
 </details>
 </section>
 
 <div className="prose max-w-full">
 
 <details className="route-notes">
-<summary>Show the commands and three Python examples</summary>
+<summary>Show the commands and three Python examples for the separate coding task</summary>
 
 Run these commands from the repository root.
 

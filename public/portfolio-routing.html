@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing economics | Portfolio lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing Assessment Framework | Portfolio lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102e50;font:16px/1.45 system-ui;background:#f1f6fc}main{padding:clamp(14px,3vw,32px);max-width:980px;margin:auto}
 header,nav,.line,.metrics,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{color:#145ab1;font-size:.76rem;letter-spacing:.1em;font-weight:750}
@@ -12,25 +12,28 @@ label{font-size:13px;font-weight:600;display:block}input{display:block;width:100
 .row{padding:12px 0;border-bottom:1px solid #e2eaf5;gap:6px}.row span:first-child{flex:1;min-width:135px}.row small{display:block}.step{padding:12px 14px;border-left:4px solid #2470cc;background:#f1f7ff;margin:10px 0}.step b{margin-right:10px}svg{width:100%;display:block}p{margin:12px 0}.line>select{flex:1;max-width:320px}.line>strong{font-size:17px}.line{margin:12px 0}
 @media(max-width:480px){.panel{padding:14px}.metrics b{font-size:22px}.grid{grid-template-columns:1fr 1fr}nav button{font-size:12px;padding:8px 6px}.row span{font-size:14px}nav{gap:4px}.line>select{max-width:100%;flex:auto}}
 </style>
-<main><header>AI ECONOMICS &nbsp; / &nbsp; 01 <span>SIMULATION · USD</span></header>
-<nav><button>Compare costs</button><button>Trace a request</button><button>Plan tests</button></nav>
+<main><header>ROUTING ASSESSMENT FRAMEWORK <span>SIMULATION · USD</span></header>
+<div class="panel"><div class="line"><div><small>TRIAL POLICY</small><strong id="active" aria-live="polite"></strong></div>
+<button style="background:#12675a;color:white" id="apply">Use recommendation</button></div>
+<p id="status" class="note"></p></div><nav><button>Compare costs</button><button>Trace a request</button><button>Plan tests</button></nav>
 <section><h2>When does routing pay back?</h2>
-<div class="line"><select aria-label="Choose scenario" id="preset"></select><button id="reset">Reset inputs</button></div>
+<div class="line"><select aria-label="Choose scenario" id="preset"></select><button id="reset">Reset all</button></div>
 <div id="core" class="grid"></div><div id="results" aria-live="polite"></div>
 <details><summary>Change the assumptions</summary><div id="params"></div></details>
 <details><summary>How the numbers work</summary>
 <p>A uses Medium throughout. B and C use Capable to plan. B uses Medium for every draft. C delegates routine drafts to Small. A missed complex case adds one small draft and another plan. A reserve replaces an unavailable Medium on eligible complex drafts. A retry adds a separate Medium call.</p>
-<p>One cycle includes one plan and one draft. Each call has the same token counts. Output tokens cost four times input tokens. Review and rejection rates apply per request. Operating support costs $200 / $300 / $300 per month before C’s extra upkeep. Evaluation costs $100 / $200 / $200 per release before C’s additional tests. Only C requires new construction here. The quality scores and expected service times are assumptions. Human waiting time is excluded.</p>
+<p>One cycle includes one plan and one draft. Each call has the same token counts. Input and output rates are editable independently. The sample limits each call to $0.05 including 25% output headroom. Review and rejection rates apply per request. Operating support costs $200 / $300 / $300 per month before C’s extra upkeep. Evaluation costs $100 / $200 / $200 per release before C’s additional tests. Only C requires new construction here. The quality scores and expected service times are assumptions. Human waiting time is excluded.</p>
 <p>Monthly operating break-even divides incremental fixed expense by the variable saving per request. Payback is the first whole month that recovers setup. Projected totals use compounded volume and price changes. No discounting. The comparison keeps rejected work in spend. A failed quality or time check rules out a policy regardless of its cost.</p></details>
 </section>
 <section hidden><h2>Where does the plan change?</h2><select id="req" aria-label="Select request"></select><div id="trace"></div></section>
 <section hidden><h2>What needs another test?</h2><select id="change" aria-label="Select change"></select><div id="impact"></div><p class="note">Separate release exercise with an optional QA agent. Each affected pair gets 100 examples. Allow two workflow checks per impacted stage and three boundary checks per routed task. Labour assumes 30 seconds per check at $60 an hour. Replace these planning assumptions before budgeting.</p></section>
-<p class="note">Example · No live model calls · Settings stay in this page.</p></main>
+<p class="note">Example · No live model calls · Settings stay in this page.</p><a href="/frameworks/routing-assessment-framework" target="_top">Open the Routing Assessment Framework</a></main>
 <script>
 /* USD, synthetic expectations, no network. This file powers both the CLI and calculator. */
 const base = {
   volume:100000, routine:80, miss:10, releases:1, months:24, growth:0, decline:0,
   input:2000, output:500, small:1.25, medium:5, capable:10, reserve:7.5,
+  smallOutput:5, mediumOutput:20, capableOutput:40, reserveOutput:30,
   price:100, retry:2, fallback:1, review:1, reviewCost:2, failed:1, extraReview:0,
   route:.001, hourly:60, buildHours:80, upkeep:310, retest:300, automation:0,
   pairs:1, consistency:99, floor:98, aScore:95, bScore:99, maxSeconds:6
@@ -50,7 +53,9 @@ function simulate(params={}){
     if(x[k]>100)throw Error('Percentage exceeds 100');
   }
   if(x.growth>200||x.price>1000||x.review+x.extraReview>100||x.months>120||x.volume<1||
-    ['months','pairs'].some(k=>!Number.isInteger(x[k])||x[k]<1))throw Error('Check horizon, volume or rates');
+    ['input','output'].some(k=>!Number.isInteger(x[k]))||['months','pairs'].some(k=>!Number.isInteger(x[k])||x[k]<1))throw Error('Check horizon, volume or rates');
+  const cost = k => (x[k]*x.input+x[k+'Output']*x.output)*x.price/1e8;
+  const fits = k => (x[k]*x.input+x[k+'Output']*Math.ceil(1.25*x.output))*x.price/1e8 <= .05;
   const hard=1-x.routine/100, hidden=hard*x.miss/100, ok=1-x.failed/100;
   const scores=[x.aScore,x.bScore,x.consistency];
   const rows=['A','B','C'].map((id,i)=>{
@@ -59,11 +64,12 @@ function simulate(params={}){
     const series=[];
     // One plan/draft cycle per request by default. Each extra cycle repeats the same mix.
     const seconds=(i?3:2)+x.retry/100+(c?3*hidden+.05:0);
-    const eligible=ok>0&&scores[i]>=x.floor&&seconds*x.pairs<=x.maxSeconds;
+    const eligible=x.output<=1600 && x.input+Math.ceil(1.25*x.output)<=16000 &&
+      fits('medium') && (!i||fits('capable')) && (!c||(fits('small')&&cost('small')<cost('medium'))) && ok>0&&scores[i]>=x.floor&&seconds*x.pairs<=x.maxSeconds;
     for(let t=0;t<x.months;t++){
       const volume=x.volume*Math.pow(1+x.growth/100,t/12);
-      const units=(x.input+4*x.output)/1e6*x.price/100*Math.pow(1-x.decline/100,t/12);
-      const [s,m,l,r]=[x.small,x.medium,x.capable,x.reserve].map(v=>v*units);
+      const factor=Math.pow(1-x.decline/100,t/12);
+      const [s,m,l,r]=['small','medium','capable','reserve'].map(k=>cost(k)*factor);
       const plan=i?l:m;
       const ledger={
         plan, draft:c?s*(1-hard)+m*hard:m,
@@ -86,7 +92,7 @@ function simulate(params={}){
   const gap=c.first.fixed-b.first.fixed;
   const curve=c.series.map((p,i)=>b.series[i].total-p.total);
   const pay=curve.findIndex(n=>n>=-1e-7);
-  const valid=rows.filter(r=>r.eligible).sort((a,b)=>a.total-b.total);
+  const valid=rows.filter(r=>r.eligible).sort((a,b)=>Math.round(a.total*1e6)-Math.round(b.total*1e6));
   return {rows,unit,gap,curve,net:curve.at(-1),payback:pay<0?null:pay+1,
     threshold:unit>0?Math.ceil(gap/unit-1e-7):null,
     winner:valid[0]?.id||'Hold'};
@@ -104,311 +110,18 @@ if(typeof module!=='undefined'){
   }
 }
 
-const data={
-  "replays": [
-    {
-      "case": "summary",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "draft",
-          "Small",
-          0.005
-        ]
-      ],
-      "accepted": true,
-      "answer": "Arrears fell from 3.2% to 2.8%. Losses rose by $20,000."
-    },
-    {
-      "case": "variance",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "Tool",
-          "Reconcile cohort movements",
-          0
-        ],
-        [
-          "draft",
-          "Medium",
-          0.02
-        ]
-      ],
-      "accepted": true,
-      "answer": "Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven."
-    },
-    {
-      "case": "hidden",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "draft",
-          "Small",
-          0.005
-        ],
-        [
-          "Check",
-          "Draft lacks cohort attribution",
-          0
-        ],
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "Tool",
-          "Reconcile cohort movements",
-          0
-        ],
-        [
-          "draft",
-          "Medium",
-          0.02
-        ]
-      ],
-      "accepted": true,
-      "answer": "Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven."
-    },
-    {
-      "case": "offline",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "Tool",
-          "Reconcile cohort movements",
-          0
-        ],
-        [
-          "draft",
-          "Reserve",
-          0.03
-        ]
-      ],
-      "accepted": true,
-      "answer": "Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven."
-    },
-    {
-      "case": "exhausted",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "Tool",
-          "Reconcile cohort movements",
-          0
-        ],
-        [
-          "Hold",
-          "No qualified model",
-          0
-        ]
-      ],
-      "accepted": false
-    },
-    {
-      "case": "missing",
-      "events": [
-        [
-          "plan",
-          "Capable",
-          0.04
-        ],
-        [
-          "Hold",
-          "Unreconciled data",
-          0
-        ]
-      ],
-      "accepted": false
-    }
-  ],
-  "releases": {
-    "prompt": {
-      "supported_pairs": 4,
-      "assignment_upper_bound": 2,
-      "retest_pairs": [
-        [
-          "draft",
-          "Medium"
-        ],
-        [
-          "draft",
-          "Small"
-        ],
-        [
-          "plan",
-          "Capable"
-        ]
-      ],
-      "retired_pairs": [],
-      "component_runs": 300,
-      "routing_replay_tasks": [
-        "draft"
-      ],
-      "workflow_review_tasks": [
-        "draft",
-        "plan"
-      ],
-      "workflow_scope": [
-        "plan",
-        "draft",
-        "check",
-        "release"
-      ],
-      "integration_runs": 11,
-      "effort_hours": 2.591666666666667,
-      "labour_usd": 155.5
-    },
-    "upgrade": {
-      "supported_pairs": 4,
-      "assignment_upper_bound": 2,
-      "retest_pairs": [
-        [
-          "check",
-          "Medium"
-        ],
-        [
-          "draft",
-          "Medium"
-        ]
-      ],
-      "retired_pairs": [],
-      "component_runs": 200,
-      "routing_replay_tasks": [
-        "draft"
-      ],
-      "workflow_review_tasks": [
-        "check",
-        "draft"
-      ],
-      "workflow_scope": [
-        "draft",
-        "check",
-        "release"
-      ],
-      "integration_runs": 9,
-      "effort_hours": 1.7416666666666667,
-      "labour_usd": 104.5
-    },
-    "new": {
-      "supported_pairs": 4,
-      "assignment_upper_bound": 2,
-      "retest_pairs": [
-        [
-          "draft",
-          "Small"
-        ]
-      ],
-      "retired_pairs": [],
-      "component_runs": 100,
-      "routing_replay_tasks": [
-        "draft"
-      ],
-      "workflow_review_tasks": [
-        "draft"
-      ],
-      "workflow_scope": [
-        "draft",
-        "check",
-        "release"
-      ],
-      "integration_runs": 9,
-      "effort_hours": 0.9083333333333333,
-      "labour_usd": 54.5
-    },
-    "policy": {
-      "supported_pairs": 4,
-      "assignment_upper_bound": 2,
-      "retest_pairs": [],
-      "retired_pairs": [],
-      "component_runs": 0,
-      "routing_replay_tasks": [
-        "draft"
-      ],
-      "workflow_review_tasks": [
-        "draft"
-      ],
-      "workflow_scope": [
-        "draft",
-        "check",
-        "release"
-      ],
-      "integration_runs": 9,
-      "effort_hours": 0.075,
-      "labour_usd": 4.5
-    },
-    "fallback": {
-      "supported_pairs": 5,
-      "assignment_upper_bound": 3,
-      "retest_pairs": [
-        [
-          "draft",
-          "Reserve"
-        ]
-      ],
-      "retired_pairs": [],
-      "component_runs": 100,
-      "routing_replay_tasks": [
-        "draft"
-      ],
-      "workflow_review_tasks": [
-        "draft"
-      ],
-      "workflow_scope": [
-        "draft",
-        "check",
-        "release"
-      ],
-      "integration_runs": 9,
-      "effort_hours": 0.9083333333333333,
-      "labour_usd": 54.5
-    },
-    "dependency": {
-      "supported_pairs": 4,
-      "assignment_upper_bound": 2,
-      "retest_pairs": [],
-      "retired_pairs": [],
-      "component_runs": 0,
-      "routing_replay_tasks": [],
-      "workflow_review_tasks": [],
-      "workflow_scope": [
-        "check",
-        "release"
-      ],
-      "integration_runs": 4,
-      "effort_hours": 0.03333333333333333,
-      "labour_usd": 2.0
-    }
-  }
-}
+const data={"bundles":{"default":{"A":[{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.08,"estimated_ms":6800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"offline"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":1700.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.08,"estimated_ms":6800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"B":[{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"C":[{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005]],"accepted":true,"estimated_cost":0.045,"estimated_ms":3200.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.105,"estimated_ms":7100.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}]},"half-price":{"A":[{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.04,"estimated_ms":6800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"offline"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.01,"estimated_ms":1700.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":6800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"B":[{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.03,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.03,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.06,"estimated_ms":7800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.015]],"accepted":true,"estimated_cost":0.035,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.03,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.06,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"C":[{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["draft","Small",0.0025]],"accepted":true,"estimated_cost":0.0225,"estimated_ms":3200.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.03,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["draft","Small",0.0025],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.0525,"estimated_ms":7100.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.015]],"accepted":true,"estimated_cost":0.035,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.03,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.06,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}]},"medium-half-price":{"A":[{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.04,"estimated_ms":6800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"offline"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.01,"estimated_ms":1700.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.02,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.01],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":6800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"B":[{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.05,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.05,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.1,"estimated_ms":7800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.05,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.1,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"C":[{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005]],"accepted":true,"estimated_cost":0.045,"estimated_ms":3200.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.05,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.095,"estimated_ms":7100.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.01]],"accepted":true,"estimated_cost":0.05,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.01],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.1,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}]},"small-half-price":{"A":[{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.08,"estimated_ms":6800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"offline"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.02,"estimated_ms":1700.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"A","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.04,"estimated_ms":3400.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"A","version":"2.0","events":[["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Medium",0.02],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.08,"estimated_ms":6800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"B":[{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"B","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"B","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"C":[{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.0025]],"accepted":true,"estimated_cost":0.0425,"estimated_ms":3200.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.0025],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.1025,"estimated_ms":7100.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}]}},"plans":{"A":{"prompt":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["draft","Medium"],["plan","Medium"]],"retired_pairs":[],"component_runs":200,"routing_replay_tasks":[],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":1.7333333333333334,"labour_usd":104.0,"coverage_gaps":[],"recommendation":"Run checks"},"upgrade":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium"],["draft","Medium"],["plan","Medium"]],"retired_pairs":[],"component_runs":300,"routing_replay_tasks":[],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":2.566666666666667,"labour_usd":154.0,"coverage_gaps":[],"recommendation":"Run checks"},"new":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"policy":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"fallback":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Reserve"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"dependency":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":["check","release"],"integration_runs":4,"effort_hours":0.03333333333333333,"labour_usd":2.0,"coverage_gaps":[],"recommendation":"Run checks"},"initial":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium"],["draft","Medium"],["plan","Medium"]],"retired_pairs":[],"component_runs":300,"routing_replay_tasks":[],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":2.566666666666667,"labour_usd":154.0,"coverage_gaps":[],"recommendation":"Run checks"},"retire":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"replace":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium v2"],["draft","Medium v2"],["plan","Medium v2"]],"retired_pairs":[["check","Medium"],["draft","Medium"],["plan","Medium"]],"component_runs":300,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":2.591666666666667,"labour_usd":155.5,"coverage_gaps":[],"recommendation":"Run checks"},"A":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"B":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["plan","Medium"]],"retired_pairs":[["plan","Capable"]],"component_runs":100,"routing_replay_tasks":[],"workflow_review_tasks":["plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":0.9,"labour_usd":54.0,"coverage_gaps":[],"recommendation":"Run checks"},"C":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["plan","Medium"]],"retired_pairs":[["draft","Small"],["plan","Capable"]],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":0.925,"labour_usd":55.5,"coverage_gaps":[],"recommendation":"Run checks"}},"B":{"prompt":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["draft","Medium"],["plan","Capable"]],"retired_pairs":[],"component_runs":200,"routing_replay_tasks":[],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":1.7333333333333334,"labour_usd":104.0,"coverage_gaps":[],"recommendation":"Run checks"},"upgrade":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium"],["draft","Medium"]],"retired_pairs":[],"component_runs":200,"routing_replay_tasks":[],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":6,"effort_hours":1.7166666666666666,"labour_usd":103.0,"coverage_gaps":[],"recommendation":"Run checks"},"new":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"policy":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"fallback":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Reserve"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"dependency":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":["check","release"],"integration_runs":4,"effort_hours":0.03333333333333333,"labour_usd":2.0,"coverage_gaps":[],"recommendation":"Run checks"},"initial":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium"],["draft","Medium"],["plan","Capable"]],"retired_pairs":[],"component_runs":300,"routing_replay_tasks":[],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":2.566666666666667,"labour_usd":154.0,"coverage_gaps":[],"recommendation":"Run checks"},"retire":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"replace":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["check","Medium v2"],["draft","Medium v2"]],"retired_pairs":[["check","Medium"],["draft","Medium"]],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":1.7416666666666667,"labour_usd":104.5,"coverage_gaps":[],"recommendation":"Run checks"},"A":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[["plan","Capable"]],"retired_pairs":[["plan","Medium"]],"component_runs":100,"routing_replay_tasks":[],"workflow_review_tasks":["plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":8,"effort_hours":0.9,"labour_usd":54.0,"coverage_gaps":[],"recommendation":"Run checks"},"B":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"C":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[["draft","Small"]],"component_runs":0,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.075,"labour_usd":4.5,"coverage_gaps":[],"recommendation":"Run checks"}},"C":{"prompt":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Medium"],["draft","Small"],["plan","Capable"]],"retired_pairs":[],"component_runs":300,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":2.591666666666667,"labour_usd":155.5,"coverage_gaps":[],"recommendation":"Run checks"},"upgrade":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium"],["draft","Medium"]],"retired_pairs":[],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":1.7416666666666667,"labour_usd":104.5,"coverage_gaps":[],"recommendation":"Run checks"},"new":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"policy":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.075,"labour_usd":4.5,"coverage_gaps":[],"recommendation":"Run checks"},"fallback":{"supported_pairs":5,"assignment_upper_bound":3,"retest_pairs":[["draft","Reserve"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"dependency":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":["check","release"],"integration_runs":4,"effort_hours":0.03333333333333333,"labour_usd":2.0,"coverage_gaps":[],"recommendation":"Run checks"},"initial":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium"],["draft","Medium"],["draft","Small"],["plan","Capable"]],"retired_pairs":[],"component_runs":400,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":3.425,"labour_usd":205.5,"coverage_gaps":[],"recommendation":"Run checks"},"retire":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[["draft","Small"]],"component_runs":0,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.075,"labour_usd":4.5,"coverage_gaps":[],"recommendation":"Run checks"},"replace":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium v2"],["draft","Medium v2"]],"retired_pairs":[["check","Medium"],["draft","Medium"]],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":1.7416666666666667,"labour_usd":104.5,"coverage_gaps":[],"recommendation":"Run checks"},"A":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"],["plan","Capable"]],"retired_pairs":[["plan","Medium"]],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":1.7583333333333333,"labour_usd":105.5,"coverage_gaps":[],"recommendation":"Run checks"},"B":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"C":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"}}},"replays":[{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005]],"accepted":true,"estimated_cost":0.045,"estimated_ms":3200.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"summary"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"variance"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Small",0.005],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.105,"estimated_ms":7100.0,"replans":1,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"hidden"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Reserve",0.03]],"accepted":true,"estimated_cost":0.07,"estimated_ms":5800.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000,"groups":[25000,-5000]},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000. Older cohorts contributed +$25,000 and others −$5,000. Cause remains unproven.","case":"offline"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"exhausted"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","Unreconciled data",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"Unreconciled data","case":"missing"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"no-planner"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0.04,"estimated_ms":2200.0,"replans":0,"reason":"No qualified model","case":"no-drafter"},{"policy":"C","version":"2.0","events":[["Hold","No qualified model",0]],"accepted":false,"estimated_cost":0,"estimated_ms":0,"replans":0,"reason":"No qualified model","case":"budget"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["draft","Medium",0.02]],"accepted":true,"estimated_cost":0.06,"estimated_ms":3900.0,"replans":0,"facts":{"arrears":[3.2,2.8],"loss":20000},"answer":"Arrears fell from 3.2% to 2.8%. Losses rose by $20,000.","case":"quality"},{"policy":"C","version":"2.0","events":[["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["plan","Capable",0.04],["Tool","Reconcile cohort movements",0],["draft","Medium",0.02],["Check","Draft lacks cohort attribution",0],["Hold","Draft lacks cohort attribution",0]],"accepted":false,"estimated_cost":0.12,"estimated_ms":7800.0,"replans":1,"reason":"Draft lacks cohort attribution","case":"incomplete"}],"releases":{"prompt":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Medium"],["draft","Small"],["plan","Capable"]],"retired_pairs":[],"component_runs":300,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":2.591666666666667,"labour_usd":155.5,"coverage_gaps":[],"recommendation":"Run checks"},"upgrade":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium"],["draft","Medium"]],"retired_pairs":[],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":1.7416666666666667,"labour_usd":104.5,"coverage_gaps":[],"recommendation":"Run checks"},"new":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"},"policy":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.075,"labour_usd":4.5,"coverage_gaps":[],"recommendation":"Run checks"},"fallback":{"supported_pairs":5,"assignment_upper_bound":3,"retest_pairs":[["draft","Reserve"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"dependency":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":["check","release"],"integration_runs":4,"effort_hours":0.03333333333333333,"labour_usd":2.0,"coverage_gaps":[],"recommendation":"Run checks"},"initial":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium"],["draft","Medium"],["draft","Small"],["plan","Capable"]],"retired_pairs":[],"component_runs":400,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":3.425,"labour_usd":205.5,"coverage_gaps":[],"recommendation":"Run checks"},"retire":{"supported_pairs":3,"assignment_upper_bound":1,"retest_pairs":[],"retired_pairs":[["draft","Small"]],"component_runs":0,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.075,"labour_usd":4.5,"coverage_gaps":[],"recommendation":"Run checks"},"replace":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["check","Medium v2"],["draft","Medium v2"]],"retired_pairs":[["check","Medium"],["draft","Medium"]],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["check","draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":1.7416666666666667,"labour_usd":104.5,"coverage_gaps":[],"recommendation":"Run checks"},"A":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"],["plan","Capable"]],"retired_pairs":[["plan","Medium"]],"component_runs":200,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft","plan"],"workflow_scope":["plan","draft","check","release"],"integration_runs":11,"effort_hours":1.7583333333333333,"labour_usd":105.5,"coverage_gaps":[],"recommendation":"Run checks"},"B":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[["draft","Small"]],"retired_pairs":[],"component_runs":100,"routing_replay_tasks":["draft"],"workflow_review_tasks":["draft"],"workflow_scope":["draft","check","release"],"integration_runs":9,"effort_hours":0.9083333333333333,"labour_usd":54.5,"coverage_gaps":[],"recommendation":"Run checks"},"C":{"supported_pairs":4,"assignment_upper_bound":2,"retest_pairs":[],"retired_pairs":[],"component_runs":0,"routing_replay_tasks":[],"workflow_review_tasks":[],"workflow_scope":[],"integration_runs":0,"effort_hours":0.0,"labour_usd":0.0,"coverage_gaps":[],"recommendation":"No map change"}}}
 ;
 const $=id=>document.getElementById(id), money=(n,d=0)=>n==null?'—':n.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d}),fmt=n=>n==null?'None':n.toLocaleString('en-US');
 const options=(id,keys,labels)=>$(id).innerHTML=keys.map((k,i)=>'<option value="'+k+'">'+(labels?.[i]||k)+'</option>').join('');
 const labels=['Medium throughout','Fixed specialists','Selective routing'];
-options('preset',Object.keys(presets),['Conversational · baseline','Analyst assisted','Triple volume','Half-price models','Three releases','Automated tests','More missed cases','Consistency below target','Extra reviews']);
+presets['Medium half-price']={medium:2.5,mediumOutput:10};
+presets['Small half-price']={small:.625,smallOutput:2.5};
+options('preset',Object.keys(presets),['Conversational · baseline','Analyst assisted','Triple volume','Half-price models','Three releases','Automated tests','More missed cases','Consistency below target','Extra reviews','Medium half-price','Small half-price']);
 const groups=[
 ['core',{volume:'Requests / month',routine:'Routine share %',releases:'Releases / month',months:'Months'}],
 ['Demand and price',{pairs:'Cycles / request',input:'Input tokens / call',output:'Output tokens / call',small:'Small $ / 1M in',medium:'Medium $ / 1M in',capable:'Capable $ / 1M in',reserve:'Reserve $ / 1M in',price:'Price index %',growth:'Annual growth %',decline:'Annual price fall %'}],
+['Output prices',{smallOutput:'Small $ / 1M out',mediumOutput:'Medium $ / 1M out',capableOutput:'Capable $ / 1M out',reserveOutput:'Reserve $ / 1M out'}],
 ['Effort and exceptions',{miss:'Complex missed %',retry:'Retry %',fallback:'Reserve % of complex',review:'Review %',reviewCost:'$ / review',failed:'Unaccepted %',extraReview:'C extra review (pp)',route:'C routing $ / cycle',hourly:'$ / engineer hour',buildHours:'C setup hours',upkeep:'C extra $ / month',retest:'C extra $ / release',automation:'Test cost cut %'}],
 ['Eligibility assumptions',{aScore:'A consistency %',bScore:'B consistency %',consistency:'C consistency %',floor:'Minimum score %',maxSeconds:'Max mean seconds'}]];
 for(const [g,ls] of groups){let html=Object.entries(ls).map(([k,l])=>'<label>'+l+'<input type="number" step="any" min="0" id="'+k+'"></label>').join('');
@@ -422,16 +135,46 @@ function graph(r){
 function metric(label,value,cls=''){return '<div><small>'+label+'</small><b class="'+cls+'">'+value+'</b></div>'}
 function render(){
  let x=Object.fromEntries(Object.keys(base).map(k=>[k,$(k).valueAsNumber])),r;
- try{r=simulate(x)}catch(e){$('results').textContent=e.message;return}
+ try{r=simulate(x)}catch(e){$('results').textContent=e.message;sync(null,'Hold');return}
+ sync(x,r.winner);
  const [a,b,c]=r.rows,delta=b.first.monthly-c.first.monthly;
  $('results').innerHTML='<div class="panel"><div class="line"><strong>C compared with B</strong><small>Includes '+money(c.setup)+' setup</small></div><div class="metrics">'+metric('Month 1 operating saving',money(delta),delta>=0?'pos':'neg')+metric('First payback',r.payback?'Month '+r.payback:'None')+metric(x.months+'-month net',money(r.net),r.net>=0?'pos':'neg')+'</div>'+graph(r)+'<p class="note">Monthly operating break-even · '+(r.threshold==null?'No unit saving':fmt(r.threshold)+' requests at starting prices')+'</p>'+(!c.eligible||!b.eligible?'<b class="neg">Cost illustration only. At least one policy fails a gate.</b>':'')+'</div><h3>Lowest eligible total · '+r.winner+'</h3>'+r.rows.map((p,i)=>'<div class="row"><span><b>'+p.id+' &nbsp; '+labels[i]+'</b><small class="'+(p.eligible?'':'neg')+'">'+(p.eligible?'Eligible':'Excluded')+' · '+p.score+'% · '+p.seconds.toFixed(2)+' s</small></span><span>'+money(p.first.monthly,2)+' / mo<small>'+money(p.perAccepted,5)+' per accepted answer</small></span></div>').join('')+'<p class="note">First month operating costs. Unit costs include setup over the full horizon. Acceptance assumption for each policy is '+(100-x.failed)+'%.</p>';
 }
-document.querySelectorAll('input').forEach(e=>e.oninput=render);$('preset').onchange=reset;$('reset').onclick=reset;reset();
-options('req',data.replays.map(r=>r.case),['Routine portfolio summary','Explain a variance','Hidden complexity','Primary unavailable','Reserve unavailable too','Missing cohort data']);
-function trace(){let r=data.replays[$('req').selectedIndex];$('trace').innerHTML='<div class="panel">'+r.events.map(([k,m,v])=>'<div class="step"><b>'+k+'</b>'+m+(v?' · '+money(v,3):'')+'</div>').join('')+'<strong>'+money(r.events.reduce((n,e)=>n+e[2],0),3)+' in model calls</strong><p>'+(r.answer||'No answer released. Send to a reviewer.')+'</p></div><p class="note">Python replay · Synthetic extracts and scripted decisions. Model charges only, before operational overhead.</p>'}
-$('req').onchange=trace;trace();
-options('change',Object.keys(data.releases),['Shared prompt changed','Medium upgraded','Add Small','Ranking rule changed','Add a reserve','Downstream dependency']);
-function impact(){let r=data.releases[$('change').value];$('impact').innerHTML='<div class="panel"><div class="metrics">'+metric('Component checks',r.component_runs)+metric('Other checks',r.integration_runs)+metric('Labour',money(r.labour_usd,2))+'</div><b>Pairs to requalify</b><p>'+(r.retest_pairs.map(x=>x.join(' / ')).join(' · ')||'No changed pairs. Replay affected workflows.')+'</p><b>Review through release</b><div class="step">'+r.workflow_scope.join(' → ')+'</div></div>'}
-$('change').onchange=impact;impact();
+
+let active='C', prior='C', recommendation='C', bundle='default';
+const sets={'default':{},'half-price':presets.Cheaper,'medium-half-price':presets['Medium half-price'],'small-half-price':presets['Small half-price']};
+const requestKeys=data.replays.map(r=>r.case);
+options('req',requestKeys,['Routine summary','Group breakdown','Missed detail','Primary offline','Reserve also offline','Missing group','Planning unavailable','Drafting unavailable','Budget exceeded','Higher quality floor','Incomplete after replan']);
+options('change',['compare','prompt','upgrade','new','policy','fallback','dependency','initial','retire','replace'],['Compare with previous trial','Shared prompt changed','Medium upgraded','Add Small','Ranking rule changed','Add a reserve','Downstream dependency','Initial qualification','Retire Small','Replace Medium']);
+function sync(x,winner){
+  recommendation=winner;
+  bundle=x&&Object.keys(sets).find(k=>Object.keys(base).every(f=>x[f]===({...base,...sets[k]})[f]));
+  if(x && Object.values(presets).some(p=>Object.keys(base).every(f=>x[f]===({...base,...p})[f])))bundle=bundle||'default';
+  $('apply').disabled=!bundle||winner==='Hold'||winner===active;
+  $('active').textContent=active+' · '+labels['ABC'.indexOf(active)];
+  $('status').textContent=!bundle?'Custom inputs. Run python3 -m examples.portfolio.run --inputs settings.json --export report.json for matching traces and checks.':
+    'Recommendation · '+winner+'   /   Previous trial · '+prior+'   /   Settings only affect this local example.';
+  trace(); impact();
+}
+function trace(){
+  if(!bundle){$('trace').textContent='No matching Python replay. Run the custom configuration locally.';return}
+  const r=data.bundles[bundle][active][$('req').selectedIndex];
+  $('trace').innerHTML='<div class="panel">'+r.events.map(([k,m,v])=>'<div class="step"><b>'+k+'</b>'+m+(v?' · '+money(v,4):'')+'</div>').join('')+
+    '<strong>'+money(r.estimated_cost,4)+' in model calls</strong><p>'+(r.answer||'Hold for review')+'</p></div><p class="note">Python replay · Synthetic evidence · Model charges only</p>';
+}
+function impact(){
+  if(!bundle){$('impact').textContent='Run the custom configuration locally for a release comparison.';return}
+  const change=$('change').value;
+  const r=data.plans[active][change==='compare'?prior:change];
+  const pairs=items=>items.map(pair=>pair.join(' / ')).join(', ')||'None';
+  $('impact').innerHTML='<div class="panel"><div class="metrics">'+metric('Component checks',r.component_runs)+metric('Other checks',r.integration_runs)+metric('Labour',money(r.labour_usd,2))+'</div>'+
+   '<p>Requalify · '+pairs(r.retest_pairs)+'</p><p>Retire · '+pairs(r.retired_pairs)+'</p><b>'+r.recommendation+'</b><p>'+r.workflow_scope.join(' → ')+'</p></div>';
+}
+$('apply').onclick=()=>{prior=active;active=recommendation;$('change').value='compare';render()};
+$('req').onchange=trace;$('change').onchange=impact;
+document.querySelectorAll('input').forEach(e=>e.oninput=render);
+$('preset').onchange=reset;
+$('reset').onclick=()=>{active=prior='C';$('preset').selectedIndex=0;$('change').selectedIndex=0;$('req').selectedIndex=0;reset()};
+reset();
 let tabs=[...document.querySelectorAll('nav button')];tabs.forEach((btn,i)=>btn.onclick=()=>{tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)});tabs[0].click()
 </script></html>

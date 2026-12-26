@@ -46,7 +46,7 @@ export const decisions: Record<string, Decision> = {
       ["Renewal records", "Outflows at maturity", "Compare with prior cycles", "Test the rate explanation", "A pattern around renewal dates warrants investigation. It cannot establish why customers left."],
       ["Payment calendar", "One large outflow", "Scheduled tax payment", "Reconcile the remainder", "Remove the verified contribution and check how much of the original decline is still unexplained."]
     ],
-    related: '/projects/selective-routing-algorithm',
+    related: '/frameworks/routing-assessment-framework',
     connection: "Try assigning a second model to the review. Check what fresh evidence it can use before counting its answer as independent.",
     companion: '/lab/context-quality-score',
     application: "Compare the coverage of each source before adding another opinion.",
@@ -60,7 +60,7 @@ export const decisions: Record<string, Decision> = {
       ['Both resolved', 'Both findings recorded', 'Customer updated', 'Close one case', 'Keep the two findings together. Count one resolved customer case in the monthly report.'],
       ['New evidence', 'Customer replies', 'Earlier finding disputed', 'Reopen for review', 'Link the reply to the original findings. Check whether a new test could catch the gap next time.']
     ],
-    related: '/projects/selective-routing-algorithm',
+    related: '/frameworks/routing-assessment-framework',
     connection: 'Compare the cost of different models for reading an ambiguous message. Include cases that need another review.',
     companion: '/frameworks/appflow',
     application: 'Trace what the bank can confirm, who approves the update and how to avoid sending it twice.',
@@ -127,7 +127,7 @@ export const decisions: Record<string, Decision> = {
     ],
     related: '/frameworks/appflow',
     connection: "Separate preparation, approval and execution. Test what happens when the service cannot confirm delivery.",
-    companion: '/projects/selective-routing-algorithm',
+    companion: '/frameworks/routing-assessment-framework',
     application: "Compare model selection with permission to act. A more capable model still works within the same release limit.",
     video: 'routing'
   },
@@ -151,7 +151,7 @@ export const decisions: Record<string, Decision> = {
       ['Verified withdrawal', '$600,000 decline', '$500,000 explained', '$100,000 still open', 'A template can state both amounts. A model can summarise supporting notes if the reviewer needs more detail.'],
       ['Missing close', 'Opening balance only', 'No closing balance', 'Request the missing data', 'A missing value is different from a zero balance. Neither a percentage change nor a cause is available.']
     ],
-    companion: '/projects/selective-routing-algorithm',
+    companion: '/frameworks/routing-assessment-framework',
     application: "Try routing just the commentary step and leave the balance calculation fixed.",
     video: 'routing',
     related: '/lab/context-quality-score',
@@ -193,8 +193,8 @@ export const decisions: Record<string, Decision> = {
     companion: '/lab/context-quality-score',
     application: "Check definitions, dates and populations before delegating an explanation.",
     video: 'routing',
-    related: '/projects/selective-routing-algorithm',
-    connection: "Apply a model assignment and trace the request. Compare a missing group of accounts with an unavailable model, then check what needs retesting."
+    related: '/frameworks/routing-assessment-framework',
+    connection: "Compare one model, fixed specialists and selective routing. Change the price of a draft and see which strategy is worth testing."
   },
   'does-human-review-catch-mistakes': {
     question: "Should this insurance claim letter go out?",
@@ -203,7 +203,7 @@ export const decisions: Record<string, Decision> = {
       ["Revised letter", "Updated amount", "Old vehicle registration", "Return for correction", "Compare the vehicle identifier with the claim record before approving the letter."],
       ["Checked version", "Both fields match", "Reviewer sees supporting files", "Request approval", "This checks the accuracy of a communication. The claim decision is a separate process."]
     ],
-    companion: '/projects/selective-routing-algorithm',
+    companion: '/frameworks/routing-assessment-framework',
     application: "Change the cost of evaluation and see when a cheaper draft stops paying for the extra checks.",
     video: 'review',
     related: '/frameworks/appflow',
@@ -240,7 +240,7 @@ export const decisions: Record<string, Decision> = {
       ["Payment status", "Client asks about settlement", "Only an intake receipt", "Request status evidence", "The assistant needs the status of the individual instruction."],
       ["Trade documents", "Documents uploaded", "Examination pending", "Acknowledge upload", "A document list cannot establish that the documents meet the terms of a letter of credit."]
     ],
-    companion: '/projects/selective-routing-algorithm',
+    companion: '/frameworks/routing-assessment-framework',
     application: "Compare the cost of testing a shared model choice with testing a separate route for one task.",
     video: 'routing',
     related: '/frameworks/appflow',
@@ -252,7 +252,7 @@ export const decisions: Record<string, Decision> = {
       ["Staff effort", "Reviewer · 8 min", "Product specialist · 5 min", "13 staff minutes", "The ten-minute manual draft is only part of the baseline. Measure the manual checks too."],
       ["Customer wait", "Request arrives", "Checks and handoffs", "40 minutes elapsed", "The 13 staff minutes fall within this wait. Adding them to 40 would double count time."]
     ],
-    companion: '/projects/selective-routing-algorithm',
+    companion: '/frameworks/routing-assessment-framework',
     application: "Use the cost comparison to include recurring evaluation work in the savings estimate.",
     video: 'review',
     related: '/frameworks/knowledgeflow',

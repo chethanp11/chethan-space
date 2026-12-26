@@ -13,6 +13,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      { source: "/projects/selective-routing-algorithm", destination: "/frameworks/routing-assessment-framework", permanent: true },
+      { source: "/share/selective-routing-algorithm", destination: "/share/routing-assessment-framework", permanent: true },
       { source: "/insights/workflow-automation-readiness", destination: "/insights/workflow-reimagination-using-ai", permanent: true },
       { source: "/share/workflow-automation-readiness", destination: "/share/workflow-reimagination-using-ai", permanent: true },
       { source: "/insights/aml-analytics-needs-explainability", destination: "/insights/explaining-an-alert", permanent: true },

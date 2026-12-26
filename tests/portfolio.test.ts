@@ -7,7 +7,7 @@ test('public project links are available in both listings and details', () => {
   const projects = getCollectionMeta('projects');
   const repositories = projects.map(project => project.repository).filter(Boolean);
   assert.equal(new Set(repositories).size, repositories.length);
-  for (const name of ['agent-memory-manager', 'selective-routing-algorithm', 'context-optimizer-tool']) {
+  for (const name of ['agent-memory-manager', 'context-optimizer-tool']) {
     const project = projects.find(item => item.repository === name);
     assert.ok(project);
     const detail = getItem('projects', project.slug);
@@ -64,7 +64,7 @@ test('every article, project and implementation guide has a cover and an inline 
 
 test('illustrative figures reconcile to the worked examples', () => {
   assert.equal(visuals['when-is-a-fix-verified'].values?.reduce((a, b) => a + b), 120);
-  assert.deepEqual(visuals['selective-routing-algorithm'].values, [100, 200, 400]);
+  assert.deepEqual(visuals['routing-assessment-framework'].values, [100, 200, 400]);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
@@ -130,7 +130,7 @@ test('published writing and chart labels use dollars for monetary examples', () 
   for (const item of content) {
     assert.doesNotMatch(JSON.stringify([item, visuals[item.slug]]), /₹|\b(?:INR|rupees?)\b|\bRs\.?\s*\d/i, item.slug);
   }
-  assert.ok(getItem('projects', 'selective-routing-algorithm')?.body.includes('$0.00504'));
+  assert.ok(getItem('frameworks', 'routing-assessment-framework')?.body.includes('$0.00504'));
 });
 
 import { compareRoutes } from '../lib/routing-example.ts';
@@ -148,7 +148,7 @@ test('the coding simulator reproduces the public example and keeps ties fixed', 
 });
 
 test('routing starts with a diagram and keeps the code optional', () => {
-  const body = getItem('projects', 'selective-routing-algorithm')!.body;
+  const body = getItem('frameworks', 'routing-assessment-framework')!.body;
   const steps = ['heroView', 'design', 'runtime', 'decisionJson', 'evaluation', 'python'];
   let previous = -1;
   for (const step of steps) {
@@ -157,7 +157,7 @@ test('routing starts with a diagram and keeps the code optional', () => {
     previous = offset;
   }
   for (const id of ['compare', 'trial', 'runView', 'evalView']) assert.ok(body.includes('id="' + id + '"'));
-  assert.ok(visuals['selective-routing-algorithm'].coverSrc);
+  assert.ok(visuals['routing-assessment-framework'].coverSrc);
   assert.match(body, /<details[^>]*>\s*<summary>Show the commands[^]*?```python[^]*?<\/details>/);
 });
 
@@ -221,7 +221,10 @@ test('each perspective has its own decision and a real tool or framework', () =>
     assert.ok(targets.includes(decision.related));
     assert.ok(targets.includes(decision.companion));
     const resources = [decision.related,decision.companion];
-    assert.equal(resources.filter(path => path.startsWith('/projects/')).length,1);
+    assert.notEqual(decision.related, decision.companion);
+    const framework = '/frameworks/routing-assessment-framework';
+    if (resources.includes(framework)) assert.ok(resources.every(path => !path.startsWith('/projects/')));
+    else assert.equal(resources.filter(path => path.startsWith('/projects/')).length, 1);
     assert.ok(decision.application.trim());
     const video = videos[decision.video];
     assert.ok(video);
@@ -290,11 +293,11 @@ test('AI Transformation retains the four case study URLs in the numbered series'
 
 test('routing pages keep the simulator and three video chapters connected', () => {
   const article = getItem('insights', 'when-is-a-second-model-worth-it')!;
-  const tool = getItem('projects', 'selective-routing-algorithm')!;
+  const tool = getItem('frameworks', 'routing-assessment-framework')!;
   assert.equal(article.body.split('<PortfolioLab />').length, 2);
   for (const id of ['calculator', 'simulator']) assert.ok(article.body.includes('id="' + id + '"'));
   assert.ok(tool.body.includes('/insights/' + article.slug + '#calculator'));
-  assert.ok(article.body.includes('/projects/' + tool.slug + '#design'));
+  assert.ok(article.body.includes('/frameworks/' + tool.slug + '#design'));
   for (const page of [tool, article]) {
     for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
       assert.equal(page.body.split('<Video topic="' + topic + '" />').length, 2);
@@ -303,21 +306,24 @@ test('routing pages keep the simulator and three video chapters connected', () =
 
 test('the architecture comparison leads to the workbench and the request example leads to runnable code', () => {
   const article = getItem('insights', 'when-is-a-second-model-worth-it')!.body;
-  const guide = getItem('projects', 'selective-routing-algorithm')!.body;
+  const guide = getItem('frameworks', 'routing-assessment-framework')!.body;
   const toolCard = article.match(/<aside id="selective-routing"[^]*?<\/aside>/)?.[0];
   const codeCard = guide.match(/<aside className="github-invite"[^]*?<\/aside>/)?.[0];
   assert.ok(toolCard && codeCard);
   assert.ok(article.indexOf('id="architectureView"') < article.indexOf(toolCard));
   assert.ok(article.indexOf(toolCard) < article.indexOf('id="workflows"'));
-  assert.ok(toolCard.includes('href="/projects/selective-routing-algorithm"'));
+  assert.ok(toolCard.includes('href="/frameworks/routing-assessment-framework"'));
   assert.ok(article.includes('href="#selective-routing"'));
-  assert.ok(article.includes('/projects/selective-routing-algorithm#combinations'));
+  assert.ok(article.includes('/frameworks/routing-assessment-framework#combinations'));
   assert.ok(guide.includes('id="combinations"'));
   assert.ok(guide.indexOf('id="heroView"') < guide.indexOf(codeCard));
   assert.ok(guide.indexOf(codeCard) < guide.indexOf('id="design"'));
-  const repo = 'https://github.com/chethanp11/selective-routing-algorithm';
-  for (const path of ['', '/blob/main/routing_plan.py', '/blob/main/router.py', '/blob/main/docs/INTEGRATION.md']) {
+  const repo = 'https://github.com/chethanp11/routing-assessment-framework';
+  for (const path of ['', '/blob/main/docs/PILOT.md']) {
     assert.ok(codeCard.includes('href="' + repo + path + '"'));
   }
-  assert.ok(codeCard.includes('python3 -m demo.build'));
+  assert.ok(codeCard.includes('python3 -m examples.portfolio.pilot'));
+  assert.ok(guide.includes(repo + '/blob/main/docs/INTEGRATION.md'));
+  assert.ok(article.includes(repo + '/blob/main/docs/PILOT.md'));
+  assert.ok(guide.includes('id="assessmentResult"'));
 });

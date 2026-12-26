@@ -1,4 +1,4 @@
-// Same scenarios and synthetic prices as selective-routing-algorithm/demo/build.py.
+// Same scenarios and synthetic prices as routing-assessment-framework/demo/build.py.
 // Integer millionths of a dollar keep the route comparison exact before display.
 export const volumes = [10000, 25000, 50000, 100000, 250000, 500000, 1000000];
 export const shares = [10, 25, 50, 75, 90, 95, 99];
