@@ -1,6 +1,7 @@
 // The diagrams use only the public examples in their respective articles.
 type Step = [label: string, detail: string];
 export type Visual = {
+  coverSrc?: string;
   ink: 'blue' | 'teal' | 'plum' | 'rust';
   symbol: 'calendar' | 'documents' | 'clock' | 'decision' | 'columns' | 'memory' | 'routing' | 'context' | 'review' | 'message' | 'people';
   heading: string;
@@ -114,6 +115,7 @@ export const visuals: Record<string, Visual> = {
     takeaway: "All 100 letters received a decision. Review caught 60% of the planted errors."
   },
   'when-is-a-second-model-worth-it': {
+    coverSrc: '/images/economics-01/routes.webp',
     ink: 'blue', symbol: 'routing', layout: 'bars', heading: 'Operating cost at 100,000 requests a month',
     rows: [['One medium model', 'Below the assumed consistency target.'], ['Fixed specialists', 'One capable planner and one medium drafter.'], ['Selective routing', 'Only the drafter can switch models.']],
     currency: 'USD', values: [6342, 8542, 8142],

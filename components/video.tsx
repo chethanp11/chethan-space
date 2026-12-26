@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from './icons';
 import { videos, type VideoKey } from '@/lib/videos';
@@ -31,6 +32,7 @@ function Poster({ topic }: { topic: VideoKey }) {
 export function Video({ topic, listing = false }: { topic: VideoKey; listing?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const video = videos[topic];
+  const poster = 'poster' in video ? video.poster : undefined;
   return (
     <div className={`not-prose film film-${topic.startsWith('routing') ? 'routing' : topic} ${listing ? '' : 'inline-film'}`}>
       <div className="player">
@@ -39,9 +41,12 @@ export function Video({ topic, listing = false }: { topic: VideoKey; listing?: b
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin" />
         ) : (
-          <button type="button" aria-label={`Play ${video.title} (${video.duration})`} onClick={() => setPlaying(true)}>
-            <Poster topic={topic} />
-            <span>{video.topic}</span>
+          <button type="button" className={poster ? 'video-poster' : undefined} aria-label={`Play ${video.title} (${video.duration})`} onClick={() => setPlaying(true)}>
+            {poster ? (
+              <Image src={poster} width={960} height={540} alt="" unoptimized />
+            ) : (
+              <><Poster topic={topic} /><span>{video.topic}</span></>
+            )}
             <span className="play"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5 2v16l13-8z" /></svg></span>
             <span className="duration">{video.duration}</span>
           </button>

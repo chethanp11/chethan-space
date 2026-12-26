@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import type { Visual } from '@/lib/visuals';
 import { ProjectArt } from './project-art';
 
@@ -82,6 +83,13 @@ function Drawing({ symbol }: Pick<Visual, 'symbol'>) {
 
 export function Cover({ visual, repository }: { visual: Visual; repository?: string }) {
   if (repository) return <ProjectArt repository={repository} />;
+  if (visual.coverSrc) {
+    return (
+      <div className="cover portfolio-art" aria-hidden="true">
+        <Image src={visual.coverSrc} alt="" width={760} height={760} unoptimized />
+      </div>
+    );
+  }
   return (
     <div className={`cover palette-${visual.ink}`} aria-hidden="true">
       <svg viewBox="0 0 320 180" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round">

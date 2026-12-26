@@ -583,3 +583,25 @@ details[open] > .resource-video::after { content: '  ▴'; }
   .resource-link { grid-template-columns: 1fr; gap: 12px; }
   .resource-link :is(.art, .cover) { width: 88px; min-width: 0; }
 }
+
+/* Portfolio art scales down to the writing index without cropping the two routes. */
+.cover.portfolio-art { position: relative; overflow: hidden; background: #d0e9f5; padding: 0; }
+.cover.portfolio-art img { width: 100%; height: 100%; object-fit: contain; }
+.feature-banner .cover.portfolio-art { mask-image: none; }
+.feature-banner .portfolio-art img { position: absolute; inset: 0; }
+.reading .portfolio-art img { position: absolute; inset: 0; }
+@media (max-width: 800px) {
+  .feature-banner .cover.portfolio-art { height: clamp(158px, 44vw, 224px); }
+}
+
+/* Leave the title and byline on the artwork unobstructed. */
+.player button.video-poster { overflow: hidden; box-shadow: 0 0 0 1px #10203c14; }
+.player .video-poster img { display: block; width: 100%; height: 100%; object-fit: contain; margin: 0; }
+.player .video-poster .play {
+  top: auto; left: 57%; bottom: 5%; width: 10.5cqw; max-width: none;
+  background: #091832eb; color: white; border: 1px solid #ffffffcf;
+  box-shadow: 0 2px 8px #07152e33;
+}
+.video-poster .play svg { width: 47%; height: 47%; }
+.player .video-poster .duration { font-size: clamp(.65rem, 3.6cqw, 1rem); bottom: 5%; }
+.player .video-poster:focus-visible { outline: 3px solid #2862da; outline-offset: 4px; }
