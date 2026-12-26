@@ -1,10 +1,18 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Metadata } from 'next';
 import type { ContentItem } from './content';
 import { siteConfig } from './site.ts';
 
 export const shareImagePath = '/images/chethan-trusted-ai-v1.jpg';
+// Only the image gets a new cache key when its bytes change. Shared page URLs stay clean.
+const portrait = readFileSync(join(process.cwd(), 'public', shareImagePath));
+const imageUrl = new URL(shareImagePath, siteConfig.url);
+imageUrl.searchParams.set('rev', createHash('sha256').update(portrait).digest('hex').slice(0, 16));
+const xHandle = '@' + new URL(siteConfig.links.x).pathname.split('/')[1];
 const shareImage = {
-  url: new URL(shareImagePath, siteConfig.url).toString(),
+  url: imageUrl.href,
   width: 1200,
   height: 630,
   type: 'image/jpeg',
@@ -28,6 +36,8 @@ export function createPageMetadata(title: string, description: string, pathname:
     },
     twitter: {
       card: 'summary_large_image',
+      site: xHandle,
+      creator: xHandle,
       title,
       description,
       images: [shareImage]

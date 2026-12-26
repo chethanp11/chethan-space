@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createContentMetadata, createPageMetadata, shareImagePath } from '../lib/content-metadata.ts';
@@ -8,19 +9,30 @@ import { siteConfig } from '../lib/site.ts';
 test('Open Graph and X use the same public portrait for the homepage', () => {
   const { openGraph, twitter } = createPageMetadata(siteConfig.author, siteConfig.description, '/');
   assert.ok(twitter && 'card' in twitter && twitter.card === 'summary_large_image');
+  assert.equal(twitter.site, '@chethanp1109');
+  assert.equal(twitter.creator, twitter.site);
   assert.deepEqual(twitter.images, openGraph?.images);
   const images = openGraph?.images;
   assert.ok(Array.isArray(images) && images.length === 1);
   const [image] = images;
   assert.ok(typeof image === 'object' && 'url' in image);
-  assert.equal(image.url, new URL(shareImagePath, siteConfig.url).href);
+  const imageUrl = new URL(image.url);
+  assert.equal(imageUrl.origin, new URL(siteConfig.url).origin);
+  assert.equal(imageUrl.pathname, shareImagePath);
   assert.equal(image.type, 'image/jpeg');
   assert.equal(image.width, 1200);
   assert.equal(image.height, 630);
   assert.ok(image.alt?.includes(siteConfig.author));
   const jpg = readFileSync(`public${shareImagePath}`);
+  assert.equal(imageUrl.searchParams.get('rev'), createHash('sha256').update(jpg).digest('hex').slice(0, 16));
   assert.equal(jpg.readUInt16BE(0), 0xffd8);
   assert.ok(jpg.length < 300_000);
+});
+
+test('sharing the homepage needs no query string or redirect', () => {
+  const { alternates, openGraph } = createPageMetadata(siteConfig.author, siteConfig.description, '/');
+  assert.equal(alternates?.canonical, '/');
+  assert.equal(openGraph?.url, new URL('/', siteConfig.url).href);
 });
 
 test('individual articles retain their own share cards', () => {
