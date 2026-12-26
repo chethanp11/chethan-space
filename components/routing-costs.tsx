@@ -44,7 +44,7 @@ export function RoutingCosts() {
           {net === 0 ? 'Both options cost the same.' : `The pair ${net > 0 ? 'saves' : 'adds'} ${usd.format(Math.abs(net))} per month.`}
         </p>
       </div>
-      <small>Estimated coding costs only. These are the simulator’s fictional prices, with 1,000 input and 200 output tokens per call.</small>
+      <small>Estimated coding costs only. These are the simulator’s example prices, with 1,000 input and 200 output tokens per call.</small>
     </section>
   );
 }

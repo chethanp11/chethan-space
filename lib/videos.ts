@@ -1,13 +1,13 @@
 export const videos = {
   routingEconomics: {
     poster: '/images/economics-01/economics.webp',
-    id: 'PkHlRWbKfAc', duration: '2:05', topic: 'Routing economics',
+    id: 'pPp-ubfTNmI', duration: '3:07', topic: 'Routing economics',
     title: 'When Does Model Routing Become Economically Justified?',
     article: 'when-is-a-second-model-worth-it'
   },
   routingPlanner: {
     poster: '/images/economics-01/planner.webp',
-    id: 'HVwal_nJEIg', duration: '2:09', topic: 'Routing by task complexity',
+    id: 'QmAGK52ahIE', duration: '3:07', topic: 'Routing by task complexity',
     title: 'How Does Model Routing Adapt as Tasks Get Harder?',
     article: 'when-is-a-second-model-worth-it'
   },

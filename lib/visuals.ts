@@ -119,7 +119,7 @@ export const visuals: Record<string, Visual> = {
     ink: 'blue', symbol: 'routing', layout: 'bars', heading: 'Operating cost at 100,000 requests a month',
     rows: [['One medium model', 'Below the assumed consistency target.'], ['Fixed specialists', 'One capable planner and one medium drafter.'], ['Selective routing', 'Only the drafter can switch models.']],
     currency: 'USD', values: [6342, 8542, 8142],
-    takeaway: 'Fictional monthly amounts before setup. Routing saves $400 a month over fixed specialists. The initial build costs $4,800.'
+    takeaway: 'Monthly costs before setup. Routing saves $400 a month over fixed specialists. The initial build costs $4,800.'
   },
   'testing-an-agent-with-missing-data': {
     ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: "The missing week",

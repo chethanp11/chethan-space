@@ -1,6 +1,6 @@
 ---
 title: When Does Model Routing Become Economically Justified?
-summary: When does routing cost more than using one model? Try a fictional card portfolio and see how retries, testing and human review change the answer.
+summary: When does routing cost more than using one model? Try the card portfolio example and see how retries, testing and human review change the answer.
 date: '2026-12-25'
 tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
 category: AI Economics
@@ -9,7 +9,7 @@ economicsPart: 1
 
 I started looking at model routing because of token costs. Then I had a question about the next release. If I change a prompt on Friday, how much of the application will we need to evaluate again?
 
-Take a fictional card portfolio. A smaller model could save $1,200 a month on routine drafts. After the extra engineering and evaluation work, the monthly saving comes down to $400. If just **two more answers in every thousand** need a $2 human review, even that saving disappears.
+Consider a card portfolio. A smaller model could save $1,200 a month on routine drafts. After the extra engineering and evaluation work, the monthly saving comes down to $400. If just **two more answers in every thousand** need a $2 human review, even that saving disappears.
 
 I’d give the application a way to change models. I’d leave most assignments fixed until I could explain who would test a new route, how often we’d use it and when we’d recover the investment.
 
@@ -72,6 +72,8 @@ At the starting mix, 60,397 monthly requests cover the extra recurring cost. Rec
 
 Try the extra review scenario. Just 200 more reviews a month absorb $400. That’s why I’d measure corrections during a pilot, even if the model invoice looks encouraging.
 
+What if the team releases changes three times a month instead of once? [At 01:58](https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s), I change just that assumption in the simulator. The $400 monthly saving becomes $200 in extra cost.
+
 <Video topic="routingEconomics" />
 
 ## When should the router switch models?
@@ -84,7 +86,9 @@ In this simulation, the routine summary costs $0.045 in model calls. Recognising
 
 An unavailable model calls for an approved fallback. Missing evidence calls for a pause. If a group of accounts is missing, I’d hold the answer for review.
 
-Watch what happens at [00:56](https://www.youtube.com/watch?v=HVwal_nJEIg&t=56s) when the first draft passes the arithmetic check but misses the question.
+[At 01:22](https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s), the first draft gives a correct total but misses the breakdown by account group. [At 01:57](https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s), the routing rules assign the explanation to a different model.
+
+I’d start with a planner that has the right skills, tools and approved rules. [At 02:18](https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s), I explain when sharing those rules across applications might justify a dedicated routing service.
 
 <Video topic="routingPlanner" />
 

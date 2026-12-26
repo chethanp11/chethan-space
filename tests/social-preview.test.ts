@@ -61,7 +61,12 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
   const { videos } = await import('../lib/videos.ts');
   assert.equal(videos.routingEconomics.title, item.title);
   assert.equal(videos.routingPlanner.title, 'How Does Model Routing Adapt as Tasks Get Harder?');
-  assert.equal(videos.routingPlanner.id, 'HVwal_nJEIg');
+  assert.equal(videos.routingEconomics.id, 'pPp-ubfTNmI');
+  assert.equal(videos.routingPlanner.id, 'QmAGK52ahIE');
+  for (const video of [videos.routingEconomics, videos.routingPlanner]) {
+    assert.equal(video.duration, '3:07');
+    assert.ok(item.body.includes('https://www.youtube.com/watch?v=' + video.id + '&t='));
+  }
   assert.equal(videos.routingPlanner.article, item.slug);
   const posters = Object.values(videos).filter(v => v.article === item.slug).map(v => {
     assert.ok('poster' in v);

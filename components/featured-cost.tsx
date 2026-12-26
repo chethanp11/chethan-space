@@ -28,7 +28,7 @@ export function FeaturedCost({ costs }: { costs: number[] }) {
         )}
         <p>With routing <strong>{usd.format(Math.abs(difference))} {difference > 0 ? 'more' : 'less'} per month</strong></p>
       </div>
-      <small>Fictional portfolio · 100,000 requests a month · Excludes $4,800 setup</small>
+      <small>Example · 100,000 requests a month · Excludes $4,800 setup</small>
     </div>
   );
 }

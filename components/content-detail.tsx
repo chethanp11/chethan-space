@@ -43,7 +43,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
               <p className="preview-note"><strong>You’re reading a preview.</strong> {item.status}.</p>
             )}
             <div className="byline">
-              {item.slug !== 'selective-routing-algorithm' && <span>Illustrative case · Fictional data</span>}
+              {item.slug !== 'selective-routing-algorithm' && <span>Example</span>}
               {topic && <a className="more" href="#resources">Tool, framework &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}

@@ -274,7 +274,7 @@ export const decisions: Record<string, Decision> = {
   'knowledge-systems-for-ai-workflows': {
     question: "Which renewal reminder applies?",
     options: [
-      ["2025 edition", "Policy issued in 2025", "30-day lead time", "Reminder already due", "With 21 days left, the fictional 30-day reminder date passed nine days ago."],
+      ["2025 edition", "Policy issued in 2025", "30-day lead time", "Reminder already due", "With 21 days left, the 30-day reminder date passed nine days ago."],
       ["2026 edition", "Policy issued in 2026", "14-day lead time", "Due in seven days", "The 14-day reminder date is still ahead."],
       ["Conflict", "Same issue year", "14 or 30 days", "Ask the owner", "Search ranking cannot settle a conflict between equally authoritative terms."]
     ],

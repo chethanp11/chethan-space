@@ -37,9 +37,11 @@ export function PracticalLink({ slug }: { slug: string }) {
         );
       })}
       {clip.article === slug ? (
-        <a className="resource-video" href="#article-video">
-          <span>Video · {clip.duration}</span>Return to “{clip.title}” ↑
-        </a>
+        Object.entries(videos).filter(([, entry]) => entry.article === slug).map(([key, entry]) => (
+          <a key={key} className="resource-video" href={key === video ? '#article-video' : '#article-video-' + key}>
+            <span>Video · {entry.duration}</span>Return to “{entry.title}” ↑
+          </a>
+        ))
       ) : (
         <details>
           <summary className="resource-video"><span>Related video · {clip.duration}</span>Watch “{clip.title}”</summary>
