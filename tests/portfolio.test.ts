@@ -149,10 +149,15 @@ test('the coding simulator reproduces the public example and keeps ties fixed', 
 
 test('routing starts with a diagram and keeps the code optional', () => {
   const body = getItem('projects', 'selective-routing-algorithm')!.body;
-  const names = Array.from(body.matchAll(/<RoutingDiagram name="(\w+)" \/>/g), match => match[1]);
-  assert.deepEqual(names, ['comparison', 'architecture', 'coding', 'release']);
-  assert.ok(body.indexOf('<RoutingDiagram') < body.indexOf('<nav'));
-  assert.ok(body.includes('<RoutingTrace />') && body.includes('<RoutingCosts />'));
+  const steps = ['heroView', 'design', 'runtime', 'decisionJson', 'evaluation', 'python'];
+  let previous = -1;
+  for (const step of steps) {
+    const offset = body.indexOf('id="' + step + '"');
+    assert.ok(offset > previous, step);
+    previous = offset;
+  }
+  for (const id of ['compare', 'trial', 'runView', 'evalView']) assert.ok(body.includes('id="' + id + '"'));
+  assert.ok(visuals['selective-routing-algorithm'].coverSrc);
   assert.match(body, /<details[^>]*>\s*<summary>Show the commands[^]*?```python[^]*?<\/details>/);
 });
 
@@ -281,4 +286,17 @@ test('AI Transformation retains the four case study URLs in the numbered series'
   const subset = topicArticles(articles.filter(item => item.tags.includes('Leadership')), 'AI Transformation');
   assert.deepEqual(subset.map(item => item.seriesPart), [1,6,7]);
   assert.ok(series.every(item => getItem('insights', item.slug)?.title === item.title));
+});
+
+test('routing pages keep the simulator and three video chapters connected', () => {
+  const article = getItem('insights', 'when-is-a-second-model-worth-it')!;
+  const tool = getItem('projects', 'selective-routing-algorithm')!;
+  assert.equal(article.body.split('<PortfolioLab />').length, 2);
+  for (const id of ['calculator', 'simulator']) assert.ok(article.body.includes('id="' + id + '"'));
+  assert.ok(tool.body.includes('/insights/' + article.slug + '#calculator'));
+  assert.ok(article.body.includes('/projects/' + tool.slug + '#design'));
+  for (const page of [tool, article]) {
+    for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
+      assert.equal(page.body.split('<Video topic="' + topic + '" />').length, 2);
+  }
 });

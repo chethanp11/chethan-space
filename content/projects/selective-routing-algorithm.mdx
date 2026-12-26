@@ -1,6 +1,7 @@
 ---
 title: Selective Routing Algorithm
-summary: Compare fixed and selective routing for a four-step agent. Change the request volume and testing cost to see when a second model pays off.
+summary: "Choose which models can handle each task, trace a card portfolio question and plan the tests for your next release. All three steps use the same trial policy."
+readingTime: "Interactive guide"
 date: '2026-12-22'
 tags: [Python, Model routing, AI evaluation]
 category: Model routing
@@ -8,134 +9,259 @@ status: Public
 featured: true
 repository: selective-routing-algorithm
 ---
-
-For a banking example, [compare the cost of three model assignments](/insights/when-is-a-second-model-worth-it). Watch the [cost comparison](https://www.youtube.com/watch?v=pPp-ubfTNmI) or see [how the planner changes models](https://www.youtube.com/watch?v=QmAGK52ahIE). The coding example below uses its own token prices and workload.
-
-Should I add model routing to an agentic AI application? I’d start with the next release. If I change one prompt on Friday, what will the team have to check before Monday?
-
-Take a reporting agent. It reasons about the question, writes a query, calls a tool and explains the result. I can choose a model for each step in advance. I can also let each step pick from four models at runtime. That flexibility changes how I test the application.
-
-<h2 id="evaluation">What do 16 pairs and 256 paths mean?</h2>
-
-The simulator below uses four tasks too. It calls them extraction, summarisation, reasoning and coding. Writing the query is the coding task.
-
-<RoutingDiagram name="comparison" />
-
-| Model choices | Pairs to evaluate | Possible assignments | Initial component checks |
-| --- | ---: | ---: | ---: |
-| Fixed per task | 4 | 1 | 400 |
-| Any model at each step | 16 | Up to 256 | 1,600 |
-| A choice only for coding | 5 | 2 | 500 |
-
-I’m assuming 100 examples per task–model pair. Four tasks times four models gives me 16 pairs. For the whole report, each choice can be followed by another four choices. If each task runs once and every combination is reachable, that gives me **4 × 4 × 4 × 4 = 256 possible assignments**.
-
-I wouldn’t write 256 tests just because the maths works out that way. I’d check which paths can happen, how often they occur and what a mistake would cost. Even a fixed workflow needs end-to-end tests.
-
-Imagine the tool returns 12,500 cents. The query is correct. The final report says $12,500. The person reading it should have seen $125. I need a test that follows the units all the way to the report. I also need to check the router itself, especially requests close to the boundary between routine and complex work.
-
-<Video topic="routing" />
-
-For a worked example of how release frequency affects the decision, see [when model routing is worth the extra testing](/insights/when-is-a-second-model-worth-it).
-
-<h2 id="decision">Which step earns a choice?</h2>
-
-I’d keep the other three tasks fixed and try routing just the coding step. That leaves two paths to compare against the fixed setup. If I change the coding prompt, I now have 200 component checks instead of 400 with unrestricted routing. A fixed assignment would need only 100.
-
-I’d run the same unseen reports through both setups. Does the extra route handle a case we otherwise fail at a cost we can accept? If quality is comparable, do the savings cover evaluation, retries and maintenance? If neither holds, I’d keep the fixed assignment.
-
-<nav className="not-prose route-nav" aria-label="Article sections">
-  <a href="#design">Design</a>
-  <a href="#runtime">Try a request</a>
-  <a href="#economics">Costs</a>
-  <a href="#release">Retesting</a>
-  <a href="#python">Python</a>
+<section className="requestHero">
+<div className="requestIntro">
+<div className="eyebrow">
+<a href="/insights/when-is-a-second-model-worth-it">← AI Economics 01 · Read the article</a>
+</div>
+<h2>What changes when the question gets harder?</h2>
+<Para>Start with a summary. Then ask for a breakdown, or see what happens when the first draft misses part of the question.</Para>
+<div className="pick js" id="quick">
+<button data-req="summary">Summary</button><button data-req="variance">Breakdown</button><button data-req="hidden">Missed detail</button>
+</div>
+<div id="question" className="output">
+</div>
+</div>
+<div className="canvas">
+<div id="heroView" aria-live="polite" className="output">
+</div>
+<a href="#runtime">Inspect the decision <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
+</section>
+<nav className="modules" aria-label="Routing modules">
+<a href="#design"><span>01</span> Assign<span className="wide"> models</span></a><a href="#runtime"><span>02</span> Trace<span className="wide"> a request</span></a><a href="#evaluation"><span>03</span> Plan tests</a><button className="js plain" id="reset" aria-label="Reset all settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> <span className="wide">Reset all</span></button>
 </nav>
-
-<h2 id="design">How I split up the work</h2>
-
-I decide which models a task can use before any requests come in. The router then makes a smaller decision for each request.
-
-<RoutingDiagram name="architecture" />
-
-The planner compares single models and pairs on the same examples. I keep one model unless a pair handles cases no single model can cover, or saves enough to pay for the extra testing.
-
-I check the recommendation on fresh examples before I approve it. Adding a model to the catalogue doesn’t change the approved list.
-
-<h2 id="runtime">Which model gets the request?</h2>
-
-Renaming a local variable is usually straightforward. Renaming a field that other applications use takes more care. I use these as examples of routine and complex coding work.
-
-<RoutingDiagram name="coding" />
-
-In this example, C scores 0.87 on coding. I subtract a margin of 0.04 for uncertainty, which leaves **0.83**. D scores 0.93 with a margin of 0.02, leaving **0.91**. The dark line below marks the minimum score.
-
-### What if neither model qualifies?
-
-Suppose a complex request has a budget of $0.00750. C misses the quality minimum. D needs $0.00800 once I allow for a longer answer. I’d keep both limits in place.
-
-For this example I’ve approved a slower **fallback model E** for coding. It scores 0.88 after the uncertainty margin and needs $0.00600 including the buffer. The router checks E only when C and D both fail. Even if E is cheaper than D, it stays in reserve when D qualifies.
-
-Try **Fallback**, then **Review** to see what changes when the budget drops to $0.00550.
-
-<RoutingTrace />
-
-At the lower budget, even E is too expensive. The router returns `no_match` with `next_action="review"`. My application can hold that request for a person to review and carry on with the next one. It should never treat a missing query as a completed report.
-
-Approving E adds a sixth task–model pair. That’s 100 extra initial checks in this example, plus tests for the handoff. The cost and release examples below use the original four models and exclude E.
-
-<details className="route-notes">
-<summary>Why can a $0.00720 call exceed a $0.00750 budget?</summary>
-
-The price assumes 200 output tokens. I leave 25% room for a longer answer, so the budget has to cover 250. For D that raises the estimate to $0.00800.
-
-The application supplies the difficulty, either directly or through a classifier. The router also checks capabilities, context size, output limits and any latency requirement. A request can narrow the approved list. It can’t add a model.
-
-The dispatcher calls one selected model. Fallback happens before that call. If the call itself fails, the application decides whether to retry.
-
+<div className="opening">
+<Para>I’d give the drafting step a choice of models and keep the planner fixed. Before testing that choice, I’d agree on who can change it and how we’ll know if it’s working.</Para>
+<Para className="muted">This is a local simulation using invented prices, scores and portfolio data. The three modules share one trial policy. Start with the article’s example, then change the prices or trace a different request. No model calls or live approvals take place.</Para>
+</div>
+<details id="architecture" className="architecture">
+<summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> How the planner, router and dispatcher work together</summary>
+<div className="inner">
+<Para>Before a request arrives, the team reviews the available models and approves the choices for each task. During execution, the application supplies the task and its difficulty.</Para>
+<div className="nodes js" id="nodes">
+<button>Catalogue</button><button>Assignment</button><button>Agent planner</button><button>Router</button><button>Dispatcher</button><button>Validation</button><button>Evaluation</button>
+</div>
+<div className="output" id="nodeInfo">
+</div>
+<Para>I’d let one application call a routing function directly. A shared service becomes useful when several applications have to enforce the same policies or share capacity. The application still owns data checks, retries after a failed call and the review queue.</Para>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/ARCHITECTURE.md">Read the architecture notes <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
 </details>
-
-<h2 id="economics">When does the extra testing pay off?</h2>
-
-For this example, I assumed prices of $0.00216 per call for C and $0.00720 for D. Each routine request that moves to C saves $0.00504. Complex requests still go to D.
-
-Try changing the monthly volume from 100,000 to 10,000. Leave the other two settings alone.
-
-<RoutingCosts />
-
-At the higher volume, the pair saves **$253.60** a month. At the lower volume, it costs **$154.64 more**. With $200 in monthly overhead, it takes 39,683 routine requests to cover that cost.
-
-<details className="route-notes">
-<summary>How I calculated the monthly cost</summary>
-
-| 100,000 requests | Monthly cost |
-| --- | ---: |
-| 90,000 routine calls to C | $194.40 |
-| 10,000 complex calls to D | $72.00 |
-| Extra testing and maintenance | $200.00 |
-| **Total with two models** | **$466.40** |
-| D for every request | $720.00 |
-
-The calculator holds overhead constant when volume changes. If a classifier charges per request, adjust the overhead to include that cost.
-
-For a real comparison, I’d include failed calls, corrections and retries. I’d compare the cost per accepted result alongside the acceptance rate and the time people spent reviewing the answers.
-
+<section id="design" className="module">
+<div className="eyebrow">
+01 &nbsp; / &nbsp; Model assignment planner
+</div>
+<h2>Which models should each task use?</h2>
+<Para className="deck">Start with the simplest design that meets the quality requirement. Compare the extra cost of routing with what it saves over the application’s useful life.</Para>
+<div className="panel">
+<div className="heading">
+<h3>Card portfolio</h3><small>Example &nbsp; · &nbsp; USD</small>
+</div>
+<div className="pick js" id="presets">
+<button>Article baseline</button><button>Analyst assisted</button><button>Three releases</button><button>Medium half-price</button><button>96% consistency</button>
+</div>
+<div className="mainfields js">
+<label>Requests / month<input id="volume" type="number" defaultValue="100000" min="1" max="5000000" /></label>
+<label>Routine share (%)<input id="routine" type="number" min="0" max="100" defaultValue="80" /></label>
+<label>Releases / month<input id="releases" type="number" defaultValue="1" min="0" max="100" /></label>
+<label>Useful life (months)<input id="months" type="number" defaultValue="24" min="1" max="120" /></label>
+</div>
+<details className="sub" open id="catalogue">
+<summary>Model catalogue and prices</summary>
+<Para className="muted">Enter dollars per million input and output tokens. Every example call uses 2,000 input and 500 output tokens. The trial uses these same prices at runtime.</Para>
+<div className="editCatalogue js" id="editCatalogue">
+</div>
+<div className="nojs">
+Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
+</div>
+<Para className="muted">The score measures drafting quality after a margin for uncertainty. The example assumes planning is qualified separately. Availability and time limits apply to individual requests in the runtime explorer.</Para>
 </details>
-
-<h2 id="release">What do I need to retest?</h2>
-
-If I change the coding prompt, I check every model that can receive it.
-
+<details className="sub js">
+<summary>Quality requirements and operating costs</summary>
+<div className="mainfields">
+<label>Minimum agreement (%)<input type="number" id="floor" defaultValue="98" min="0" max="100" /></label>
+<label>A · Agreement (%)<input id="aScore" type="number" defaultValue="95" min="0" max="100" /></label>
+<label>B · Agreement (%)<input id="bScore" type="number" defaultValue="99" min="0" max="100" /></label>
+<label>C · Agreement (%)<input id="consistency" type="number" defaultValue="99" min="0" max="100" /></label>
+<label>Review rate (%)<input type="number" id="review" defaultValue="1" min="0" max="100" step="any" /></label>
+<label>Extra reviews / 1,000 for C<input type="number" id="extra" defaultValue="0" min="0" max="1000" step="any" /></label>
+<label>Missed complex cases (%)<input type="number" id="miss" defaultValue="10" min="0" max="100" /></label>
+<label>Extra tests / release ($)<input type="number" id="retest" defaultValue="300" min="0" max="10000" /></label>
+</div>
+</details>
+<div id="warning" role="alert">
+</div>
+<div id="compare" aria-live="polite" className="output">
+</div>
+<details className="sub">
+<summary>How the recommendation works</summary>
+<Para>Compare A, B and C on the same traffic. A uses Medium throughout. B fixes Capable for planning and Medium for drafts. C uses the same planner and allows Small for routine work. Retrieval and reconciliation stay with tools.</Para>
+<Para>Exclude designs below the agreement floor or without the required drafting scores. Choose the lowest total cost including setup, preferring a fixed option on ties. Agreement measures repeatability. Correctness still needs a separate test.</Para>
+<Para>C pays $4,800 to build, $310 extra upkeep per month, $0.001 per request and the extra testing charge. A missed comparison adds a repeat plan and a Small draft. A and B include $200 and $300 in monthly support and $100 and $200 in evaluation per release, respectively. C adds its incremental costs to B. The example allows 2% Medium retries, reserve substitution for 1% of complex drafts and $2 per review. Accepted answers are assumed to be 99% of requests. Transient outages in a single replay do not change this monthly forecast.</Para>
+<Para>Here the article’s calculator compares full workflow costs. The existing Python recommendation function compares single models and pairs for one task with a supplied overhead. A proposed route still needs review.</Para>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/routing_plan.py">Inspect recommend_route() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</details>
+<div className="trial">
+<div>
+<small>Policy used for the trial</small>
+<div className="output" id="trialName">
+</div>
+</div>
+<div className="js row">
+<select id="trial" defaultValue="C" aria-label="Trial policy"><option value="A">A · One model</option><option value="B">B · Fixed specialists</option><option value="C">C · Selective routing</option></select>
+<button id="apply" className="primary">Use recommendation</button>
+</div>
+</div>
+<div className="output" id="sync">
+</div>
+<div className="row nextpair">
+<a className="next" href="#runtime">Trace this policy <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a className="next" href="#evaluation">See test scope <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
+</div>
+<div className="asideLink" id="economics">
+<b>Try the price change.</b> Halve Medium’s prices. The fixed option becomes cheaper. Use the recommendation, then see which model writes a routine summary and which pairs need retesting. <a href="/insights/when-is-a-second-model-worth-it#calculator">Open the article’s pricing simulator <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+</div>
+<div className="movie" id="video-economics">
+<Video topic="routingEconomics" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=78s">01:18 &nbsp;Costs</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s">01:58 &nbsp;Three releases</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=139s">02:19 &nbsp;Consistency</a>
+</div>
+</div>
+</section>
+<section className="module" id="runtime">
+<div className="eyebrow">
+02 &nbsp; / &nbsp; Runtime routing explorer
+</div>
+<h2>How does the router choose a model?</h2>
+<Para className="deck">The planner describes the task. The router checks the approved models and picks the cheapest primary that qualifies. Only when every primary fails does it check the reserve.</Para>
+<div className="panel">
+<div className="heading">
+<h3>Trace a request</h3><small className="output" id="runPolicy"></small>
+</div>
+<div className="js replayChoice">
+<label>Request or exception<select id="request"><option value="summary">Routine portfolio summary</option><option value="variance">Breakdown up front</option><option value="hidden">Missed breakdown</option><option value="offline">Medium unavailable</option><option value="exhausted">Both drafters offline</option><option value="missing">Account group missing</option></select></label>
+<button className="plain" id="resetRun">Reset limits</button>
+</div>
+<div className="output" id="routeQuote">
+</div>
+<details className="sub js" open>
+<summary>Draft requirements</summary>
+<div className="mainfields">
+<label>Minimum score<input type="number" id="quality" min="0" max="1" step="any" defaultValue="0.70" /></label><label>Budget per draft ($)<input id="budget" type="number" min="0" max="1000" step="any" defaultValue="0.050" /></label><label>Maximum time (ms)<input id="delay" type="number" min="1" max="60000" defaultValue="5000" /></label>
+<label>Output allowance (%)<input type="number" id="buffer" min="0" max="500" defaultValue="25" /></label>
+</div>
+<Para className="muted">The task floor is 0.70 for summaries and 0.78 for breakdowns. Your minimum can raise either floor. Budget checks allow for longer output. The call cost below uses the expected 500 output tokens.</Para>
+</details>
+<div className="output" id="runView" aria-live="polite">
+</div>
+<details className="sub js" id="decision-record">
+<summary>Inspect the routing decision in JSON</summary>
+<Para>The router checks the approved list, availability, minimum score, response time and budget. Among eligible primary models, the lowest expected cost wins. A tie goes to the lower buffered cost, then the higher score. If no primary qualifies, it checks Reserve. If that fails too, the request goes to review.</Para>
+<Para><b>Why two costs?</b> With the original Small rates, a draft uses 2,000 input tokens and an estimated 500 output tokens. The expected charge is $0.005. A 25% output allowance raises the budget check to 625 output tokens, or $0.005625. Planning is a separate call.</Para>
+<Para>Change the request or a limit above. This example record shows each drafting attempt, the reasons for exclusions and the total expected cost including planning.</Para>
+<pre className="record" id="decisionJson"></pre>
+</details>
+<div className="outlinks">
+<a href="#evaluation">Plan tests for this case <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/router.py">Router and dispatcher <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/portfolio.py">Scripted replays <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+</div>
+<Para className="deck">Ask for the breakdown, then remove one group of accounts. The planner should ask for evidence. Switching models cannot complete an incomplete extract.</Para>
+<div className="movie" id="video-planner">
+<Video topic="routingPlanner" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s">01:22 &nbsp;Missing breakdown</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s">01:57 &nbsp;Switch or stop</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s">02:18 &nbsp;Shared service</a>
+</div>
+</div>
+<details id="coding" className="architecture">
+<summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h6v5H3zm12 9h6v5h-6zM9 7h5q4 0 4 4v3"/></svg> Advanced example · A coding request with a tight budget</summary>
+<div className="inner">
+<Para>For this separate four-task example, only coding can use two primary models. A local variable rename is routine. Renaming a field used by other systems requires more care.</Para>
+<div className="pick js" id="codePick">
+<button>Routine</button><button>Complex</button><button>Fallback</button><button>Review</button>
+</div>
+<div id="codeResult" className="output">
+</div>
+<Para>A routine call costs $0.00216 on C instead of $0.00720 on D, saving $0.00504. Here each call uses 1,000 input and 200 expected output tokens. Allowing 25% more output raises D’s budget requirement from $0.00720 to $0.00800. The approved reserve E stays out of the primary competition. These names and prices are independent of the banking example.</Para>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/demo/build.py">See the coding example <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+</details>
+</section>
+<section className="module" id="evaluation">
+<div className="eyebrow">
+03 &nbsp; / &nbsp; Evaluation planner
+</div>
+<h2>What needs retesting after a change?</h2>
+<Para className="deck">If a shared instruction changes, I’d check every model that can receive it. Then I’d follow the result through the workflow. A passing component test can still leave the wrong figure in the final answer.</Para>
+<div className="panel" id="release">
+<div className="heading">
+<h3>Plan the release</h3><small className="output" id="testPolicy"></small>
+</div>
+<div className="js">
+<div className="evfields">
+<label>Proposed change<select id="change"><option value="prompt">Edit the shared prompt</option><option value="initial">Qualify all current pairs</option><option value="compare">Compare policy versions</option><option value="upgrade">Upgrade a model in place</option><option value="replace">Replace a model with a new version</option><option value="add">Introduce another drafter</option><option value="retire">Retire a drafter</option><option value="rule">Change the ranking rule</option><option value="reserve">Add the approved reserve</option><option value="down">Change a downstream check</option></select></label>
+<label id="targetLabel">Model<select id="target"></select></label>
+<label id="beforeLabel">Previous policy<select id="before" defaultValue="B"><option value="A">A · One model</option><option value="B">B · Fixed specialists</option><option value="C">C · Selective routing</option></select></label>
+</div>
+<div className="mainfields">
+<label>Cases per pair<input type="number" min="1" max="100000" defaultValue="100" id="cases" /></label><label>Seconds per check<input type="number" min="1" max="3600" defaultValue="30" id="seconds" /></label><label>Hourly rate ($)<input type="number" min="0" max="10000" defaultValue="60" id="hourly" step="any" /></label><label className="checkbox"><input type="checkbox" id="countReserve" />Include reserve in scope</label>
+</div>
+</div>
+<div className="output" id="evalView" aria-live="polite">
+</div>
+<details className="sub">
+<summary>How to read the estimate</summary><Para>The release exercise adds a Medium reviewer to the article’s planning and drafting example. Every changed pair receives the selected number of cases. Each affected stage gets two workflow checks and each affected routing decision gets three boundary checks. Retired pairs trigger review of the remaining workflow.</Para>
+<Para>The comparison starts with primary assignments. Include the reserve when it can receive the change. This labour estimate is separate from the extra release budget in the pricing example. Adding both could count the same work twice.</Para>
+</details>
+<div className="outlinks">
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/routing_plan.py">Inspect evaluation_plan() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/EVALUATION.md">Evaluation guide <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+</div>
+<h3 className="standalone">How many model combinations do we need to test?</h3>
+<Para className="deck">Return to the coding example for the evaluation video. Four tasks can each run once. Change how many options they have and compare the work before the first release.</Para>
+<div className="panel slim">
+<div className="pick js" id="matrixPick">
+<button>Fixed</button><button>Only coding routes</button><button>Any model</button>
+</div>
+<div id="matrix" className="output">
+</div>
+</div>
+<details className="sub">
+<summary>Compare the number of tests for one coding prompt</summary>
 <Figure />
+</details>
+<div className="movie" id="video-evaluation">
+<Video topic="routing" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s">00:24 &nbsp;Four tasks and four models</a>
+</div>
+</div>
+</section>
+<section className="end" id="retire">
+<div className="eyebrow">
+After the pilot
+</div>
+<h2>Would you keep the route?</h2>
+<Para className="deck">I’d replay the same unseen cases through the fixed and selective designs. Compare accepted answers, unsupported claims, retries, reviewer minutes and response time by task. Disable a route that fails a critical check.</Para>
+<div className="output" id="retirement">
+</div>
+<Para className="deck">The build cost matters before committing. Once it has been spent, the decision to keep a route depends on future savings and the cost of changing course. If only the extra route covers a difficult case, compare it with the cost of having an analyst handle that case.</Para>
+<div className="js row retirementBtns">
+<button className="primary" id="retireDemo">Test retiring Small <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a href="/insights/when-is-a-second-model-worth-it#rule">Read the pilot decision <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14"/></svg></a>
+</div>
+</section>
+<section className="resources" id="python">
+<h2>Reproduce the example</h2>
+<Para>The existing Python examples use scripted workloads and approved model lists. This page lets you change those assumptions in the browser. It does not run the Python router or call a live provider.</Para>
+<div className="resourceLinks">
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/tree/main/lab">Card portfolio lab <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/lab/economics.cjs">Cost calculation <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm/blob/main/test_selective.py">Routing tests <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/selective-routing-algorithm">GitHub repository <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div>
+<details>
+<summary>Run the existing examples locally</summary><Para>Use Python 3.10+ and Node.js 18+ from the repository root. The portfolio replay writes its example trace file. No API key is required.</Para><pre>python3 -m unittest test_selective lab.test_lab<br />node --test lab/test.cjs<br />python3 -m lab.portfolio<br />node lab/economics.cjs</pre><Para>The last command writes the nine example scenarios to lab/results.json.</Para>
+</details>
+</section>
 
-Now suppose I upgrade C in the same release. C also handles reasoning, so I add that task to the list.
-
-<RoutingDiagram name="release" />
-
-Coding on C appears in both lists. I test it once. That leaves three pairs and **300 runs**. I’d also replay routing decisions near the difficulty threshold and check the final reports for correct units, totals and supporting evidence.
-
-<h2 id="python">Try it in Python</h2>
-
-The [GitHub repository](https://github.com/chethanp11/selective-routing-algorithm) includes the code, tests and an offline simulator. You need Python 3.10 or newer. No API key is required.
+<div className="prose max-w-full">
 
 <details className="route-notes">
 <summary>Show the commands and three Python examples</summary>
@@ -226,4 +352,4 @@ assert extra["component_runs"] == 100
 
 </details>
 
-[Architecture](https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/ARCHITECTURE.md) · [Evaluation guide](https://github.com/chethanp11/selective-routing-algorithm/blob/main/docs/EVALUATION.md) · [Release planning](https://github.com/chethanp11/selective-routing-algorithm/blob/main/SELECTIVE_ROUTING.md)
+</div>

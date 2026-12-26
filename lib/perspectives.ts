@@ -194,7 +194,7 @@ export const decisions: Record<string, Decision> = {
     application: "Check definitions, dates and populations before delegating an explanation.",
     video: 'routing',
     related: '/projects/selective-routing-algorithm',
-    connection: "The portfolio lab compares three policies. Try a missing cohort or an unavailable model to see why they need different responses."
+    connection: "Apply a model assignment and trace the request. Compare a missing group of accounts with an unavailable model, then check what needs retesting."
   },
   'does-human-review-catch-mistakes': {
     question: "Should this insurance claim letter go out?",

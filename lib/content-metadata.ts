@@ -51,10 +51,10 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
   const routing = item.slug === 'selective-routing-algorithm';
   const preview = item.kind === 'insights' && item.status;
   const portfolio = item.kind === 'insights' && item.slug === 'when-is-a-second-model-worth-it';
-  const image = portfolio ? `/share/${item.slug}?v=10` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? '/share/selective-routing-algorithm?v=2' : `/share/${item.slug}?v=3`;
+  const image = portfolio ? `/share/${item.slug}?v=10` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? '/share/selective-routing-algorithm?v=3' : `/share/${item.slug}?v=3`;
   const alt = portfolio ? `${item.title} Two tracks lead to different costs.`
-    : routing ? 'Four tasks and four models, with 16 unrestricted pairs and five selective pairs.' : item.title;
-  const title = routing ? 'Selective model routing — when does a second model earn its place?' : item.title;
+    : routing ? 'Selective Routing Algorithm. A switch chooses one of three model paths.' : item.title;
+  const title = item.title;
 
   return {
     title: item.title,

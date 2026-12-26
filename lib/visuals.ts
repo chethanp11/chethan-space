@@ -187,7 +187,8 @@ export const visuals: Record<string, Visual> = {
     takeaway: 'Keep the original source and version so an earlier answer remains explainable.'
   },
   'selective-routing-algorithm': {
-    ink: 'plum', symbol: 'routing', layout: 'bars', heading: 'If I change only the coding prompt',
+    coverSrc: '/images/economics-01/selector.jpg',
+    ink: 'teal', symbol: 'routing', layout: 'bars', heading: 'If I change only the coding prompt',
     rows: [['Fixed', 'Retest D'], ['Selective', 'Retest C and D'], ['Unrestricted', 'Retest A, B, C and D']],
     values: [100, 200, 400],
     takeaway: 'Component test runs for the changed prompt, assuming 100 cases per model. I check the routing decisions and the whole workflow separately.'

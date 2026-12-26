@@ -8,7 +8,6 @@ import { topicArticles, writingTopics } from '@/lib/writing';
 import { siteConfig } from '@/lib/site';
 import { visuals } from '@/lib/visuals';
 import { ReadingList } from './cards';
-import { FeaturedCost } from './featured-cost';
 import { Icon } from './icons';
 import { Cover } from './cover';
 
@@ -48,10 +47,9 @@ export function Perspectives({ writing }: { writing: ContentMeta[] }) {
               <h3><Link href={'/insights/' + lead.slug}>{lead.title}</Link></h3>
               <p>{lead.summary}</p>
               <Link className="more" href={'/insights/' + lead.slug}>Read the article →</Link>
+              {lead.economicsPart === 1 && <Link className="more block mt-3" href={'/insights/' + lead.slug + '#simulator'}>Try the routing simulator →</Link>}
             </div>
-            {lead.economicsPart === 1 && visual.values
-              ? <FeaturedCost costs={visual.values} />
-              : <Cover visual={visual} />}
+            <Cover visual={visual} />
           </article>
           <ReadingList items={remaining} />
           <Link className="more mt-4" href={'/insights#' + topic.id}>Browse {topic.name} →</Link>

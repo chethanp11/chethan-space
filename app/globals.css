@@ -605,3 +605,27 @@ details[open] > .resource-video::after { content: '  ▴'; }
 .video-poster .play svg { width: 47%; height: 47%; }
 .player .video-poster .duration { font-size: clamp(.65rem, 3.6cqw, 1rem); bottom: 5%; }
 .player .video-poster:focus-visible { outline: 3px solid #2862da; outline-offset: 4px; }
+
+/* Keep routing covers centred on first load, including listing routes. */
+.cover.portfolio-art.selector-art {background:#c8faf5}
+.cover.portfolio-art img{position:absolute;inset:0;object-fit:contain;object-position:50% 50%}
+.lead-story .cover.portfolio-art{display:block;width:100%;height:clamp(225px,24vw,320px)}
+.project-card>.cover.portfolio-art{height:215px}
+.feature-banner .cover.portfolio-art{min-height:280px}
+.reading a:has(.portfolio-art){grid-template-columns:140px 104px minmax(0,1fr) auto 22px}
+.reading a:has(.portfolio-art) .portfolio-art{aspect-ratio:1.4}
+.lead-story .more + .more{margin-left:16px}
+@media (max-width:560px){.lead-story .more + .more{margin-left:0;display:flex}}
+
+@media(max-width:800px){
+ .feature-banner .cover.portfolio-art{min-height:0;height:clamp(202px,60vw,298px);width:100%}
+ .lead-story .cover.portfolio-art{grid-row:1}
+ .reading a:has(.portfolio-art){grid-template-columns:1fr auto}
+ .reading a:has(.portfolio-art) .portfolio-art{grid-area:1/1/2/-1;aspect-ratio:auto;width:100%;height:190px}
+ .reading a:has(.portfolio-art) strong{grid-area:3/1/4/2}
+ .reading a:has(.portfolio-art)>svg{grid-area:3/2}
+ .reading a:has(.portfolio-art)>span{grid-row:2}
+ .reading a:has(.portfolio-art) .reading-meta{grid-column:2}
+ .reading a:has(.portfolio-art)>svg{justify-self:end}
+ .detail-body.routing-body{padding-inline:4%}
+}

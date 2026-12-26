@@ -1,3 +1,5 @@
+import { RoutingInteractions } from './routing/interactions';
+import './routing/pages.css';
 import Link from 'next/link';
 import { partLabel } from '@/lib/economics';
 import { writingTopics, topicArticles } from '@/lib/writing';
@@ -7,7 +9,7 @@ import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
 import { Figure } from './figure';
-import type { ComponentProps } from 'react';
+import { Fragment, type ComponentProps } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
@@ -26,6 +28,7 @@ type ContentDetailProps = {
 };
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
+  const routing = item.slug === 'selective-routing-algorithm' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
   const visual = visuals[item.slug];
   const part = item.seriesPart;
   const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;
@@ -36,15 +39,17 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
   return (
     <>
       <HomeBack href={backHref} label={backLabel} />
-      <div className="wrap pt-5">
+      <div className="wrap pt-5" id={routing ? "routing-start" : undefined}>
         <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
           <PageBanner embedded tone={tone} eyebrow={part ? item.category + ' · ' + partLabel(part) + ' of ' + series.length : item.category} title={item.title} description={item.summary}>
             {topic && item.status && (
               <p className="preview-note"><strong>You’re reading a preview.</strong> {item.status}.</p>
             )}
             <div className="byline">
-              {item.slug !== 'selective-routing-algorithm' && <span>Example</span>}
-              {topic && <a className="more" href="#resources">Tool, framework &amp; video ↓</a>}
+              {!routing && <span>Example</span>}
+              {routing === 'article' && <a className="more" href="#simulator">Try the routing simulator ↓</a>}
+              {routing === 'tool' && <a className="more" href="#design">Assign models ↓</a>}
+              {topic && !routing && <a className="more" href="#resources">Tool, framework &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
             </div>
@@ -52,12 +57,14 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           {visual && <Cover visual={visual} repository={item.repository} />}
         </div>
       </div>
-      <article className="wrap detail-body">
-        <div className="prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue">
+      <article className={routing ? "wrap detail-body routing-body" : "wrap detail-body"}>
+        <div className={routing ? 'routing-' + routing : 'prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue'}>
+          {routing && <RoutingInteractions kind={routing} />}
           <MDXRemote
             source={item.body}
             components={{
               ...mdxComponents,
+              ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),
               ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,
               Decision: () => <ArticleDecision key={item.slug} slug={item.slug} />,
