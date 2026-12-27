@@ -1,46 +1,102 @@
 ---
-title: RoutePathOpt
-summary: Which step in an agent workflow should switch models? Follow a card portfolio request through three stages and see why the answer changes with volume.
+title: RoutePathOpt – Routing Path Optimizer
+summary: When should an agent switch models? Try a three-stage workflow, change the cost of a second path and see which model earns its place at each step.
 date: '2026-12-27'
-tags: [Model routing, Python, Simulation]
+tags: [Agentic AI, Model routing, Python]
 category: Engineering tools
 status: Public
 featured: true
+repository: routepathopt
 ---
 
-A portfolio manager asks for the monthly change in card spending. Later she asks which customer groups drove the change. Both answers need a sound plan and a short summary. Does the routine request need the same analysis model as the investigation?
+“Has card spending gone up this month?” and “Which customer groups account for the increase?” can start with the same data and end with the same two-paragraph summary. It’s the work in between that changes.
 
-I built **RoutePathOpt** to work out where that choice pays for itself. It’s a private Python package that compares small, sequential workflows offline. This walkthrough uses fictional prices and assumed outcomes. It makes no model calls.
+For the first question, an analyst can compare two totals. For the second, they need to reconcile each group’s contribution to the overall movement. Should the application pay for the same analysis model on every request?
 
-## What changes with volume?
+I built **RoutePathOpt** to test that decision. Give the Python package a sequence of tasks, the models each task can use, a mix of requests and the cost of maintaining each choice. It compares complete paths and shows what you would give up by keeping any one stage fixed.
 
-Switch between two runs of the same example. The workload is 80% routine summaries and 20% investigations. The only input that changes is the number of requests per month.
+<nav className="not-prose flex flex-wrap gap-x-5 gap-y-2 font-bold text-brand-blue" aria-label="RoutePathOpt sections">
+  <a href="#compare">Try the example ↓</a>
+  <a href="#search">Follow the search ↓</a>
+  <a href="#github">GitHub &amp; setup ↓</a>
+</nav>
+
+## Where does a second path pay?
+
+Start with two models. Small costs one cent per call. Capable costs four. Both requests need Capable to plan the work. Only the complex breakdown requires Capable for analysis. Either model can write the draft.
+
+Try **2,000 requests**, then **10,000**. Change the proportion of routine summaries or the monthly cost of maintaining the second path. The diagram shows the recommended assignments as you change the inputs.
 
 <RoutePathExample />
 
-A **path** assigns one model to each stage. A **policy** says which path to use for each kind of request. The two paths above the break-even point share a planner and a drafter. Only analysis needs a routing decision.
+This browser example compares all eight eligible policies using illustrative inputs. It assumes the request type is known before the first call and every eligible answer is accepted. The Python package also supports different acceptance rates, coverage requirements, time limits and critical error limits.
 
-## How the package finds the answer
+## What are we actually saving?
 
-1. **Describe the work.** Supply the ordered stages, eligible models, workload mix and cost of each call. Set minimum acceptance and coverage, maximum critical errors and a time limit for each request type.
-2. **Check every eligible path.** With two models and three stages there are eight paths. In this example both requests need Capable for planning. Investigations also need it for analysis. That leaves four paths for summaries and two for investigations.
-3. **Compare whole policies.** Pair each summary path with each investigation path. Eight of the original 64 mappings qualify. The package checks the outcome of the whole sequence, including any extra correction cost when two models work poorly together.
-4. **Test each switch.** Fix one stage at a time and find the cheapest remaining policy. This shows what we lose by removing a choice. At 10,000 requests, fixing analysis costs an extra $160 a month. Fixing either of the other stages costs nothing.
+At the starting volume of 10,000 requests, I could use Capable for everything. That would cost $1,200. Switching every draft to Small brings the bill down to $900. **I’ve saved $300 without making a single routing decision.**
 
 <Figure />
 
-## Where the savings come from
+Now let Small analyse the 8,000 routine requests too. Each saves three cents. That gives us $240 to spend on testing and maintaining the second path. Put $80 towards that work and the additional saving from routing is **$160 a month**.
 
-Small costs one cent a call and Capable costs four. A fixed path uses Capable twice and Small once, or nine cents per request. Switching analysis to Small on a routine request saves three cents.
+At 2,000 requests the same change saves only $48 before upkeep. The fixed path wins by $32. With an 80% routine share and $80 of upkeep, the second path first costs less at **3,334 monthly requests**.
 
-At 10,000 requests, the 8,000 routine cases save $240. Testing and maintaining a second path costs an assumed $80 a month. That leaves **$160**. At 2,000 requests, the same switch saves only $48 before upkeep.
+The [main article on model routing](/insights/when-is-a-second-model-worth-it) looks at a different decision, whether to switch the drafter. The [Routing Assessment Framework](/frameworks/routing-assessment-framework) helps compare strategies before a pilot. Here we let the optimiser determine which stage should vary.
 
-The extra path first pays at **3,334 monthly requests** under this mix. That threshold moves if the mix, model prices, rework or testing effort changes.
+<h2 id="search">How does the search work?</h2>
 
-## What would I check before a pilot?
+A **path** is one ordered assignment of models. A **policy** maps each kind of request to a path. Two request types can share the same path. That distinction changes how we count the alternatives.
 
-The package returns a proposed model assignment for each request type, the costs, the effect of fixing each stage and any unmet requirements. If no policy covers both groups, it explains why. It cannot activate a route in a live application.
+<figure className="not-prose rpo-count" aria-label="From eight paths and 64 possible policies to eight eligible policies">
+  <div><b>8</b><strong>Possible paths</strong><span>Two models at each of three stages. 2 × 2 × 2.</span></div>
+  <div><b>64</b><strong>Possible policies</strong><span>Any of eight paths for each of two request types. 8 × 8.</span></div>
+  <div><b>8</b><strong>Eligible policies</strong><span>Four routine paths paired with two complex paths. 4 × 2.</span></div>
+</figure>
 
-Here we assume every eligible output is accepted and the request type is known up front. In practice I’d replay the same cases under both policies and inspect missed investigations, repeat work and latency. A cheaper draft can still lead to a more expensive accepted answer.
+**1. Eliminate unsafe or unsuitable choices.** Apply the model restrictions for each stage and request type. If a primary model is known to be unavailable, check for an approved reserve. Remove paths that fail the requirements for the complete answer. If no eligible path remains for a group, report the gap.
 
-[Compare strategies in the Routing Assessment Framework](/frameworks/routing-assessment-framework) or [return to the economics of model routing](/insights/when-is-a-second-model-worth-it).
+**2. Price the whole policy.** Add the model calls, routing fees, expected correction work and incremental monthly costs. A shared test can count once when it genuinely covers both paths. A new handoff between models can require its own check.
+
+**3. Compare cost per accepted answer.** Divide the monthly total by the expected number of accepted answers. Apply the quality and coverage requirements separately for each group so a high volume of easy requests cannot hide missed investigations.
+
+**4. Fix one stage and search again.** Hold analysis to one model across both groups, but allow the other stages to change. At the starting settings, the best remaining policy costs $900. Repeat for planning or drafting and the $740 result is still possible. That is how the package identifies the one switch worth keeping.
+
+## What if the cheaper model causes rework?
+
+Select **Reset**, then enable the ten-cent rework option in the [example above](#compare). This adds a correction cost only when Small both analyses and drafts a routine answer.
+
+The original two paths would now cost $1,540. The search finds another pair for $980 by changing the routine drafter, but the $900 fixed policy still wins. Open **Inspect all eight monthly costs** to see the alternatives. A model can be good enough at one stage and expensive in combination with the next.
+
+<aside id="github" className="not-prose rpo-code" aria-label="RoutePathOpt on GitHub">
+  <b>Run RoutePathOpt on your own workflow</b>
+  <p>Start with the card portfolio input, then replace the model prices, task restrictions and workload mix. The README includes setup instructions and three cases you can run without an API key.</p>
+  <p>If GitHub shows a 404, the repository is restricted to people with access. You can still try the full eight-policy comparison on this page without signing in.</p>
+  <a href="https://github.com/chethanp11/routepathopt" target="_blank" rel="noopener noreferrer">Open RoutePathOpt on GitHub ↗</a>
+</aside>
+
+## How do I read the output?
+
+With repository access, follow the [GitHub quick start](https://github.com/chethanp11/routepathopt#run-from-a-clean-checkout) with Python 3.10 or later. From the repository root, run the same search at two volumes.
+
+```sh
+routepathopt optimise --config examples/card_portfolio.json --compare 2000 --output report.json
+```
+
+Start with these fields in the report.
+
+- **recommendation** lists the model at each stage for each request type and the monthly cost.
+- **baselines** compares the best single model, fixed specialists and a policy with multiple paths.
+- **stage_analysis** shows the cost per accepted answer if a stage stays fixed. A missing feasible alternative means that fixing that stage would leave some requirement unmet.
+- **break_even** compares the best fixed and routed policies for these settings. Run the search again when the workload changes because a different pair may win.
+
+The [configuration guide](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md) explains each input. The [algorithm notes](https://github.com/chethanp11/routepathopt/blob/main/docs/ALGORITHM.md) show how shared tests and model handoffs count towards the bill.
+
+To test the limits, run the same command with `examples/no_coverage.json`. The fastest permitted investigation takes 700 milliseconds against a 600 millisecond limit. The package returns no proposal. A fast answer for routine work cannot make up for that gap.
+
+## What would I verify before a pilot?
+
+This version searches small sequential workflows offline. It stops above 4,096 possible paths or 100,000 surviving policy mappings. Its recommendations depend on the costs and outcomes supplied. It makes no live model calls and changes no production settings.
+
+I would start with cases where the request looked routine but the reader actually needed a breakdown. Run those same requests through both policies, using only information available when the routing decision is made. Count the missed details, correction time and accepted answers. Does the three-cent saving survive?
+
+[Plan that comparison in the Routing Assessment Framework](/frameworks/routing-assessment-framework#evaluation) or [revisit the model pricing simulator](/insights/when-is-a-second-model-worth-it#calculator).

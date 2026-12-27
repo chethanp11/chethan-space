@@ -1,53 +1,80 @@
 'use client';
 
 import { useState } from 'react';
+import { comparePaths } from '@/lib/route-path-example';
+import './route-path-example.css';
 
-// Two published, synthetic examples. No runtime model or private package dependency.
-const runs = [
-  { volume: '10,000', fixed: 900, selective: 740, analysis: 'Small' },
-  { volume: '2,000', fixed: 180, selective: 212, analysis: 'Capable' }
-];
+const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 2});
+const count = new Intl.NumberFormat('en-US');
+const model = (code: string) => code === 'C' ? 'Capable' : 'Small';
 
 export function RoutePathExample() {
-  const [index, setIndex] = useState(0);
-  const { fixed, selective, analysis } = runs[index];
-  const varies = selective < fixed;
+  const [volume, setVolume] = useState(10000);
+  const [share, setShare] = useState(80);
+  const [fee, setFee] = useState(80);
+  const [repair, setRepair] = useState(false);
+  const { choices, fixed, pair, winner, difference, threshold } = comparePaths(volume, share, fee, repair);
+  const summary = winner.summary;
+  const complex = winner.investigation;
+  const reset = () => {setVolume(10000); setShare(80); setFee(80); setRepair(false);};
   return (
-    <section className="not-prose my-8 overflow-hidden rounded-2xl border border-slate-200 bg-white text-slate-800" aria-label="Monthly routing comparison">
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-5 py-4 text-white">
-        <strong className="text-sm">Monthly requests</strong>
-        <div className="flex gap-1 rounded-full bg-slate-700 p-1" role="group" aria-label="Choose monthly requests">
-          {runs.map(({ volume }, i) => (
-            <button type="button" key={volume} aria-pressed={i === index} onClick={() => setIndex(i)}
-              className={'rounded-full px-4 py-2 text-sm font-bold focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-amber-400 ' + (i === index ? 'bg-teal-200 text-slate-900' : 'text-white hover:bg-slate-600')}>
-              {volume}
-            </button>
-          ))}
-        </div>
+    <section id="compare" className="not-prose rpo" aria-label="Monthly routing comparison">
+      <div className="rpo-top">
+        <span>Try the portfolio example</span>
+        <button type="button" onClick={reset}>Reset</button>
       </div>
-      <div aria-live="polite" aria-atomic="true" className="p-4 sm:p-6">
-        <div className="mb-2 text-xs font-bold uppercase tracking-widest text-teal-800">Recommended policy</div>
-        <div className="text-xl font-bold tracking-tight">{varies ? 'Switch only for analysis' : 'Keep one path for both requests'}</div>
-        <div className="my-5 grid grid-cols-4 items-center gap-1 text-center text-xs sm:gap-2 sm:text-sm">
-          {['Request', 'Plan', 'Analyse', 'Draft'].map(label => <span key={label} className="py-1 font-semibold text-slate-600">{label}</span>)}
-          {['Routine', 'Investigation'].map((label, i) => (
-            <div key={label} className="contents">
-              <span className="font-semibold">{i ? 'Complex' : 'Routine'}</span>
-              {['Capable', i ? 'Capable' : analysis, 'Small'].map((model, j) => (
-                <span key={j} className={'rounded-lg py-3 font-bold ' + (varies && j === 1 ? (i ? 'bg-teal-800 text-white' : 'bg-teal-100 text-teal-900') : 'bg-slate-100')}>{model}</span>
-              ))}
-            </div>
-          ))}
+      <div className="rpo-inputs">
+        <div className="rpo-buttons" role="group" aria-label="Choose monthly requests">
+          <span>Monthly requests</span>
+          {[2000, 10000, 20000].map(n => <button type="button" key={n} onClick={()=>setVolume(n)} aria-pressed={n===volume}>{count.format(n)}</button>)}
         </div>
-        <div className="border-t border-slate-200 pt-4 text-sm">
-          {([['One fixed path',fixed],['Two paths with upkeep',selective]] as const).map(([label, price]) => (
-            <div key={label} className="mb-4">
-              <div className="mb-1 flex justify-between gap-2"><span>{label}</span><b>${price}</b></div>
-              <div className="h-2 rounded-full bg-slate-100"><div className={'h-full rounded-full ' + (price === Math.min(fixed,selective) ? 'bg-teal-700' : 'bg-slate-400')} style={{width: (100*price/Math.max(fixed, selective))+'%'}} /></div>
-            </div>
-          ))}
-          <strong className="text-teal-800">{varies ? 'Two paths save' : 'One path saves'} ${Math.abs(fixed-selective)} a month.</strong>
+        <div className="rpo-sliders">
+          <label>Routine share <b>{share}%</b>
+            <input type="range" min="10" max="90" step="5" value={share} aria-valuetext={share+' percent'} onChange={e=>setShare(+e.target.value)} />
+          </label>
+          <label>Extra path per month <b>{usd.format(fee)}</b>
+            <input type="range" min="0" max="300" step="10" value={fee} aria-valuetext={usd.format(fee)} onChange={e=>setFee(+e.target.value)} />
+          </label>
         </div>
+        <label className="rpo-check"><input type="checkbox" checked={repair} onChange={e=>setRepair(e.target.checked)} /> Add 10¢ of rework when Small both analyses and drafts a routine answer.</label>
+      </div>
+      <div className="rpo-result" aria-live="polite" aria-atomic="true">
+        <div className="rpo-cap">Recommended policy</div>
+        <div className="rpo-title">{winner.fixed ? 'Keep one path for both requests' : 'Switch only for analysis'}</div>
+        <p>{difference === 0 ? 'Both cost the same. Keep the simpler policy.' : (winner.fixed ? 'One path saves ' : 'Two paths save ') + usd.format(difference) + ' a month.'}</p>
+      </div>
+      <div className="rpo-diagram">
+        <div className="rpo-labels"><span>Plan</span><span>Analyse</span><span>Draft</span></div>
+        <div className="rpo-flow">
+          <svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true">
+            {winner.fixed ? <path d="M45 60H255" /> : <>
+              <path d="M45 60C92 60 76 28 115 28H185C224 28 208 60 255 60"/>
+              <path d="M45 60C92 60 76 92 115 92H185C224 92 208 60 255 60" strokeDasharray="4 4"/>
+            </>}
+          </svg>
+          <span>{model(summary[0])}</span>
+          <div className="rpo-fork">
+            <span><small>{winner.fixed ? 'Both requests' : 'Routine'}</small>{model(summary[1])}</span>
+            {!winner.fixed && <span><small>Complex</small>{model(complex[1])}</span>}
+          </div>
+          <span>{model(summary[2])}</span>
+        </div>
+        <div className="rpo-costs">
+          {[fixed,pair].map(p=><div key={String(p.fixed)}>
+            <div className="rpo-row"><span>{p.fixed ? 'Best fixed path' : 'Best pair including upkeep'}</span><b>{usd.format(p.usd)}</b></div>
+            <div className="rpo-track" aria-hidden="true"><div className={winner===p ? 'best' : ''} style={{width:100*p.usd/Math.max(fixed.usd,pair.usd)+'%'}} /></div>
+          </div>)}
+        </div>
+        <p>{threshold === null ? 'With rework, the cheapest pair has no per-request advantage. Higher volume alone cannot make it cheaper.' :
+          <>Two paths first cost less at <strong>{count.format(threshold)} {threshold === 1 ? 'request' : 'requests'}</strong> per month with these settings.</>}</p>
+        <details>
+          <summary>Inspect all eight monthly costs</summary>
+          <p>Read each code from planning to drafting. C means Capable and S means Small. Matching codes use one fixed path.</p>
+          <table><thead><tr><th>Routine</th><th>Complex</th><th>Cost</th></tr></thead>
+            <tbody>{[...choices].sort((a,b)=>a.total-b.total || Number(b.fixed)-Number(a.fixed)).map(p=>
+              <tr key={p.summary+p.investigation} className={p===winner ? 'chosen' : ''}><td>{p.summary}</td><td>{p.investigation}</td><td>{usd.format(p.usd)}{p===winner ? ' ✓' : ''}</td></tr>)}</tbody>
+          </table>
+        </details>
       </div>
     </section>
   );

@@ -141,4 +141,4 @@ For AI Economics 01, the reading list and article header use the square illustra
 
 ### RoutePathOpt walkthrough
 
-The Engineering Tools collection includes a public explanation of a private offline package. Keep its repository field empty. The two comparison states are illustrative results for the 80/20 portfolio example. Reconcile them with the package before changing the figures. The article and framework link to this page near the evaluation example. No credentials, model calls or private dependencies are needed.
+The Engineering Tools collection links to the RoutePathOpt repository. The article explains the access restriction readers may encounter while the repository is private. The browser comparison works independently of GitHub. The walkthrough includes a GitHub quick start and a direct link to the configuration guide. The example evaluates eight policies with adjustable volume, request mix, upkeep and rework. Reconcile them with the package before changing the figures. The article and framework link to this page near the evaluation example. No credentials or model calls are needed.

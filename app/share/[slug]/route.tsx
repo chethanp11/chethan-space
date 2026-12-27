@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RoutingShare } from '@/components/routing-share';
+import { RoutePathShare, RoutingShare } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
@@ -28,6 +28,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     return new Response(new Uint8Array(readFileSync(file)), {
       headers: { 'Content-Type': 'image/jpeg' }
     });
+  }
+  if (slug === 'routepathopt') {
+    return new ImageResponse(<RoutePathShare />, { width: 1200, height: 630 });
   }
   if (slug === 'routing-assessment-framework') {
     return new ImageResponse(<RoutingShare title={item.title} />, { width: 1200, height: 630 });

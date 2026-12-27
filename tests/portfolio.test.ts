@@ -233,7 +233,7 @@ test('each perspective has its own decision and a real tool or framework', () =>
     assert.equal(item.body.split('<PracticalLink />').length, 2);
     assert.doesNotMatch(JSON.stringify([item, decision, visuals[item.slug]]), /Indiranagar|cycle shop|print shop|furniture|parcel|warehouse|courier|chairs/i);
   }
-  // The private package is introduced in the article body, beside the test counts.
+  // The routing optimiser is introduced in the article body, beside the test counts.
   const links = new Set(Object.values(decisions).map(d => d.related));
   const walkthrough = '/projects/routepathopt';
   const article = getItem('insights','when-is-a-second-model-worth-it')!;
