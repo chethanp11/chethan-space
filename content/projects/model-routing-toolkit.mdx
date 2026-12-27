@@ -1,6 +1,7 @@
 ---
 title: Model Routing Toolkit
 summary: "Can we use a smaller model for the summary and still get the breakdown right? Compare the answers in Routing Optimizer, then test the investment in Routing Decider."
+opening: "Two Python packages to help you find the most cost-efficient model combination for your AI application and determine whether it is worth implementing."
 date: '2026-12-27'
 readingTime: "Hands-on guide"
 tags: [Model routing, AI economics, Python]
@@ -9,32 +10,44 @@ status: Public
 featured: true
 ---
 
+<ToolkitExample>
+
+Your AI application has completed user acceptance testing. The architecture is in place, and the application delivers the expected results.
+
+**Can you reduce its operating cost without compromising quality?**
+
+The Model Routing Toolkit implements the [Routing Decision Engine](/frameworks/routing-decision-engine) through two open-source Python packages. Use them together or independently.
+
 <nav className="route-steps not-prose" aria-label="Python packages">
-<a href="#routing-optimizer"><small>Step 1 · Compare models</small>Routing Optimizer ↓</a>
-<a href="#routing-decider"><small>Step 2 · Price the change</small>Routing Decider ↓</a>
+<a href="#routing-optimizer"><small>01 · Configure, benchmark and compare</small>Routing Optimizer ↓<span>Find the best qualifying model combination. Take away a recommended routing plan.</span></a>
+<a href="#routing-decider"><small>02 · Assess, simulate and decide</small>Routing Decider ↓<span>Evaluate the investment. Decide whether to retain the current setup, gather evidence or pilot.</span></a>
 </nav>
 
-“Summarise what changed in our card portfolio this quarter.” Then, “Which accounts contributed to the increase in losses?” We’ll keep the same application for both questions. The summary needs the right rates and totals. The breakdown must reconcile the older accounts’ $25,000 increase with a $5,000 offset elsewhere.
-
-Install either Python package independently. If you already have a tested assignment, start at [Routing Decider](#routing-decider). Both run locally. Keep credentials, raw prompts and customer data off this website.
-
-<h3 id="browser-experience">How will I use the tools in a browser?</h3>
-
-**Available today.** Launch the local Studio in Routing Optimizer. Import a scenario, compare the paths and select a model to inspect its result. Save the proposal. Routing Decider currently runs through Python or the terminal using a separate financial profile.
-
-**Planned browser workflow**
-
-<div className="route-flow not-prose">
-<div><small>Set up</small>Choose the stages where a model can change and import measured runs.</div>
-<div><small>Monitor</small>Follow the comparison as it runs. Inspect failed answers and save the plan that qualifies.</div>
-<div><small>Recompute</small>Open that plan in Routing Decider. Enter missing costs, change an estimate and compare the updated recommendation.</div>
+<div className="tk-status not-prose" id="browser-experience">
+<strong>Available today</strong>
+<p>Routing Optimizer opens a local browser Studio. Routing Decider runs in Python or the terminal with a separate financial profile.</p>
+<strong>Planned browser workflow</strong>
+<p>The guide below shows the intended experience, including live monitoring, direct plan transfer and a local decision dashboard. Try all three connected examples on this page now. They use illustrative data and make no calls to your application.</p>
 </div>
 
-You’ll be able to revisit an earlier step and rerun it. A change of model needs another quality check. A different engineering estimate only needs a fresh investment calculation.
+### How it works
 
-<h3 id="github">Run the case on your computer</h3>
+<div className="tk-flow not-prose">
+<b>Existing AI application</b>
+<div><strong>Routing Optimizer</strong>Connect or import records → Compare eligible assignments → Check quality, latency and cost</div>
+<b>Qualified plan and evidence</b>
+<div><strong>Routing Decider</strong>Add investment inputs → Calculate payback → Compare scenarios</div>
+<div className="tk-outcomes"><span>Retain</span><span>Gather evidence</span><span>Pilot</span></div>
+</div>
 
-Use Python 3.10 or later, Git and a fresh virtual environment. [Download the card portfolio inputs (ZIP)](/images/routing/cards-v1.zip), extract them and open a terminal in that directory. The commands below pin the two tested 0.1.0 revisions.
+**Your application architecture remains unchanged.** The toolkit evaluates permitted model choices. Your agents, orchestration, prompts, tools, business logic and access controls remain as tested.
+
+<h3 id="github">1. Install and launch</h3>
+
+Use Python 3.10 or later, Git and a fresh virtual environment. Install either package in an approved local environment.
+
+<details className="tk-detail">
+<summary>Install the current packages and open Studio</summary>
 
 ```bash
 python -m venv .venv
@@ -43,13 +56,7 @@ source .venv/bin/activate
 
 On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead.
 
-**What the download contains.** These are local replay files for **cards-v1**. A small test application used SQL and local text classifiers to select answer templates on invented data. It recorded local timings and compared the answers with reference values. The prices, monthly volume and labour rates are illustrative. No provider was billed. This checks the workflow. Commercial model performance needs a separate test.
-
-<div className="route-step">Step 1 · Python package</div>
-
-<h2 id="routing-optimizer">Routing Optimizer</h2>
-
-[Routing Optimizer on GitHub](https://github.com/chethanp11/routepathopt) · [Input guide](https://github.com/chethanp11/routepathopt/blob/main/docs/ASSESSMENT.md) · [Configuration](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md)
+**Routing Optimizer**
 
 ```bash
 python -m pip install "routepathopt[studio] @ git+https://github.com/chethanp11/routepathopt.git@767098c0a4887cd12c2cf7ccac3945912112bd5e"
@@ -57,122 +64,181 @@ python -m playwright install chromium
 routepathopt studio
 ```
 
-<PlannedVideo slot="optimizer" />
+**Routing Decider**
 
-<h3 id="search">Compare the same work</h3>
+```bash
+python -m pip install git+https://github.com/chethanp11/routecostcheck.git@33b0c1c62d175650f972e618cd96f5a95dd591d5
+routecostcheck --help
+```
 
-1. In Studio, choose **Import scenario** and open `workflow.json`. Wait for **Scenario loaded**. The browser works offline.
-2. Select **Compare paths**. Check the matched scores and the rows with missing measurements. Under **Inspect a stage**, select **Small** in the summary column to see the path and its time.
-3. Check both groups. Planning stays on Capable. The current application already uses the best fixed assignment, Medium for both drafts. Only the summary can switch to Small. Breakdown still uses Medium.
+These commands install the revisions used in the worked example. The planned browser launcher for Routing Decider is `routecostcheck studio`.
 
-![Studio showing Capable for both plans, Medium for breakdowns and Small for summaries, with two monthly costs.](/images/routing/optimizer.webp)
+</details>
 
-In this run the search was exact. Two of four possible assignments were allowed and both were evaluated. For a bounded search, describe the winner as the best plan tested and record which choices were excluded. Check `search.mode`, `evaluated_policies` and `recommendation.mapping` in the report.
+<details className="tk-detail">
+<summary>Run the card portfolio example with the current packages</summary>
 
-| Held-out requests | Fixed score | Proposed score | Answered |
-| --- | ---: | ---: | ---: |
-| Summaries | 100 | 100 | 80 of 80 |
-| Breakdowns | 100 | 100 | 20 of 20 |
+[Download the example inputs (ZIP)](/images/routing/cards-v1.zip), extract the files and open a terminal in that folder. These local recordings use SQL and text classifiers on invented data, with illustrative prices and labour rates. No provider was billed.
 
-The selection run recorded 25 stage calls across ten separate requests. The mean local drafting time for summaries was 0.13 ms with Small and 0.10 ms with Medium. These classifiers have no provider token meter. The held-out check used exact reference answers. All 100 passed on both sides. This limited check cannot establish production quality. The [article](/insights/when-is-a-second-model-worth-it) allows for failures and retries in its forecast.
-
-The replay groups shared costs under planning. Its $0.06042 per request includes $0.04 for the planner, $0.02 for expected review and $0.00042 for retries and reserve use. Drafts cost $0.020 on Medium and $0.005 on Small. For 100,000 monthly requests, the common work and drafts cost **$8,042 fixed versus $6,842 selective**. That is $0.08042 versus $0.06842 per accepted answer in this replay. We still need to price repeat calls, the routing operation and the work to support it.
-
-<h3 id="quality">Check a failure before exporting</h3>
-
-Import `regression.json` and compare again. One deliberately lowered summary grade brings the average to 98.75. Look for `summary.score` and `retain_incumbent`. A cheaper answer has failed the agreed test. Investigate the failure before considering a change.
-
-Restore `workflow.json`, compare and choose **Save report** and **Save proposal**. Keep the run ID, revision, group assignments, quality evidence and baseline together. To reproduce the report without the browser, close Studio and run the following command.
+In Studio, select **Import scenario**, open `workflow.json` and choose **Compare paths**. Try `regression.json` to see a quality failure. Restore the original file before saving the proposal. To run from the terminal, close Studio and use the following command.
 
 ```bash
 routepathopt assess --config workflow.json --output plan.json
 ```
 
-### Use an application you own
-
-An API key alone cannot reveal internal stages or grant permission to change them. With read-only access, capture a baseline and stop. To compare alternatives, have the application owner expose the permitted drafting choices in a test environment. Keep orchestration, SQL, skills, prompts and access fixed.
-
-<div className="route-flow not-prose">
-<div><small>Locked</small>Plan and retrieve</div>
-<div><small>Locked</small>Calculate and reconcile</div>
-<div><small>Allowed</small>Choose a drafter</div>
-</div>
-
-Use the [measurement guide](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md) to create a list of calls with `profile_plan` and import recordings by job ID with `collect`. Record provider usage, revisions, elapsed time and charges or dated tariffs. Keep unmeasured values unknown. Freeze the assignments with `freeze_comparison` and grade both sets of final answers on untouched cases. Check coverage, critical errors and the 95th percentile of response time per group. Defer if comparison evidence is incomplete.
-
-<Figure />
-
-[Continue with the qualified plan ↓](#routing-decider)
-
-<div className="route-step">Step 2 · Python package</div>
-
-<h2 id="routing-decider">Routing Decider</h2>
-
-[Routing Decider on GitHub](https://github.com/chethanp11/routecostcheck) · [Assessment inputs](https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md) · [Decision report](https://github.com/chethanp11/routecostcheck/blob/main/docs/DECISION.md)
-
-Start with a nominated plan or [compare models first](#routing-optimizer). The tested release uses a terminal or Python. Run the installation in the active environment.
-
-```bash
-python -m pip install git+https://github.com/chethanp11/routecostcheck.git@33b0c1c62d175650f972e618cd96f5a95dd591d5
-```
-
-<PlannedVideo slot="decider" />
-
-### Carry the same plan forward
-
-The two files have different formats. The first report cannot be passed directly as a financial profile. The download includes a prepared profile for **cards-v1**. To bring your own evidence, generate a blank profile in a new directory and populate it from your records.
-
-```bash
-routecostcheck --blank-profile > my-profile.json
-```
-
-| From the technical comparison | Where it goes in the financial profile |
-| --- | --- |
-| Plan revision and group assignments | Set the candidate version and each group’s primary models under `designs`. |
-| Actual assignment and fixed alternative | Record both when different. Here `current` is already fixed. |
-| Usage, attempts and prices | Carry calls and rates by stage. Add each incremental charge once. |
-| Reviewed final answers | Keep case IDs, scoring rules and grades with the [paired pilot evidence](https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md). |
-
-### See what a missing cost does
+The example includes a matching financial profile. Routing Decider currently requires this separate profile. Start with a missing engineering rate, supply the complete costs, then compare a higher estimate.
 
 ```bash
 routecostcheck --profile missing.json --decision
-```
-
-![Terminal output withholding the recommendation, net benefit and payback because evidence is missing.](/images/routing/missing.webp)
-
-Look for `roles.engineer`. The estimate includes 80 hours but the rate is unknown. The program withholds the decision. Enter a rate from your own team. In the download, `investment.json` already supplies the illustrative $60 an hour.
-
-### Recompute and export
-
-```bash
 routecostcheck --profile investment.json --options options.json --decision
-routecostcheck --profile investment.json --options options.json --decision --json --output decision.json
+routecostcheck --profile higher.json --options revised.json --decision
 ```
 
-![Terminal output comparing choice with current, forecasting 4,800 dollars net and first payback in month 12.](/images/routing/investment.webp)
+</details>
 
-<div className="route-ledger not-prose">
-<div>Cheaper model calls per month<strong>+$1,200</strong></div>
-<div>Repeats and routing<strong>−$90 − $100</strong></div>
-<b>Execution benefit<strong>+$1,010</strong></b>
-<div>Extra support and release evaluation<strong>−$310 − $300</strong></div>
-<b>Operating benefit<strong>+$400 a month</strong></b>
-<div>Build and integration · 80 hours × $60<strong>−$4,800 once</strong></div>
-<b>24 months × $400 less setup<strong>+$4,800</strong></b>
+#### Your assessment workspace
+
+In the planned local workspace, start a **new assessment**, connect an authorised test environment, import recorded runs or **resume** a saved version. Your evidence and reports stay local. Keep credentials and application data off this website.
+
+<div className="route-step">01 · Find a qualifying plan</div>
+
+<h2 id="routing-optimizer">Routing Optimizer</h2>
+
+**Which model should I use at each stage of my application?**
+
+Routing Optimizer compares eligible assignments against your application and identifies the lowest-cost qualifying plan among those tested.
+
+[View on GitHub ↗](https://github.com/chethanp11/routepathopt) · [Configuration](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md) · [Performance measurement](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md)
+
+<PlannedVideo slot="optimizer" />
+
+### 2. Connect your application
+
+Connect an authorised test environment or import recorded execution traces. An API key alone may provide access only to the final answer. To compare models, the application owner must expose the eligible stages and permit testing alternatives.
+
+Consider the conversational analytics application from our [main article](/insights/when-is-a-second-model-worth-it). Can a smaller model handle routine portfolio summaries while a more capable model provides the segment breakdown behind the increase in credit losses?
+
+<WorkflowLab />
+
+#### Configure your assessment
+
+| Configuration | What to select |
+| --- | --- |
+| Application and environment | Conversational analytics in UAT |
+| Request groups | Summary and detailed analysis |
+| Eligible models | Permitted deployments at each stage |
+| Quality requirements | Acceptance criteria and mandatory checks |
+| Evaluation data | Representative requests and separate, unseen test cases |
+| Benchmark limits | Time and spend limits |
+
+Provide the evaluation requirements and applicable commercial rates. Capture actual token consumption, response times, retries and model behaviour during testing wherever available. Resolve missing evidence before relying on a recommendation.
+
+### 3. Run and monitor the benchmark
+
+In the planned workspace, select **Validate configuration**, review the proposed tests and choose **Start benchmark**. Follow execution as measurements arrive from your test environment.
+
+<figure className="tk-monitor not-prose">
+<figcaption>Live benchmark dashboard <small>Planned interface · Illustrative snapshot</small></figcaption>
+<div className="tk-stats"><span>Test progress<b>75%</b></span><span>Combinations<b>6 of 8</b></span><span>Budget<b>Within limit</b></span></div>
+<progress value="75" max="100" aria-label="Illustrative benchmark progress">75%</progress>
+<div><span>Baseline measurement</span><b>Completed</b></div>
+<div><span>Model profiling</span><b>Completed</b></div>
+<div><span>Alternative assignments</span><b>Running</b></div>
+<div><span>Final quality validation</span><b>Pending</b></div>
+<div><span>Recommendation</span><b>Pending</b></div>
+</figure>
+
+The snapshot shows a larger benchmark. The card example has two eligible assignments. Monitor input and output tokens, cost, latency, scores by request type and remaining budget. Select an execution to inspect retries, fallback or failures. If live events are unavailable, the workspace identifies the latest imported records as a snapshot.
+
+<h3 id="search">4. Compare results and select a plan</h3>
+
+Compare the existing application, the best fixed assignment and eligible selective plans on the same requests. In this example, the existing application already uses the best fixed assignment. Only the model drafting routine summaries changes.
+
+<div id="quality"><ComparisonLab /></div>
+
+#### Continue to Routing Decider
+
+In the planned workflow, use **Inspect results** to examine failed answers. Choose **Change models** and **Run again** to retest an eligible alternative. A change of model requires fresh evidence.
+
+When the plan qualifies, select **Open in Routing Decider**. Review and confirm the transfer of assignments, baseline, quality evidence and execution measurements. For separate installations, export the assessment and import it locally.
+
+<Figure />
+
+[Continue to the investment assessment ↓](#routing-decider)
+
+<div className="route-step">02 · Evaluate the investment</div>
+
+<h2 id="routing-decider">Routing Decider</h2>
+
+**Is the recommended routing plan worth implementing?**
+
+Routing Decider evaluates whether the financial benefit justifies the additional cost of implementation, testing and ongoing maintenance.
+
+[View on GitHub ↗](https://github.com/chethanp11/routecostcheck) · [Assessment inputs](https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md) · [Decision report](https://github.com/chethanp11/routecostcheck/blob/main/docs/DECISION.md)
+
+<PlannedVideo slot="decider" />
+
+### 5. Complete the investment assessment
+
+In the planned browser workspace, open a plan from Routing Optimizer or import an independently evaluated assignment. Verify the version and baseline, then select any incomplete item to provide the missing information.
+
+<div className="tk-ready not-prose">
+<strong>Assessment readiness · Example</strong>
+<div><span>Model assignments and baseline</span><b>Imported</b></div>
+<div><span>Final answer quality</span><b>Verified</b></div>
+<div><span>Execution expenditure</span><b>Imported</b></div>
+<div><span>Engineering hours and rate</span><b>Input required</b></div>
+<div><span>Support and evaluation</span><b>Input required</b></div>
+<div><span>Expected application life</span><b>Input required</b></div>
 </div>
 
-The operating bill moves from **$8,542 to $8,142**. The recommendation is to pilot the change. Month 12 recovers the investment. The report is a forecast. Keep the exported decision with its input version and use a new filename for the next run.
+An unknown cost stays unknown. The recommendation remains on hold until the required evidence is available. Once complete, select **Calculate investment benefit**.
 
-### Change the investment, keep the models
+### 6. Review the recommendation
 
-```bash
-routecostcheck --profile higher.json --options revised.json --decision
-routecostcheck --profile investment.json --options worse.json --decision
-```
+In the starting example, cheaper model calls save $1,200 per month. Additional retries and routing leave **$1,010**. After support and evaluation, operating expenditure falls from **$8,542 to $8,142** per month.
 
-At $150 an hour the same work costs $12,000 upfront. Over two years the plan loses **$2,400**. Keep the current assignment. The revised file binds the same grades to the changed financial inputs. Reusing stale evidence without checking the revision can invalidate the run.
+The $400 monthly benefit recovers the $4,800 setup cost in 12 months. The forecast supports a controlled pilot. Validate the projected savings on real application traffic before any wider implementation.
 
-The last command tests a separate failure. Reducing one candidate grade triggers a quality hold. Return to [Routing Optimizer](#routing-optimizer) when technical evidence changes. If only an estimate changes, update the financial profile and verify its evidence again.
+### 7. Change the assumptions and reassess
 
-[Review the decision criteria](/frameworks/routing-decision-engine#matched-quality) · [Change the economic assumptions](/frameworks/routing-decision-engine#design) · [Return to the article](/insights/when-is-a-second-model-worth-it#engineering)
+In the planned dashboard, pin the original assessment, edit a financial assumption and select **Recompute**. Save the revised scenario alongside the original or export a decision report with its supporting evidence.
+
+Try raising the engineering rate from $60 to $150 an hour below. The 80-hour build now costs $12,000. Payback moves to month 30, beyond the application’s 24-month life. The projected net benefit changes from **+$4,800 to −$2,400**.
+
+**The technical recommendation stays the same. The investment decision reverses.**
+
+<InvestmentExample />
+
+### What happens when something changes?
+
+<div className="tk-retest not-prose">
+<div><small>Model, workload mix or quality changes</small><strong>Routing Optimizer</strong>Revalidate the assignments and final answers.</div>
+<div><small>Engineering or maintenance costs change</small><strong>Routing Decider</strong>Recompute the investment with the qualified plan.</div>
+<b>Compare with the previous assessment and save the revised decision.</b>
+</div>
+
+If prices change, check whether another model now qualifies at a lower cost. Financial estimates alone can be reassessed while the technical evidence remains valid. Neither tool deploys changes to your application.
+
+### Start using the Model Routing Toolkit
+
+Both packages are open source under the MIT licence.
+
+<div className="tk-repos not-prose">
+<div>
+<strong>Routing Optimizer</strong><span>Find the best qualifying combination.</span>
+
+[GitHub and installation ↗](https://github.com/chethanp11/routepathopt#readme) · [User guide](https://github.com/chethanp11/routepathopt/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routepathopt/blob/main/docs/REFERENCE.md)
+
+</div>
+<div>
+<strong>Routing Decider</strong><span>Determine whether the investment is justified.</span>
+
+[GitHub and installation ↗](https://github.com/chethanp11/routecostcheck#readme) · [User guide](https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routecostcheck/blob/main/docs/API.md)
+
+</div>
+</div>
+
+[Read the main article](/insights/when-is-a-second-model-worth-it) · [Review the decision criteria](/frameworks/routing-decision-engine#matched-quality) · [Explore the framework](/frameworks/routing-decision-engine)
+
+</ToolkitExample>

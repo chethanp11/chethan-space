@@ -24,8 +24,8 @@ export function JourneyNav({ slug }: { slug: string }) {
 const slots = {
   optimization: ['Concept · 3 min', 'How Do You Find the Best Model Combination?', 'Follow the existing workflow, rule out unsuitable assignments and see why the cheapest answer can fail the quality check.'],
   decision: ['Concept · 3 min', 'When Is a Cheaper Routing Plan Worth Implementing?', 'Watch the investment recover over time, then see how an earlier retirement date can reverse the decision.'],
-  optimizer: ['Screen walkthrough', 'Getting started with Routing Optimizer', 'Install and launch, bring in measured runs, choose eligible models, follow progress, check final answers and export the plan.'],
-  decider: ['Screen walkthrough', 'Getting started with Routing Decider', 'Load the same plan, fill a missing cost, recompute payback, compare a revised scenario and export the decision.'],
+  optimizer: ['Screen walkthrough · 3 min', 'Getting Started with Routing Optimizer', 'Can I reduce model expenditure without compromising application quality? Connect an application, monitor a benchmark, compare results and export a qualified plan.'],
+  decider: ['Screen walkthrough · 3 min', 'Getting Started with Routing Decider', 'If model routing saves $1,200 a month, should I implement it? Import a plan, complete missing costs, read the dashboard and see how a higher engineering rate reverses the decision.'],
 } as const;
 
 type Slot = keyof typeof slots;

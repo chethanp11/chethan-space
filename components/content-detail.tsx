@@ -1,3 +1,4 @@
+import { ToolkitExample, WorkflowLab, ComparisonLab, InvestmentExample } from './routing/toolkit';
 import { EngineExample, Architecture, QualityLab, AssignmentLab, InvestmentLab, Verdict } from './routing/engine';
 import { Workflow, ModelChoices } from './routing/article-figures';
 import { RoutingChoice, CombinationGrid } from './routing/article-interactive';
@@ -45,12 +46,12 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
       <HomeBack href={backHref} label={backLabel} />
       <div className="wrap pt-5" id={routing ? "routing-start" : undefined}>
         <div className={`feature-banner palette-${visual?.ink ?? 'blue'}`}>
-          <PageBanner embedded tone={tone} eyebrow={part ? item.category + ' · ' + partLabel(part) + ' of ' + series.length : item.category} title={item.title} description={item.summary}>
+          <PageBanner embedded tone={tone} eyebrow={part ? item.category + ' · ' + partLabel(part) + ' of ' + series.length : item.category} title={item.title} description={item.opening ?? item.summary}>
             {topic && item.status && (
               <p className="preview-note"><strong>You’re reading a preview.</strong> {item.status}.</p>
             )}
             <div className="byline">
-              {!routing && (item.slug === 'model-routing-toolkit' ? <a className="more" href="#routing-optimizer">Start the guide ↓</a> : <span>Example</span>)}
+              {!routing && (item.slug === 'model-routing-toolkit' ? <a className="more" href="#github">Start the guide ↓</a> : <span>Example</span>)}
               {topic && !routing && <a className="more" href="#resources">Related resources &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
@@ -67,6 +68,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             components={{
               ...mdxComponents,
               PlannedVideo, RoutingInteractions,
+              ...(item.slug === 'model-routing-toolkit' && { ToolkitExample, WorkflowLab, ComparisonLab, InvestmentExample }),
               ...(routing === 'tool' && { EngineExample, QualityLab, AssignmentLab, InvestmentLab, Verdict }),
               ...(routing === 'article' && { Workflow, ModelChoices, CombinationGrid }),
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),

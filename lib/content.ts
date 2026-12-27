@@ -26,6 +26,7 @@ export type ContentMeta = {
 };
 
 export type ContentItem = ContentMeta & {
+  opening?: string;
   body: string;
 };
 
@@ -74,6 +75,7 @@ export function getCollection(kind: ContentKind): ContentItem[] {
         coverImage: typeof data.coverImage === 'string' ? data.coverImage : undefined,
         featureImage: typeof data.featureImage === 'string' ? data.featureImage : (typeof data.coverImage === 'string' ? data.coverImage : undefined),
         readingTime: typeof data.readingTime === 'string' ? data.readingTime : readingTime(content).text,
+        opening: typeof data.opening === 'string' ? data.opening : undefined,
         body: content
       } satisfies ContentItem;
     })
