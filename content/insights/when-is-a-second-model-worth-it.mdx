@@ -1,49 +1,99 @@
 ---
 title: When Is Model Routing Worth the Cost?
-summary: "A routine summary and a difficult follow-up can arrive in the same conversation. Should we pay for the same model to answer both?"
-readingTime: "3 min read"
+summary: "Using a less expensive model can reduce the cost of an AI application. Introducing multiple models can increase it. How do we decide when routing makes sense?"
+readingTime: "6 min read"
 date: '2026-12-25'
 tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
 category: AI Economics
 economicsPart: 1
 ---
+
+<div className="mr-intro">
+<Para>One of the first things we tend to look at when optimising the cost of an AI application is the model being used.</Para>
+<Para>Do we really need the most capable model for every request? Could we use a smaller model for simpler tasks and reserve the more capable model for complex ones?</Para>
+<Para>It sounds like a fairly straightforward optimisation.</Para>
+<Para>However, every additional model we introduce brings another set of decisions, evaluations and maintenance requirements. At some point, the cost of managing these choices could outweigh the savings they generate.</Para>
+<Para><strong>So, how far should we go with model routing?</strong></Para>
+</div>
+
 <section className="route-chapter" id="decision">
 <h2>Why use the most capable model for every request?</h2>
-<Para>Imagine an analyst looking at a quarterly card portfolio report. The application has already retrieved the figures and checked the totals. All the analyst wants is a short summary.</Para>
-<div className="route-exchange" id="workflows">
-<blockquote>“What changed this quarter?”</blockquote>
-<Para>Arrears fell, but losses rose.</Para>
-<blockquote>“Which accounts contributed to the rise in losses?”</blockquote>
-<Para>Losses on older accounts increased. Lower losses on other accounts partly offset that increase.</Para>
+<Para>Consider a conversational analytics application that helps business users analyse their credit card portfolio.</Para>
+<Para>A user asks two questions in the same conversation.</Para>
+<div className="mr-dialogue">
+<blockquote>What changed in our credit card portfolio this quarter?</blockquote>
+<Para>Delinquency rates declined, while overall credit losses increased.</Para>
 </div>
-<Para>The first answer needs the direction of change. The follow-up needs a breakdown that adds up to the change in the total. A model that writes a good summary may simply repeat it when the analyst asks for the breakdown.</Para>
+<Para>The user then follows up.</Para>
+<div className="mr-dialogue">
+<blockquote>If delinquency rates declined, which segments contributed to the increase in credit losses?</blockquote>
+<Para>The application needs to identify the contributing segments, reconcile their movements with the overall increase and distinguish observations from possible explanations.</Para>
+</div>
+<Para>Both questions are directed at the same application. However, the level of reasoning required could be quite different.</Para>
+<Para>The application itself may also involve multiple stages.</Para>
+<Workflow />
+<Para>Some stages may require sophisticated reasoning. Others may involve relatively straightforward interpretation or summarisation.</Para>
+<Para>If we are using the most capable model across every model-dependent stage, there is a reasonable possibility that we are paying for capabilities we do not always need.</Para>
+<Para>That is where the opportunity for optimisation begins.</Para>
 </section>
 
 <section className="route-chapter" id="choices">
 <h2>Would a simpler change do the job?</h2>
-<Para>I’d first try a smaller model on both questions and compare the answers with what the application produces today. If it answers both just as well, we can replace the current model and leave the application alone.</Para>
-<Para>If the smaller model struggles with the follow-up, try one writer that can handle both requests at a lower cost. With a good enough writer, there’s no need to choose a model every time someone asks a question.</Para>
+<Para>Before introducing model routing, I would explore whether we could achieve the same outcome through a simpler change.</Para>
+<Para>Could a less expensive model handle the entire application while maintaining the expected quality?</Para>
+<Para>If it cannot, could we assign different models to different stages of the application and keep those assignments fixed?</Para>
+<Para>For instance, we could retain a more capable model for planning while using a smaller model for generating summaries.</Para>
+<ModelChoices />
+<Para>A fixed assignment could potentially deliver a significant portion of the available savings while keeping the application relatively simple.</Para>
+<Para>If that works, do we really need dynamic routing?</Para>
 </section>
 
 <section className="route-chapter" id="architecture">
 <h2>Where does selective routing help?</h2>
-<Para>Suppose most requests are summaries. The smaller model handles them well, but we still need the stronger writer for breakdowns. This is where I’d consider letting the application choose a writer for each request.</Para>
+<Para>The case for selective routing becomes stronger when the complexity of requests varies considerably within the same application.</Para>
+<Para>Consider the response generation stage of our conversational analytics application.</Para>
+<Para>A smaller model may be perfectly capable of summarising a standard portfolio report. However, it may struggle to explain an unusual movement involving multiple segments, conflicting indicators and exceptions.</Para>
+<Para>We could continue using the more capable model for every response.</Para>
+<Para>Alternatively, we could introduce routing specifically at this stage.</Para>
 <div id="selective-routing">
 <Figure />
 </div>
-<Para id="replay">The application still plans the work, runs the same queries and checks the figures. Only the writer changes. Watch what happens when the application misses the second part of the question.</Para>
+<Para>The application continues to use its existing orchestrator, planner, agents, tools and business logic. We are only exploring whether the model used at a particular stage can change.</Para>
+<Para>We could extend the same approach to other stages where the application allows model selection.</Para>
+<Para>However, there is an important question to consider.</Para>
+<Para className="mr-insight"><strong>Should we introduce routing everywhere we can, or only where it creates sufficient value?</strong></Para>
+<Para>My preference would be to start with the latter.</Para>
+<div id="replay">
 <div className="movie" id="video-planner">
 <Video topic="routingPlanner" />
 <div className="chap">
 <a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s"><b>01:22</b> Missing breakdown →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s"><b>01:57</b> Switch or stop →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s"><b>02:18</b> Shared service →</a>
 </div>
 </div>
+</div>
 </section>
 
 <section className="route-chapter" id="evaluation">
 <h2>What extra work does a second model create?</h2>
-<Para>Suppose we change one instruction on Friday. Every answer must now explain which account groups moved in opposite directions. With one writer there is one set of answers to check. With two, we have to check both writers and whether the application chose the right one.</Para>
-<Para>Even a model used occasionally adds work at every release. The video shows how quickly the number of combinations grows.</Para>
+<Para>When we introduce another model, we also introduce another set of behaviours that the application needs to accommodate.</Para>
+<Para>A prompt that works well with one model may produce a different result with another. A model that performs well on routine requests may struggle with exceptions. The routing mechanism itself may occasionally select the wrong model.</Para>
+<Para>As the number of models and stages increases, so does the number of possible combinations.</Para>
+<h3 className="mr-subhead">How quickly can the combinations grow?</h3>
+<Para>Assume every model-dependent stage can independently use any of the available models.</Para>
+<CombinationGrid />
+<Para>With five stages and three model choices at each stage, we could theoretically have 243 different model assignments.</Para>
+<Para>We may never need to evaluate every combination. In practice, we would want to eliminate unsuitable combinations early and focus on a smaller number of promising ones.</Para>
+<Para>Even then, there is additional work involved.</Para>
+<dl className="mr-work">
+<div><dt>Engineering</dt><dd>Integrating models and implementing routing logic</dd></div>
+<div><dt>Evaluation</dt><dd>Testing individual models and end-to-end outcomes</dd></div>
+<div><dt>Monitoring</dt><dd>Tracking quality, latency, cost and routing behaviour</dd></div>
+<div><dt>Fallback</dt><dd>Managing unsuccessful responses and incorrect selections</dd></div>
+<div><dt>Maintenance</dt><dd>Adapting to changes in models, prompts and application logic</dd></div>
+</dl>
+<Para>Much of this work continues throughout the life of the application.</Para>
+<Para>Every time we change a prompt, introduce a new capability or upgrade a model, we may need to revisit some of these decisions.</Para>
+<Para>This is where the economics of model routing start to become interesting.</Para>
 <div className="movie" id="video-evaluation">
 <Video topic="routing" />
 <div className="chap">
@@ -54,30 +104,54 @@ economicsPart: 1
 
 <section className="route-chapter" id="economics">
 <h2>When does a lower model bill actually save money?</h2>
-<Para>If the analyst has to ask twice, count both attempts. If someone has to repair the breakdown, count that time too. Compare what it costs to get an answer the analyst can use.</Para>
-<Para>Now consider two teams. One produces thousands of similar summaries every day. The other produces a handful each quarter. Both might save the same amount per draft. The first team has a much better chance of covering the work of building and maintaining the route.</Para>
+<Para>Imagine two teams implementing exactly the same routing strategy.</Para>
+<Para>One team processes thousands of requests every day. The other uses the application for a small number of monthly management reports.</Para>
+<Para>Both teams achieve the same saving per request.</Para>
+<Para>Would it make economic sense for both teams to invest in routing?</Para>
+<Para>Possibly not.</Para>
+<Para>The first team has considerably more opportunities to recover the cost of building and maintaining the routing capability.</Para>
+<Para>The second team may find it more economical to continue using a single, more capable model.</Para>
+<figure className="mr-figure mr-ledger">
+<figcaption>Understanding the economics of routing</figcaption>
+<ol>
+<li><b>Start</b> Savings from model selection for the same work</li>
+<li><b>Deduct</b> Retries, fallback, corrections and human review</li>
+<li><b>Compare</b> Savings per accepted outcome at the same quality</li>
+<li><b>Multiply</b> By the expected number of accepted outcomes over the application’s remaining life</li>
+<li><b>Deduct</b> Evaluation, monitoring, maintenance and implementation costs over that period</li>
+</ol>
+<div className="mr-result"><strong>Is there a net benefit?</strong><span>Yes → Consider implementation</span><span>No → Retain the simpler approach</span></div>
+</figure>
+<Para>There is another consideration that I believe is equally important.</Para>
+<Para>We need to compare the cost of producing an acceptable business outcome at an equivalent level of quality.</Para>
+<Para>If a smaller model generates an answer that requires another request, additional validation or manual correction, all of that effort needs to be included in the comparison.</Para>
+<Para>We also need to consider how long the application is likely to remain in use.</Para>
+<Para>A routing strategy that takes two years to recover its implementation cost may have limited value if the application is likely to undergo a significant redesign within the next year.</Para>
+<Para className="mr-insight"><strong>A reduction in model expenditure is only one component of the overall economic benefit.</strong></Para>
 <div className="movie" id="video-economics">
 <Video topic="routingEconomics" />
 <div className="chap">
 <a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=78s"><b>01:18</b> Compare costs →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s"><b>01:58</b> Three releases →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=139s"><b>02:19</b> Consistency falls →</a>
 </div>
 </div>
+<details className="mr-practice">
+<summary>Try the video example with different volumes and prices</summary>
 <div className="story-options" id="scenarios">
 <details id="simulator">
-<summary>Optional · Try the routing simulator</summary>
+<summary>Try the routing simulator</summary>
 <div className="lab">
 <Para>Compare a single model, fixed assignments and selective routing. Try more frequent releases to see how the recommendation changes. The example uses illustrative prices.</Para>
 <PortfolioLab />
 </div>
 </details>
 <details id="calculator">
-<summary>Optional · Change model prices</summary>
+<summary>Change model prices</summary>
 <div className="routing-article">
 <RoutingInteractions kind="article" />
 <figure>
 <figcaption>Model pricing simulator</figcaption>
 <Para>What if the price of Medium falls faster than the price of Small?</Para>
-<Para className="note">Example rates in USD per million tokens. Each call uses 2,000 input and 500 output tokens. The rest of the article keeps the original assumptions.</Para>
+<Para className="note">Example rates in USD per million tokens. Each call uses 2,000 input and 500 output tokens. These inputs apply only to this exercise.</Para>
 <div className="snap">
 <Para><strong>Compare prices</strong> · 100,000 requests per month, one release and a 24-month life.</Para>
 <input type="radio" id="sc0" name="snap" defaultChecked /><label htmlFor="sc0">Baseline</label><input type="radio" id="sc1" name="snap"  /><label htmlFor="sc1">All prices halved</label><input type="radio" id="sc2" name="snap"  /><label htmlFor="sc2">Small halved</label><input type="radio" id="sc3" name="snap"  /><label htmlFor="sc3">Medium halved</label>
@@ -123,19 +197,37 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </div>
 </details>
 </div>
+</details>
 </section>
 
 <section className="route-chapter" id="rule">
 <h2>So, when would I introduce routing?</h2>
-<Para>I’d keep the simpler option unless I could answer yes to two questions.</Para>
-<ol className="route-questions">
-<li>Can we lower the cost of producing an accepted answer while keeping the same quality on both questions?</li>
-<li>Will the saving cover the build, testing and upkeep while we still use this application?</li>
-</ol>
-<Para>That order matters. A cheaper answer that misses the breakdown fails the first test. A good answer that saves too little to justify the effort fails the second.</Para>
+<Para>I would approach this as two separate decisions, taken in a specific sequence.</Para>
+<h3 className="mr-subhead">First, find the best model combination.</h3>
+<Para>Keep the application and its intended behaviour intact. Identify the stages where model selection is possible. Evaluate different combinations against the same set of representative requests.</Para>
+<Para>Establish whether we can reduce the cost of delivering an acceptable outcome while maintaining the required quality, reliability and response time.</Para>
+<h3 className="mr-subhead">Then, decide whether it is worth implementing.</h3>
+<Para>Take the best qualifying combination and compare it with the best simpler alternative.</Para>
+<Para>Account for the investment required to build, evaluate, operate and maintain the routing capability. Consider the expected workload and the remaining life of the application.</Para>
+<figure className="mr-figure mr-decision">
+<figcaption>Existing AI application</figcaption>
+<div><a href="/frameworks/routing-decision-engine#routing-optimization">01 · Routing Optimization</a><strong>Can we reduce cost while preserving quality?</strong><span>No → Retain the simpler approach</span></div>
+<b>Yes ↓</b>
+<div><a href="/frameworks/routing-decision-engine#routing-decision">02 · Routing Decision</a><strong>Do the savings justify the investment?</strong><span>No → Retain the simpler approach</span></div>
+<b>Yes ↓</b>
+<strong>Pilot and validate the routing strategy</strong>
+</figure>
+<Para>There will be applications where a single model is sufficient. There will be others where a fixed combination of models delivers most of the benefit. And there will be applications where selective routing creates substantial economic value.</Para>
+<Para>All three are perfectly reasonable outcomes.</Para>
+<Para>The ability to route between multiple models is becoming increasingly accessible. The more interesting engineering challenge is determining where that capability is worth introducing.</Para>
+<Para className="mr-insight"><strong>I would optimise the model selection first and make the investment decision second. Sometimes, the best outcome of a routing optimisation exercise may be a decision to keep the application exactly as it is.</strong></Para>
 </section>
+
+<div className="mr-end">
+<h3 className="mr-subhead">Where do we go from here?</h3>
+<Para>How do we identify the best model combination without evaluating every possible path? How do we establish that the quality of the output has been preserved? And how do we determine whether the resulting savings justify the investment?</Para>
+<Para>The <strong>Routing Decision Engine</strong> brings these questions together into a two-stage framework that can be applied to an existing AI application.</Para>
+</div>
 <a className="route-next" id="engineering" href="/frameworks/routing-decision-engine">
-<small>Next · The framework</small>
 <strong>Explore Routing Decision Engine <span aria-hidden="true">→</span></strong>
-<span>Work through both questions using the same card portfolio.</span>
 </a>

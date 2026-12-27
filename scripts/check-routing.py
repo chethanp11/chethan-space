@@ -78,6 +78,17 @@ def check_page(index, path):
 
 def article_tests():
     visit(article)
+    for index, expected in [(1, "breakdown"), (2, "omits"), (0, "correctly")]:
+        page.locator(".mr-route button").nth(index).click()
+        expect(page.locator(".mr-route [aria-live]")).to_contain_text(expected)
+    grid = page.locator("#combinations")
+    expect(grid.locator("output strong")).to_have_text("243")
+    for i in [0, 7, 13, 14]:
+        grid.locator("button").nth(i).press("Enter")
+        count = (i % 3 + 1) ** (i // 3 + 1)
+        expect(grid.locator("output strong")).to_have_text(str(count))
+        expect(grid.locator('circle[fill="#58e0c3"]')).to_have_count(count)
+    page.locator(".mr-practice > summary").click()
     page.locator("#calculator > summary").click()
     result = page.locator("#calcView")
     for label in ("$8,542","$8,142","Month 12"):

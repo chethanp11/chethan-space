@@ -54,3 +54,16 @@ test('the two stories have six questions and one closing action in order', () =>
     assert.ok(end.trim().endsWith('</a>'));
   }
 });
+
+test('the article compares alternatives, counts the additional work and leads into both decisions', () => {
+  const order = ['<Workflow />','<ModelChoices />','<Figure />','video-planner','<CombinationGrid />',
+    '243 different model assignments','<dt>Engineering','<dt>Evaluation','<dt>Monitoring','<dt>Fallback',
+    '<dt>Maintenance','video-evaluation','video-economics','/frameworks/routing-decision-engine#routing-optimization',
+    '/frameworks/routing-decision-engine#routing-decision','Explore Routing Decision Engine'];
+  let previous = -1;
+  for (const part of order) {
+    const position = article.indexOf(part);
+    assert.ok(position > previous,part);
+    previous = position;
+  }
+});
