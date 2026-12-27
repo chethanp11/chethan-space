@@ -87,6 +87,7 @@ def article_tests():
         film = page.locator("#video-"+anchor)
         expect(film.locator('a[href="https://www.youtube.com/watch?v='+code+'"]')).to_have_count(1)
         poster=film.locator(".player img")
+        expect(film.locator(".duration")).to_have_css("color","rgb(255, 255, 255)")
         poster.scroll_into_view_if_needed()
         expect(poster).to_have_js_property("complete",True)
         assert poster.evaluate("i=>i.naturalWidth") > 0
@@ -110,6 +111,7 @@ def framework_tests():
     page.locator("details:has(#floor) > summary").last.click()
     page.locator("#floor").fill("100")
     expect(result).to_contain_text("Hold for review")
+    expect(page.locator("#apply")).to_be_disabled()
     page.locator("#m10").fill("")
     expect(result).to_contain_text("Check the assignment inputs")
     expect(page.locator("#evalView")).to_contain_text("Check the assignment inputs")
@@ -117,6 +119,7 @@ def framework_tests():
     expect(result).to_contain_text("$8,142")
     page.locator("#analysis-variation > summary").click()
     variation=page.locator(".rpo")
+    expect(variation.locator(".rpo-fork small").first).to_have_css("color","rgb(255, 255, 255)")
     for label in ["$240","$80","$160","3,334"]:
         expect(variation).to_contain_text(label)
     variation.get_by_text("2,000",exact=True).click()

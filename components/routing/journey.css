@@ -28,3 +28,15 @@
  .route-ledger>* {flex-direction:column;gap:3px}
  .route-ledger strong {text-align:left}
 }
+
+/* Keep simulation control styles off the player and the separate comparison. */
+.routing-article .movie button.video-poster {padding:0;border:0;border-radius:inherit;background:#102441;color:white}
+.routing-article .movie .video-poster .duration {color:white;background:#07152e}
+.routing-tool .rpo-top button {background:transparent;color:#b1fff1;border-color:#78b9b1}
+.routing-tool .rpo-fork small {color:inherit}
+.routing-tool .modules {flex-wrap:wrap}
+.routing-article .sense {container-type:inline-size}
+@container (max-width:420px) {
+ .routing-article .sense button {grid-template-columns:minmax(0,1fr) auto;gap:7px}
+ .routing-article .sense .track {grid-row:2;grid-column:1/-1;height:10px}
+}
