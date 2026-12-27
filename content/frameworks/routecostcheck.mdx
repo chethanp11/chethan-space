@@ -37,6 +37,7 @@ repository: routecostcheck
 <Para>Install RouteCostCheck from GitHub and run the comparison offline. It checks which strategies meet your requirements, then compares their costs over the period you choose. Change the prices or workload mix and check whether the recommendation holds.</Para>
 <div className="git-actions">
 <a className="route-action" href="https://github.com/chethanp11/routecostcheck" target="_blank" rel="noopener noreferrer">Get RouteCostCheck on GitHub →</a>
+<a href="#matched-quality">Use your own evidence →</a>
 <a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md" target="_blank" rel="noopener noreferrer">Plan a paired pilot →</a>
 </div>
 </div>
@@ -277,19 +278,34 @@ Your assessment
 <button className="primary" id="retireDemo">Test retiring Small <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a href="/insights/when-is-a-second-model-worth-it#rule">Read the pilot decision <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14"/></svg></a>
 </div>
 </section>
+<section className="resources" id="matched-quality">
+<h2>From simulation to an actual assessment</h2>
+<Para>The browser uses example prices so you can see what would change the decision. For your own workflow, start with a blank profile. The offline package uses your inputs and test records. It makes no calls to model providers.</Para>
+<DecisionSteps kind="evidence" />
+<h3>Does the cheaper path hold up?</h3>
+<Para>Keep the current workflow and the best fixed alternative. If you need help choosing a candidate, <a href="/projects/routepathopt#compare">compare stage assignments in RoutePathOpt</a>. Bring one candidate back with its own measured charges. Include development, evaluation, release checks, upkeep and reviewer time once. Adding the two packages’ savings would count the same work twice.</Para>
+<Para>Freeze the three designs before testing. Have reviewers grade final answers to the same unseen questions without seeing the model names. Check scores, acceptance, coverage, critical errors and response times separately for routine work and investigations.</Para>
+<Para><strong>Would you still pilot it?</strong> In the <a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/HANDOFF.md#run-both-packages">two-package walkthrough</a>, all four example answers pass. Lowering the candidate’s routine score from 90 to 89 still puts the proposal on hold. When scores match, the forecast supports a pilot. The example alone cannot establish realised savings.</Para>
+<div className="resourceLinks">
+<a href="https://github.com/chethanp11/routecostcheck#assess-your-own-workflow">Start a blank assessment →</a>
+<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md#installed-final-answer-gate">Compare final answers →</a>
+<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/ECONOMICS.md#hurdle-and-sensitivity">Test the financial assumptions →</a>
+</div>
+</section>
 <section className="resources" id="python">
 <h2>Take the assessment into a pilot</h2>
-<Para>After <a href="https://github.com/chethanp11/routecostcheck#install-routecostcheck">installing the Python package</a>, run <code>routecostcheck</code> for the baseline or use the Python API to change the assumptions.</Para>
-<pre>from routecostcheck import compare_strategies<br /><br />report = compare_strategies()<br />print(report["winner"], report["payback"])</pre>
+<Para>To reproduce the article’s 100,000 monthly requests, <a href="https://github.com/chethanp11/routecostcheck#install-routecostcheck">install the Python package</a> and run <code>routecostcheck --scenario default</code>. In Python, select the example explicitly.</Para>
+<pre>from routecostcheck import compare_strategies<br /><br />report = compare_strategies(demo=True)<br />print(report["winner"], report["payback"])</pre>
 <Para>The example returns C and 12. Selective routing meets the stated quality and time limits, and its $400 monthly saving covers the $4,800 setup cost in 12 months.</Para>
-<Para>Use the portfolio example to test a price change. For a pilot, replay representative questions against your best fixed design and the proposed alternative. Ask reviewers to grade the answers without seeing the model names. Track corrections per thousand answers, elapsed time and cost per accepted answer.</Para>
+<Para>The <a href="https://github.com/chethanp11/routecostcheck#quick-start">GitHub quick start</a> and the two-package walkthrough use a separate two-stage example with 1,000 monthly requests. Its $9.60 saving is over a year, relative to fixed specialists. Compare each example against its own baseline.</Para>
 <div className="resourceLinks">
+<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md">Prepare a workflow →</a>
 <a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/CONFIGURATION.md">Change the assumptions →</a>
 <a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/INTEGRATION.md">Integration guide →</a>
 <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/tree/main/lab">Card portfolio lab <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/lab/economics.cjs">Cost calculation <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/test_selective.py">Routing tests <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck">GitHub repository <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 <details>
-<summary>Reproduce the portfolio assessment</summary><Para>Use Python 3.10+ from the repository root. The first run recommends C. The second applies B to a local trial after Medium becomes cheaper. The third compares the same synthetic cases under B and C.</Para><pre>python3 -m examples.portfolio.run<br />python3 -m examples.portfolio.run --scenario medium-half-price --apply<br />python3 -m examples.portfolio.pilot</pre><Para>The last command writes the nine example scenarios to lab/results.json.</Para>
+<summary>Reproduce the portfolio assessment</summary><Para>Use Python 3.10+ from the repository root. The first run recommends C. The second applies B to a local trial after Medium becomes cheaper. The third compares the same synthetic cases under B and C.</Para><pre>python3 -m examples.portfolio.run<br />python3 -m examples.portfolio.run --scenario medium-half-price --apply<br />python3 -m examples.portfolio.pilot --export pilot.json</pre><Para>The last command compares eight synthetic cases and saves the paired report in pilot.json. These cases demonstrate the method. Use a representative sample before making a decision.</Para>
 </details>
 </section>
 

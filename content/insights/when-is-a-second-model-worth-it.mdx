@@ -447,11 +447,14 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 From assessment to pilot
 </div>
 <h2>How would you test this on your workload?</h2>
-<Para>Start with the simplest fixed design that meets your requirements. I use two Python packages to answer different questions. RouteCostCheck compares the business case for each strategy. RoutePathOpt finds the lowest-cost combination of models that meets the constraints you set. Both run offline. I would replay the same requests before approving a change.</Para>
+<Para>I’d start with the simplest fixed design that meets the requirements. The $400 is a forecast. To find out how much survives, I’d take one candidate back through the same assessment.</Para>
+<DecisionSteps kind="cycle" />
+<Para>You don’t have to guess how many tokens a breakdown will take. Record the usage, time and charges during the test. Give reviewers the same unseen questions and hide the model names. Count corrections as well as accepted answers. A lower bill means little if the difficult answers get worse.</Para>
+<Para><a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/HANDOFF.md#run-both-packages">Run both Python packages together →</a> This separate two-stage example shows why a one-point drop in quality can put the proposal on hold.</Para>
 <div className="resources">
 <a href="/frameworks/routecostcheck"><b>Open RouteCostCheck →</b>Test which strategy fits your workload and quality requirements.</a>
 <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md"><b>Plan a paired pilot →</b>Compare the same cases, count corrections and investigate differences in coverage.</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck"><b>Get RouteCostCheck on GitHub →</b>Reproduce the example offline, then replace the assumptions with your own evidence.</a>
+<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck#reproduce-the-article-example"><b>Get RouteCostCheck on GitHub →</b>Reproduce the example offline, then replace the assumptions with your own evidence.</a>
 <a href="/projects/routepathopt#github"><b>Get RoutePathOpt →</b>Compare model paths, then check which stages can stay fixed.</a>
 </div>
 </div>

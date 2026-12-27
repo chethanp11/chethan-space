@@ -1,3 +1,4 @@
+import { DecisionSteps, ParallelTiming, QualityComparison, TrialSteps } from './routing/decision-figures';
 import { RoutePathExample } from './route-path-example';
 import { PortfolioLab } from './routing/portfolio-lab';
 import { FormatResults } from './format-results';
@@ -21,6 +22,7 @@ export function Callout({ title, children }: { title?: string; children: React.R
 }
 
 export const mdxComponents = {
+  DecisionSteps, ParallelTiming, QualityComparison, TrialSteps,
   RoutePathExample,
   PortfolioLab,
   FormatResults, ToolDiagram, FormatLab, PacketLab, Video, Callout, RoutingDiagram, RoutingTrace, RoutingCosts, OrderComparison, AppFlowDemo, KnowledgeDemo, ContextDemo,

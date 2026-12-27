@@ -18,6 +18,7 @@ I built **RoutePathOpt** to test that decision. Give the Python package a sequen
 <nav className="not-prose flex flex-wrap gap-x-5 gap-y-2 font-bold text-brand-blue" aria-label="RoutePathOpt sections">
   <a href="#compare">Try the example ↓</a>
   <a href="#search">Follow the search ↓</a>
+  <a href="#quality">Check quality ↓</a>
   <a href="#github">GitHub &amp; setup ↓</a>
 </nav>
 
@@ -61,11 +62,27 @@ A **path** is one ordered assignment of models. A **policy** maps each kind of r
 
 **4. Fix one stage and search again.** Hold analysis to one model across both groups, but allow the other stages to change. At the starting settings, the best remaining policy costs $900. Repeat for planning or drafting and the $740 result is still possible. That is how the package identifies the one switch worth keeping.
 
+### What if two checks run in parallel?
+
+In a [separate workflow](https://github.com/chethanp11/routepathopt/blob/main/examples/parallel.json), the planner starts a calculation and a rule check together. Drafting waits for both. Adding the duration of every step would overstate the wait.
+
+<ParallelTiming />
+
+A conditional step can run only for the groups that need it. The package tracks which steps actually run and which attempts incur a charge. [Inspect the parallel and failure examples](https://github.com/chethanp11/routepathopt/blob/main/docs/ALGORITHM.md#parallel-work).
+
 ## What if the cheaper model causes rework?
 
 Select **Reset**, then enable the ten-cent rework option in the [example above](#compare). This adds a correction cost only when Small both analyses and drafts a routine answer.
 
 The original two paths would now cost $1,540. The search finds another pair for $980 by changing the routine drafter, but the $900 fixed policy still wins. Open **Inspect all eight monthly costs** to see the alternatives. A model can be good enough at one stage and expensive in combination with the next.
+
+<h2 id="quality">Would I accept the cheaper answer?</h2>
+
+The routing example above assumes every eligible answer is accepted. In a [separate quality test](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md#reproduce-the-quality-gate), the candidate still passes every check on acceptance, but the score for one group falls by a point. Would I count the $66 difference as a saving?
+
+<QualityComparison />
+
+Run `python scripts/check_selection.py` from the installed checkout to reproduce both outcomes. The second run flags `standard.score`. I’d keep the incumbent and investigate the missed detail before testing another candidate on fresh cases.
 
 <aside id="github" className="not-prose rpo-code" aria-label="RoutePathOpt on GitHub">
   <b>Get the RoutePathOpt Python package</b>
@@ -75,7 +92,7 @@ The original two paths would now cost $1,540. The search finds another pair for 
 
 ## How do I read the output?
 
-Follow the [GitHub quick start](https://github.com/chethanp11/routepathopt#run-from-a-clean-checkout) with Python 3.10 or later. From the repository root, run the same search at two volumes.
+Follow the [GitHub quick start](https://github.com/chethanp11/routepathopt#quick-start) with Python 3.10 or later. From the repository root, run the same search at two volumes.
 
 ```sh
 routepathopt optimise --config examples/card_portfolio.json --compare 2000 --output report.json
@@ -85,7 +102,7 @@ Start with these fields in the report.
 
 - **recommendation** lists the model at each stage for each request type and the monthly cost.
 - **baselines** compares the best single model, fixed specialists and a policy with multiple paths.
-- **stage_analysis** shows the cost per accepted answer if a stage stays fixed. A missing feasible alternative means that fixing that stage would leave some requirement unmet.
+- **stage_analysis** shows the cost per accepted answer if a stage stays fixed. If a penalty is missing, check whether the search proved the stage could not be fixed or simply ran out of search budget.
 - **break_even** compares the best fixed and routed policies for these settings. Run the search again when the workload changes because a different pair may win.
 
 The [configuration guide](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md) explains each input. The [algorithm notes](https://github.com/chethanp11/routepathopt/blob/main/docs/ALGORITHM.md) show how shared tests and model handoffs count towards the bill.
@@ -94,8 +111,18 @@ To test the limits, run the same command with `examples/no_coverage.json`. The f
 
 ## What would I verify before a pilot?
 
-This version searches small sequential workflows offline. It stops above 4,096 possible paths or 100,000 surviving policy mappings. Its recommendations depend on the costs and outcomes supplied. It makes no live model calls and changes no production settings.
+**Check the search.** The browser tries every eligible policy in this small example. The Python package also supports parallel and conditional workflows. Its exact search has limits of 4,096 combinations per group and 100,000 candidate mappings. For larger searches, [bounded search](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md#reading-incomplete-searches) explores a subset within a budget. A candidate from an incomplete search may have a cheaper alternative.
+
+**Measure each stage.** Collect attempt IDs, timings, token usage or actual charges in your test harness. Supply the relevant prices, model revisions and operating costs. A longer planning response can change how many tokens the next stage needs. [Profile the sequence](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md#collect-usage-by-stage) or [map sanitised local Langfuse or LangSmith exports](https://github.com/chethanp11/routepathopt/blob/main/docs/EXPORTS.md). The offline assessment needs no production connection.
 
 I would start with cases where the request looked routine but the reader actually needed a breakdown. Run those same requests through both policies, using only information available when the routing decision is made. Count the missed details, correction time and accepted answers. Does the three-cent saving survive?
 
-[Plan that comparison in RouteCostCheck](/frameworks/routecostcheck#evaluation) or [revisit the model pricing simulator](/insights/when-is-a-second-model-worth-it#calculator).
+[Plan that comparison in RouteCostCheck](/frameworks/routecostcheck#matched-quality). Take the nominated path back to the original workload, include testing and transition costs, and compare it with the incumbent and the best fixed design. [Run the full exchange](https://github.com/chethanp11/routecostcheck/blob/main/docs/HANDOFF.md#run-both-packages) on a separate two-stage example. The return step can put the change on hold even when the search finds a cheaper path.
+
+## What happens if the route fails?
+
+<TrialSteps />
+
+A proposal cannot activate a route. The [local resolver](https://github.com/chethanp11/routepathopt/blob/main/docs/RESOLUTION.md) can return an approved reserve within the agreed limits. If no permitted option qualifies, send the request for review. After a model, price or workload change, [identify what to retest](https://github.com/chethanp11/routepathopt/blob/main/docs/RETEST.md) and [rehearse recovery](https://github.com/chethanp11/routepathopt/blob/main/docs/LIFECYCLE.md) before any production decision.
+
+[Return to the article’s pricing simulator](/insights/when-is-a-second-model-worth-it#calculator) · [Review the full decision](/insights/when-is-a-second-model-worth-it#engineering)

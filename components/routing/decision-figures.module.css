@@ -1,0 +1,106 @@
+.figure {
+  container-type: inline-size;
+  font: 500 15px/1.55 'Manrope Variable', system-ui, sans-serif;
+  color: #314963;
+  margin: 24px auto;
+  max-width: 900px;
+  padding: clamp(15px, 3vw, 24px);
+  background: #f4f8ff;
+  border: 1px solid #ccdef3;
+  border-radius: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.figure .label {
+  color: #1855a2;
+  font-size: 11px;
+  line-height: 1.5;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .065em;
+}
+.figure .steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  gap: 24px;
+  padding: 0;
+  margin: 0;
+}
+.figure > .label + .steps { margin-top: 14px; }
+.figure .steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+}
+.steps li + li::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border: solid #5688c9;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+.figure .steps a, .figure .steps b, .figure strong {
+  color: #102f56;
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.figure .steps a { color: #134eb2; text-decoration: underline; text-underline-offset: 3px; }
+.figure .result {
+  margin-top: 17px;
+  border-top: 1px solid #ccdef3;
+  padding-top: 14px;
+  color: #153b63;
+  font-weight: 650;
+}
+.timeline, .outcomes, .bills, .branches { display: grid; gap: 12px; align-items: center; }
+.timeline { grid-template-columns: 1fr 2.6fr 1fr; gap: 22px; margin-top: 16px; }
+.timeline > span, .branches span {
+  padding: 12px 6px;
+  color: #143b6d;
+  background: #dfebff;
+  text-align: center;
+  border-radius: 10px;
+}
+.timeline > span { background: #123b70; color: white; }
+.branches { position: relative; gap: 8px; }
+.branches::before, .branches::after {
+  content: '';
+  position: absolute;
+  height: 58%;
+  width: 11px;
+  border: solid #6991c2;
+}
+.branches::before { left: -11px; border-width: 2px 0 2px 2px; }
+.branches::after { right: -11px; border-width: 2px 2px 2px 0; }
+.branches b { display: inline-block; margin-left: 4px; }
+.bills { grid-template-columns: auto 1fr auto; margin-top: 14px; }
+.track { background: #dbe7f7; border-radius: 5px; }
+.track i { display: block; background: #2759a0; height: 14px; border-radius: inherit; }
+.track:nth-child(5) i { width: 79.63%; background: #097568; }
+.outcomes { margin-top: 18px; grid-template-columns: 1fr 1fr; align-items: stretch; }
+.outcomes div { padding: 14px; border-radius: 12px; background: #ddf4ed; color: #114e48; }
+.outcomes div + div { background: #fff0d9; color: #754010; }
+.outcomes .label, .outcomes strong { color: inherit; }
+.outcomes strong { margin-bottom: 4px; }
+@container (max-width: 550px) {
+  .figure .steps, .outcomes { grid-template-columns: 1fr; }
+  .steps li + li::before { left: 4px; top: -18px; transform: rotate(135deg); }
+  .timeline { grid-template-columns: 1fr; gap: 6px; font-size: 14px; }
+  .timeline br { display: none; }
+  .timeline b { margin-left: 5px; }
+  .timeline > span { padding: 6px; }
+  .branches { grid-template-columns: 1fr 1fr; align-items: stretch; margin: 8px 0; }
+  .branches::before, .branches::after { width: 52%; height: 8px; justify-self: center; left: auto; right: auto; }
+  .branches::before { top: -8px; border-width: 2px 2px 0; }
+  .branches::after { bottom: -8px; border-width: 0 2px 2px; }
+}
