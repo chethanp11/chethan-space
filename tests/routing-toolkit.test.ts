@@ -9,12 +9,12 @@ test('one guide links to both packages and the framework compares model assignme
   const page = getItem('projects','model-routing-toolkit')!;
   assert.equal(page.title,'Model Routing Toolkit');
   assert.equal(page.repository, undefined);
-  for (const repo of ['routepathopt','routecostcheck']) {
+  for (const repo of ['routing-optimizer','routing-decider']) {
     assert.ok(page.body.includes('(https://github.com/chethanp11/' + repo + ')'));
     assert.ok(page.body.includes('/' + repo + '/blob/main/docs/ASSESSMENT.md'));
   }
   assert.ok(page.body.includes('docs/CONFIGURATION.md'));
-  assert.doesNotMatch(page.body,/404|private repository|pypi\.org|pip install routepathopt/i);
+  assert.doesNotMatch(page.body,/404|private repository|pypi\.org|pip install routing-optimizer/i);
   assert.equal(visuals[page.slug].layout, 'flow');
   const meta = createContentMetadata(page,'/projects/model-routing-toolkit');
   assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/model-routing-toolkit?v=4'));

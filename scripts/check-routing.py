@@ -63,7 +63,7 @@ def check_page(index, path):
     if index == 2:
         expect(page.locator("#browser-experience")).to_be_visible()
         expect(page.locator(".route-guide")).to_contain_text("Planned browser workflow")
-        for slug in ("routepathopt", "routecostcheck"):
+        for slug in ("routing-optimizer", "routing-decider"):
             expect(page.locator('a[href="https://github.com/chethanp11/'+slug+'"]')).to_have_count(1)
         for image in page.locator(".route-guide img").all():
             image.scroll_into_view_if_needed()

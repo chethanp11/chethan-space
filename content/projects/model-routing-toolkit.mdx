@@ -59,19 +59,19 @@ On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead.
 **Routing Optimizer**
 
 ```bash
-python -m pip install "routepathopt[studio] @ git+https://github.com/chethanp11/routepathopt.git@767098c0a4887cd12c2cf7ccac3945912112bd5e"
+python -m pip install "routing-optimizer[studio] @ git+https://github.com/chethanp11/routing-optimizer.git@62b0aa5d9f0c6dcf0ab6733ce26a6293fdd7fef6"
 python -m playwright install chromium
-routepathopt studio
+routing-optimizer studio
 ```
 
 **Routing Decider**
 
 ```bash
-python -m pip install git+https://github.com/chethanp11/routecostcheck.git@33b0c1c62d175650f972e618cd96f5a95dd591d5
-routecostcheck --help
+python -m pip install git+https://github.com/chethanp11/routing-decider.git@3ea42f956eefcf2cf5bf1a08b12da75658bfbab7
+routing-decider --help
 ```
 
-These commands install the revisions used in the worked example. The planned browser launcher for Routing Decider is `routecostcheck studio`.
+These commands install the revisions used in the worked example. The planned browser launcher for Routing Decider is `routing-decider studio`.
 
 </details>
 
@@ -83,15 +83,15 @@ These commands install the revisions used in the worked example. The planned bro
 In Studio, select **Import scenario**, open `workflow.json` and choose **Compare paths**. Try `regression.json` to see a quality failure. Restore the original file before saving the proposal. To run from the terminal, close Studio and use the following command.
 
 ```bash
-routepathopt assess --config workflow.json --output plan.json
+routing-optimizer assess --config workflow.json --output plan.json
 ```
 
 The example includes a matching financial profile. Routing Decider currently requires this separate profile. Start with a missing engineering rate, supply the complete costs, then compare a higher estimate.
 
 ```bash
-routecostcheck --profile missing.json --decision
-routecostcheck --profile investment.json --options options.json --decision
-routecostcheck --profile higher.json --options revised.json --decision
+routing-decider --profile missing.json --decision
+routing-decider --profile investment.json --options options.json --decision
+routing-decider --profile higher.json --options revised.json --decision
 ```
 
 </details>
@@ -108,7 +108,7 @@ In the planned local workspace, start a **new assessment**, connect an authorise
 
 Routing Optimizer compares eligible assignments against your application and identifies the lowest-cost qualifying plan among those tested.
 
-[View on GitHub ↗](https://github.com/chethanp11/routepathopt) · [Configuration](https://github.com/chethanp11/routepathopt/blob/main/docs/CONFIGURATION.md) · [Performance measurement](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md)
+[View on GitHub ↗](https://github.com/chethanp11/routing-optimizer) · [Configuration](https://github.com/chethanp11/routing-optimizer/blob/main/docs/CONFIGURATION.md) · [Performance measurement](https://github.com/chethanp11/routing-optimizer/blob/main/docs/PROFILING.md)
 
 <PlannedVideo slot="optimizer" />
 
@@ -174,7 +174,7 @@ When the plan qualifies, select **Open in Routing Decider**. Review and confirm 
 
 Routing Decider evaluates whether the financial benefit justifies the additional cost of implementation, testing and ongoing maintenance.
 
-[View on GitHub ↗](https://github.com/chethanp11/routecostcheck) · [Assessment inputs](https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md) · [Decision report](https://github.com/chethanp11/routecostcheck/blob/main/docs/DECISION.md)
+[View on GitHub ↗](https://github.com/chethanp11/routing-decider) · [Assessment inputs](https://github.com/chethanp11/routing-decider/blob/main/docs/ASSESSMENT.md) · [Decision report](https://github.com/chethanp11/routing-decider/blob/main/docs/DECISION.md)
 
 <PlannedVideo slot="decider" />
 
@@ -228,13 +228,13 @@ Both packages are open source under the MIT licence.
 <div>
 <strong>Routing Optimizer</strong><span>Find the best qualifying combination.</span>
 
-[GitHub and installation ↗](https://github.com/chethanp11/routepathopt#readme) · [User guide](https://github.com/chethanp11/routepathopt/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routepathopt/blob/main/docs/REFERENCE.md)
+[GitHub and installation ↗](https://github.com/chethanp11/routing-optimizer#readme) · [User guide](https://github.com/chethanp11/routing-optimizer/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routing-optimizer/blob/main/docs/REFERENCE.md)
 
 </div>
 <div>
 <strong>Routing Decider</strong><span>Determine whether the investment is justified.</span>
 
-[GitHub and installation ↗](https://github.com/chethanp11/routecostcheck#readme) · [User guide](https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routecostcheck/blob/main/docs/API.md)
+[GitHub and installation ↗](https://github.com/chethanp11/routing-decider#readme) · [User guide](https://github.com/chethanp11/routing-decider/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routing-decider/blob/main/docs/API.md)
 
 </div>
 </div>

@@ -35,9 +35,9 @@ test('the method and the operating instructions use separate vocabularies', () =
   assert.match(guide,/Available today[^]*Planned browser workflow[^]*Monitor[^]*Recompute/);
   for (const number of ['$1,010','$4,800','$8,542','$8,142']) assert.ok(guide.includes(number),number);
   assert.ok(guide.includes('/frameworks/routing-decision-engine#matched-quality'));
-  assert.ok(guide.includes('routepathopt assess --config workflow.json'));
-  assert.ok(guide.includes('routecostcheck --profile missing.json --decision'));
-  assert.ok(guide.includes('routecostcheck --profile higher.json'));
+  assert.ok(guide.includes('routing-optimizer assess --config workflow.json'));
+  assert.ok(guide.includes('routing-decider --profile missing.json --decision'));
+  assert.ok(guide.includes('routing-decider --profile higher.json'));
 });
 
 test('the two stories have six questions and one closing action in order', () => {
