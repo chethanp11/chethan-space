@@ -29,7 +29,7 @@ type ContentDetailProps = {
 };
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
-  const routing = item.slug === 'routing-assessment-framework' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
+  const routing = item.slug === 'routecostcheck' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
   const visual = visuals[item.slug];
   const part = item.seriesPart;
   const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;

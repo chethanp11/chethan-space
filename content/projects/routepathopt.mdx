@@ -1,6 +1,6 @@
 ---
 title: RoutePathOpt – Routing Path Optimizer
-summary: When should an agent switch models? Try a three-stage workflow, change the cost of a second path and see which model earns its place at each step.
+summary: Which model should an agent use at each stage? Try the interactive example, then use the RoutePathOpt Python package to compare paths for your own workflow.
 date: '2026-12-27'
 tags: [Agentic AI, Model routing, Python]
 category: Engineering tools
@@ -41,7 +41,7 @@ Now let Small analyse the 8,000 routine requests too. Each saves three cents. Th
 
 At 2,000 requests the same change saves only $48 before upkeep. The fixed path wins by $32. With an 80% routine share and $80 of upkeep, the second path first costs less at **3,334 monthly requests**.
 
-The [main article on model routing](/insights/when-is-a-second-model-worth-it) looks at a different decision, whether to switch the drafter. The [Routing Assessment Framework](/frameworks/routing-assessment-framework) helps compare strategies before a pilot. Here we let the optimiser determine which stage should vary.
+The [main article on model routing](/insights/when-is-a-second-model-worth-it) looks at a different decision, whether to switch the drafter. Use [RouteCostCheck](/frameworks/routecostcheck), the companion Python package, to compare the cost and payback of three routing strategies before a pilot. Use RoutePathOpt to identify which stages should vary. The two examples use different workloads, so compare each saving against its own baseline.
 
 <h2 id="search">How does the search work?</h2>
 
@@ -68,15 +68,14 @@ Select **Reset**, then enable the ten-cent rework option in the [example above](
 The original two paths would now cost $1,540. The search finds another pair for $980 by changing the routine drafter, but the $900 fixed policy still wins. Open **Inspect all eight monthly costs** to see the alternatives. A model can be good enough at one stage and expensive in combination with the next.
 
 <aside id="github" className="not-prose rpo-code" aria-label="RoutePathOpt on GitHub">
-  <b>Run RoutePathOpt on your own workflow</b>
+  <b>Get the RoutePathOpt Python package</b>
   <p>Start with the card portfolio input, then replace the model prices, task restrictions and workload mix. The README includes setup instructions and three cases you can run without an API key.</p>
-  <p>If GitHub shows a 404, the repository is restricted to people with access. You can still try the full eight-policy comparison on this page without signing in.</p>
   <a href="https://github.com/chethanp11/routepathopt" target="_blank" rel="noopener noreferrer">Open RoutePathOpt on GitHub ↗</a>
 </aside>
 
 ## How do I read the output?
 
-With repository access, follow the [GitHub quick start](https://github.com/chethanp11/routepathopt#run-from-a-clean-checkout) with Python 3.10 or later. From the repository root, run the same search at two volumes.
+Follow the [GitHub quick start](https://github.com/chethanp11/routepathopt#run-from-a-clean-checkout) with Python 3.10 or later. From the repository root, run the same search at two volumes.
 
 ```sh
 routepathopt optimise --config examples/card_portfolio.json --compare 2000 --output report.json
@@ -99,4 +98,4 @@ This version searches small sequential workflows offline. It stops above 4,096 p
 
 I would start with cases where the request looked routine but the reader actually needed a breakdown. Run those same requests through both policies, using only information available when the routing decision is made. Count the missed details, correction time and accepted answers. Does the three-cent saving survive?
 
-[Plan that comparison in the Routing Assessment Framework](/frameworks/routing-assessment-framework#evaluation) or [revisit the model pricing simulator](/insights/when-is-a-second-model-worth-it#calculator).
+[Plan that comparison in RouteCostCheck](/frameworks/routecostcheck#evaluation) or [revisit the model pricing simulator](/insights/when-is-a-second-model-worth-it#calculator).

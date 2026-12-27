@@ -6,8 +6,9 @@ export function RoutingShare({ title }: { title: string }) {
   return (
     <div style={{display:'flex',width:'100%',height:'100%',alignItems:'center',background:'#102441',color:'white'}}>
       <div style={{display:'flex',flexDirection:'column',width:660,paddingLeft:68,paddingRight:38}}>
-        <div style={{display:'flex',color:'#85e9dc',fontSize:24,letterSpacing:3}}>FRAMEWORKS</div>
-        <div style={{display:'flex',marginTop:36,fontWeight:700,fontSize:76,lineHeight:1.04,letterSpacing:-3}}>{title}</div>
+        <div style={{display:'flex',color:'#85e9dc',fontSize:24,letterSpacing:3}}>FRAMEWORKS · PYTHON PACKAGE</div>
+        <div style={{display:'flex',marginTop:36,fontWeight:700,fontSize:72,lineHeight:1.04,letterSpacing:-3}}>{title}</div>
+        <div style={{display:'flex',marginTop:26,fontSize:34,color:'#a5f1e4'}}>When does model routing pay?</div>
         <div style={{display:'flex',marginTop:42,fontSize:30,color:'#d8e7ff'}}>Chethan Puttegowda</div>
       </div>
       {/* ImageResponse renders embedded JPEGs directly. */}

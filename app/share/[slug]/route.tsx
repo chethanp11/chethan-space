@@ -32,7 +32,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (slug === 'routepathopt') {
     return new ImageResponse(<RoutePathShare />, { width: 1200, height: 630 });
   }
-  if (slug === 'routing-assessment-framework') {
+  if (slug === 'routecostcheck') {
     return new ImageResponse(<RoutingShare title={item.title} />, { width: 1200, height: 630 });
   }
   const decision = decisions[slug];

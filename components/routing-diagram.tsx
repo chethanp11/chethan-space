@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-// Desktop diagrams mirror chethanp11/routing-assessment-framework/docs/diagrams.
+// Desktop diagrams mirror chethanp11/routecostcheck/docs/diagrams.
 // Narrow layouts preserve the same relationships with larger labels.
 const diagrams = {
   comparison: {

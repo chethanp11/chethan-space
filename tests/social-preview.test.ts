@@ -77,10 +77,10 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
 });
 
 test('the assessment lives in Frameworks and links to the assessment repository', () => {
-  const slug = 'routing-assessment-framework';
+  const slug = 'routecostcheck';
   const entry = getCollection('frameworks').find(item => item.slug === slug);
   assert.ok(entry);
-  assert.equal(entry.title, 'Routing Assessment Framework');
+  assert.equal(entry.title, 'RouteCostCheck');
   assert.equal(entry.repository, slug);
   assert.ok(!getCollection('projects').some(item => item.slug === slug || item.slug === 'selective-routing-algorithm'));
   const { alternates, openGraph, twitter } = createContentMetadata(entry, '/frameworks/' + slug);

@@ -11,14 +11,14 @@ test('RoutePathOpt connects the article, framework, code and configuration refer
   assert.equal(page.repository, 'routepathopt');
   assert.ok(page.body.includes('href="https://github.com/chethanp11/routepathopt"'));
   assert.ok(page.body.includes('docs/CONFIGURATION.md'));
-  assert.match(page.body,/If GitHub shows a 404.*without signing in/);
+  assert.doesNotMatch(page.body,/404|restricted to people|with repository access/i);
   assert.doesNotMatch(page.body,/private repository|pypi\.org|pip install routepathopt/i);
   assert.match(page.body,/<RoutePathExample \/>/);
   assert.deepEqual(visuals[page.slug].values,[1200,900,740]);
   assert.ok(page.body.includes('3,334'));
   const meta = createContentMetadata(page,'/projects/routepathopt');
   assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/routepathopt?v=4'));
-  const destinations = [['insights','when-is-a-second-model-worth-it'],['frameworks','routing-assessment-framework']] as const;
+  const destinations = [['insights','when-is-a-second-model-worth-it'],['frameworks','routecostcheck']] as const;
   for (const [kind, slug] of destinations) {
     assert.ok(page.body.includes('/'+kind+'/'+slug));
     assert.ok(getItem(kind,slug)!.body.includes('href="/projects/routepathopt"'));

@@ -193,7 +193,7 @@ export const visuals: Record<string, Visual> = {
     rows: [['Session only', 'The card is due at 9 am. Clear the temporary estimate at close.'], ['Approved for reuse', 'Copy an approved preference for card updates.']],
     takeaway: 'Keep the original source and version so an earlier answer remains explainable.'
   },
-  'routing-assessment-framework': {
+  'routecostcheck': {
     coverSrc: '/images/economics-01/selector.jpg',
     ink: 'teal', symbol: 'routing', layout: 'bars', heading: 'If I change only the coding prompt',
     rows: [['Fixed', 'Retest D'], ['Selective', 'Retest C and D'], ['Unrestricted', 'Retest A, B, C and D']],

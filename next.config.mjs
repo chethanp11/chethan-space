@@ -13,8 +13,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/projects/selective-routing-algorithm", destination: "/frameworks/routing-assessment-framework", permanent: true },
-      { source: "/share/selective-routing-algorithm", destination: "/share/routing-assessment-framework", permanent: true },
+      { source: "/frameworks/routing-assessment-framework", destination: "/frameworks/routecostcheck", permanent: true },
+      { source: "/share/routing-assessment-framework", destination: "/share/routecostcheck", permanent: true },
+      { source: "/projects/selective-routing-algorithm", destination: "/frameworks/routecostcheck", permanent: true },
+      { source: "/share/selective-routing-algorithm", destination: "/share/routecostcheck", permanent: true },
       { source: "/insights/workflow-automation-readiness", destination: "/insights/workflow-reimagination-using-ai", permanent: true },
       { source: "/share/workflow-automation-readiness", destination: "/share/workflow-reimagination-using-ai", permanent: true },
       { source: "/insights/aml-analytics-needs-explainability", destination: "/insights/explaining-an-alert", permanent: true },

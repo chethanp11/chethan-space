@@ -1,7 +1,7 @@
 /** Small schematics for the three public Python projects. */
 export function ProjectArt({ repository }: { repository: string }) {
   const memory = repository === 'agent-memory-manager';
-  const routing = repository === 'routing-assessment-framework';
+  const routing = repository === 'routecostcheck';
   return (
     <div className={`art ${memory ? 'memory' : routing ? 'routing' : 'context'}`} aria-hidden="true">
       <svg viewBox="0 0 260 136" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
