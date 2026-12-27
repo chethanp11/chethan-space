@@ -51,9 +51,9 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
   const routing = item.slug === 'routecostcheck';
   const preview = item.kind === 'insights' && item.status;
   const portfolio = item.kind === 'insights' && item.slug === 'when-is-a-second-model-worth-it';
-  const image = item.slug === 'routepathopt' ? '/share/routepathopt?v=4' : portfolio ? `/share/${item.slug}?v=11` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? `/share/${item.slug}?v=4` : `/share/${item.slug}?v=3`;
+  const image = item.slug === 'routepathopt' ? '/share/routepathopt?v=4' : portfolio ? `/share/${item.slug}?v=11` : item.kind === 'insights' ? `/share/${item.slug}?v=8` : routing ? `/share/${item.slug}?v=5` : `/share/${item.slug}?v=3`;
   const alt = item.slug === 'routepathopt' ? 'RoutePathOpt – Routing Path Optimizer. Two analysis paths share a planner and a drafter.' : portfolio ? `${item.title} Two tracks lead to different costs.`
-    : routing ? 'RouteCostCheck. A switch chooses one of three model paths.' : item.title;
+    : routing ? `${item.title}. A switch chooses one of three model paths.` : item.title;
   const title = item.title;
 
   return {

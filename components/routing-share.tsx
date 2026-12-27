@@ -2,13 +2,15 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export function RoutingShare({ title }: { title: string }) {
+  const [name, subtitle] = title.split(' – ');
   const picture = readFileSync(join(process.cwd(), 'public/images/economics-01/selector.jpg')).toString('base64');
   return (
     <div style={{display:'flex',width:'100%',height:'100%',alignItems:'center',background:'#102441',color:'white'}}>
       <div style={{display:'flex',flexDirection:'column',width:660,paddingLeft:68,paddingRight:38}}>
         <div style={{display:'flex',color:'#85e9dc',fontSize:24,letterSpacing:3}}>FRAMEWORKS · PYTHON PACKAGE</div>
-        <div style={{display:'flex',marginTop:36,fontWeight:700,fontSize:72,lineHeight:1.04,letterSpacing:-3}}>{title}</div>
-        <div style={{display:'flex',marginTop:26,fontSize:34,color:'#a5f1e4'}}>When does model routing pay?</div>
+        <div style={{display:'flex',marginTop:36,fontWeight:700,fontSize:72,lineHeight:1.04,letterSpacing:-3}}>{name}</div>
+        <div style={{display:'flex',marginTop:10,fontSize:38,color:'#a5f1e4'}}>{subtitle}</div>
+        <div style={{display:'flex',marginTop:32,fontSize:31,color:'#dfeafe'}}>When does model routing pay?</div>
         <div style={{display:'flex',marginTop:42,fontSize:30,color:'#d8e7ff'}}>Chethan Puttegowda</div>
       </div>
       {/* ImageResponse renders embedded JPEGs directly. */}

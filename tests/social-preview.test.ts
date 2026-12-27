@@ -80,11 +80,12 @@ test('the assessment lives in Frameworks and links to the assessment repository'
   const slug = 'routecostcheck';
   const entry = getCollection('frameworks').find(item => item.slug === slug);
   assert.ok(entry);
-  assert.equal(entry.title, 'RouteCostCheck');
+  assert.equal(entry.title, 'RouteCostCheck – Routing Benefit Assessment');
   assert.equal(entry.repository, slug);
   assert.ok(!getCollection('projects').some(item => item.slug === slug || item.slug === 'selective-routing-algorithm'));
   const { alternates, openGraph, twitter } = createContentMetadata(entry, '/frameworks/' + slug);
   assert.equal(alternates?.canonical, '/frameworks/' + slug);
   assert.equal(openGraph?.title, entry.title);
-  assert.deepEqual(twitter?.images, ['/share/' + slug + '?v=4']);
+  assert.equal(twitter?.title, entry.title);
+  assert.deepEqual(twitter?.images, ['/share/' + slug + '?v=5']);
 });
