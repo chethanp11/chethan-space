@@ -14,7 +14,7 @@ test('each decision has one planned video and the article owns the existing play
     for (const slot of slots) {
       const pos = body.indexOf('slot="'+slot+'"');
       const start = body.indexOf('id="routing-'+slot+'"');
-      const end = {optimization: 'routing-decision', decision: 'practice', optimizer: 'routing-decider', decider: ''}[slot];
+      const end = {optimization: 'routing-decision', decision: 'outcome', optimizer: 'routing-decider', decider: ''}[slot];
       assert.ok(start >= 0 && start < pos);
       if (end) assert.ok(pos < body.indexOf('id="'+end+'"'));
     }

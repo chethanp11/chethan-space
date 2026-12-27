@@ -32,7 +32,15 @@ export function LegacySection({ page }: { page: number }) {
         };
         if (Object.hasOwn(aliases, hash)) location.replace(aliases[hash]);
       }
-      if (page === 1 && hash === '#coding') location.replace('#combinations');
+      if (page === 1) {
+        const destinations: Record<string,string> = {
+          '#coding':'#combinations', '#practice':'#quality', '#quick':'#heroView', '#floor':'#quality',
+          '#runView':'#runtime', '#trial':'#path-comparison', '#evalView':'#evaluation', '#decisionJson':'#assessmentResult',
+          '#retirement':'#retire', '#matrix':'#combinations', '#release':'#payback', '#nodes':'#architecture',
+          '#presets':'#design', '#volume':'#design', '#months':'#design', '#routine':'#quality'
+        };
+        if (Object.hasOwn(destinations,hash)) location.replace(destinations[hash]);
+      }
       if (page === 2 && hash === '#compare')
         location.replace('/frameworks/routing-decision-engine' + search + '#path-comparison');
     }

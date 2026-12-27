@@ -5,7 +5,7 @@ import { visuals } from '../lib/visuals.ts';
 import { comparePaths } from '../lib/route-path-example.ts';
 import { createContentMetadata } from '../lib/content-metadata.ts';
 
-test('one guide links to both packages and the framework owns the analysis variation', () => {
+test('one guide links to both packages and the framework compares model assignments', () => {
   const page = getItem('projects','model-routing-toolkit')!;
   assert.equal(page.title,'Model Routing Toolkit');
   assert.equal(page.repository, undefined);
@@ -19,7 +19,7 @@ test('one guide links to both packages and the framework owns the analysis varia
   const meta = createContentMetadata(page,'/projects/model-routing-toolkit');
   assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/model-routing-toolkit?v=4'));
   const framework = getItem('frameworks','routing-decision-engine')!;
-  assert.match(framework.body, /<RoutePathExample \/>/);
+  assert.match(framework.body, /<AssignmentLab \/>/);
   for (const other of [framework, getItem('insights','when-is-a-second-model-worth-it')!]) {
     assert.ok(page.body.includes('/'+other.kind+'/'+other.slug));
     const next = other.kind === 'frameworks' ? '/projects/model-routing-toolkit' : '/frameworks/routing-decision-engine';

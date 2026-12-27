@@ -22,8 +22,8 @@ export function JourneyNav({ slug }: { slug: string }) {
 }
 
 const slots = {
-  optimization: ['Concept', 'How do you test the two answers?', 'Follow a summary and a breakdown through the same workflow to see why a cheaper draft can fail on unseen questions.'],
-  decision: ['Concept', 'When does a cheaper plan pay for itself?', 'Compare the saving with build, evaluation and maintenance costs to see when the simpler option wins.'],
+  optimization: ['Concept · 3 min', 'How Do You Find the Best Model Combination?', 'Follow the existing workflow, rule out unsuitable assignments and see why the cheapest answer can fail the quality check.'],
+  decision: ['Concept · 3 min', 'When Is a Cheaper Routing Plan Worth Implementing?', 'Watch the investment recover over time, then see how an earlier retirement date can reverse the decision.'],
   optimizer: ['Screen walkthrough', 'Getting started with Routing Optimizer', 'Install and launch, bring in measured runs, choose eligible models, follow progress, check final answers and export the plan.'],
   decider: ['Screen walkthrough', 'Getting started with Routing Decider', 'Load the same plan, fill a missing cost, recompute payback, compare a revised scenario and export the decision.'],
 } as const;
@@ -38,7 +38,7 @@ export function PlannedVideo({ slot }: { slot: Slot }) {
   const [kind, title, text] = slots[slot];
   return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
     <svg viewBox="0 0 72 56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-      {kind === 'Concept' ? slot === 'optimization'
+      {kind.startsWith('Concept') ? slot === 'optimization'
         ? <path d="M6 28h12C32 28 29 10 43 10h22M18 28C32 28 29 46 43 46h22M51 28h14"/>
         : <path d="M7 46h58M13 36V14m17 22V20m17 16V26m15 10V6"/> :
         <path d="M6 6h60v44H6zM6 17h60M16 27l7 6-7 6m15 0h16"/>}

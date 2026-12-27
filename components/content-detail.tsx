@@ -1,3 +1,4 @@
+import { EngineExample, Architecture, QualityLab, AssignmentLab, InvestmentLab, Verdict } from './routing/engine';
 import { Workflow, ModelChoices } from './routing/article-figures';
 import { RoutingChoice, CombinationGrid } from './routing/article-interactive';
 import { RoutingInteractions } from './routing/interactions';
@@ -66,10 +67,11 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             components={{
               ...mdxComponents,
               PlannedVideo, RoutingInteractions,
+              ...(routing === 'tool' && { EngineExample, QualityLab, AssignmentLab, InvestmentLab, Verdict }),
               ...(routing === 'article' && { Workflow, ModelChoices, CombinationGrid }),
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),
               ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
-              Figure: routing === 'article' ? RoutingChoice : () => visual ? <Figure visual={visual} /> : null,
+              Figure: routing === 'article' ? RoutingChoice : routing === 'tool' ? Architecture : () => visual ? <Figure visual={visual} /> : null,
               Decision: () => <ArticleDecision key={item.slug} slug={item.slug} />,
               PracticalLink: () => <PracticalLink slug={item.slug} />
             }}

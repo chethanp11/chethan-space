@@ -149,14 +149,15 @@ test('the coding simulator reproduces the public example and keeps ties fixed', 
 
 test('the method retains all three connected exercises', () => {
   const body = getItem('frameworks', 'routing-decision-engine')!.body;
-  const steps = ['heroView', 'design', 'runtime', 'decisionJson', 'evaluation', 'assessmentResult'];
+  const steps = ['heroView', 'quality', 'runtime', 'evaluation', 'path-comparison', 'design', 'decision-record'];
   let previous = -1;
   for (const step of steps) {
     const offset = body.indexOf('id="' + step + '"');
     assert.ok(offset > previous, step);
     previous = offset;
   }
-  for (const id of ['compare', 'trial', 'runView', 'evalView']) assert.ok(body.includes('id="' + id + '"'));
+  for (const lab of ['QualityLab', 'AssignmentLab', 'InvestmentLab', 'Verdict']) assert.equal(body.split('<'+lab+' />').length, 2);
+  assert.ok(body.includes('user acceptance testing (UAT)'));
   assert.ok(visuals['routing-decision-engine'].coverSrc);
   assert.doesNotMatch(body, /Python|GitHub|Routing Optimizer|Routing Decider/i);
 });
@@ -311,5 +312,5 @@ test('routing pages keep the simulator and three video chapters connected', () =
   for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
     assert.equal(article.body.split('<Video topic="' + topic + '" />').length, 2);
   assert.ok(tool.body.includes('/insights/' + article.slug + '#video-evaluation'));
-  assert.ok(tool.body.includes('id="combinations"'));
+  assert.ok(tool.body.includes('<AssignmentLab />'));
 });
