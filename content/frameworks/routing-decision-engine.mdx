@@ -1,7 +1,7 @@
 ---
 title: Routing Decision Engine
-summary: "A framework to identify the best model combination for an AI application and determine whether implementing it makes economic sense."
-readingTime: "8 min read"
+summary: "Find the lowest-cost model combination that meets your quality requirements. Then decide whether the savings justify routing."
+readingTime: "6 min read"
 date: '2026-12-22'
 tags: [Model routing, AI economics, Evaluation]
 category: Frameworks
@@ -10,39 +10,33 @@ featured: true
 ---
 <EngineExample>
 <div className="de-intro">
-<Para>In <a href="/insights/when-is-a-second-model-worth-it">When Is Model Routing Worth the Cost?</a>, we explored how introducing multiple models into an AI application could create opportunities to reduce costs, while also increasing engineering, evaluation and maintenance requirements.</Para>
-<aside className="de-scope"><strong>Our starting point is an application that has already passed user acceptance testing (UAT).</strong> Its design, architecture and business logic stay as tested. The only objective here is cost efficiency. We compare model choices the application already supports, while preserving the quality, reliability and response time users expect.</aside>
-<Para>We concluded with two questions.</Para>
+<Para>A cheaper model can cut the cost of each request and still increase the cost of running the application. As we saw in <a href="/insights/when-is-a-second-model-worth-it">When Is Model Routing Worth the Cost?</a>, every additional model brings testing and maintenance work.</Para>
+<aside className="de-scope"><strong>Start with an application that has passed user acceptance testing (UAT).</strong> Keep its architecture, workflow and business logic unchanged. The only objective is to reduce cost using model choices the application already supports. Quality, reliability and response time must hold.</aside>
+<Para>I would answer two questions, in order.</Para>
 <ol className="route-questions">
-<li>Can we achieve the same quality of output at a lower cost through a different combination of models?</li>
-<li>If we can, do the potential savings justify the effort required to implement and maintain that combination?</li>
+<li>Which model combination delivers the same quality at the lowest cost?</li>
+<li>Will the additional savings from routing cover the cost of building and maintaining it?</li>
 </ol>
-<Para>These are two different problems. Each requires a different approach to evaluation.</Para>
-<Para>The Routing Decision Engine brings them together into a two-stage framework.</Para>
 <figure className="de-map" id="heroView">
 <figcaption>Existing AI application · UAT complete</figcaption>
 <a href="#routing-optimization"><b>01 · Routing Optimization</b>Understand the workflow, compare eligible model combinations and identify the best qualifying route.</a>
 <a href="#routing-decision"><b>02 · Routing Decision</b>Estimate implementation and operating costs, evaluate the benefit and decide whether to proceed.</a>
 <div><span>Retain the setup</span><span>Gather evidence</span><span>Pilot the change</span></div>
 </figure>
-<Para>The first stage is an engineering optimisation exercise.</Para>
-<Para>The second is an investment decision.</Para>
-<Para>We will work through both using the conversational analytics application introduced in the main article.</Para>
+<Para>The first question is an engineering problem. The second is an investment decision. Let’s work through both using the credit card portfolio from the article.</Para>
 </div>
-
 <section className="route-chapter" id="routing-optimization">
 <div className="route-phase">Routing Optimization</div>
-<Para className="de-part">Finding the best combination of models while preserving the expected quality of the application.</Para>
+<Para className="de-part">Find the lowest-cost assignment that meets the application’s quality requirements.</Para>
 <h2>What does a good answer look like?</h2>
-<Para>Before we start comparing models, we need to establish what we expect the application to deliver.</Para>
-<Para>Consider the two questions from our credit card portfolio example.</Para>
+<Para>Before comparing models, agree on what the analyst needs from each answer.</Para>
 <div className="route-exchange" id="question">
 <blockquote>What changed in our credit card portfolio this quarter?</blockquote>
-<Para>We need an accurate summary of the movements.</Para>
+<Para>Summarise the change in delinquency rates and credit losses for the correct periods.</Para>
 <blockquote>If delinquency rates declined, which segments contributed to the increase in credit losses?</blockquote>
-<Para>We need a breakdown that reconciles with total losses.</Para>
+<Para>Show which segments drove the increase and which offset it. The breakdown must add up to the total change in losses.</Para>
 </div>
-<Para>We could evaluate these responses against several parameters.</Para>
+<Para>I would apply the same six checks to every model.</Para>
 <dl className="de-list">
 <div><dt>Accuracy</dt><dd>Are the reported numbers correct?</dd></div>
 <div><dt>Completeness</dt><dd>Has every part of the question been answered?</dd></div>
@@ -51,32 +45,20 @@ featured: true
 <div><dt>Response time</dt><dd>Is the answer delivered within the expected time?</dd></div>
 <div><dt>Compliance</dt><dd>Have the applicable business rules and access restrictions been followed?</dd></div>
 </dl>
-<Para>The importance of each parameter will vary depending on the application.</Para>
-<Para>An incorrect financial figure, for example, may be sufficient to reject an answer regardless of how well the rest of the response is written.</Para>
-<h3>Why average quality scores can be misleading</h3>
-<Para>Consider the following illustrative evaluation.</Para>
+<Para>Some checks are mandatory. A single incorrect financial figure can disqualify an otherwise well-written answer.</Para>
+<h3>What can a 95% average hide?</h3>
+<Para>In this illustrative example, routine summaries account for 80% of requests. Both models score 95% overall, yet the smaller model scores only 83% on complex analysis.</Para>
 <div id="quality"><QualityLab /></div>
-<Para>In the starting example, 80% of requests are routine summaries and 20% require complex analysis. Both approaches appear to deliver the same overall quality of 95%.</Para>
-<Para>However, the alternative model performs considerably worse on complex analytical requests. Its improved performance on routine summaries compensates for this deterioration in the overall score.</Para>
-<Para>Would we be comfortable implementing this change?</Para>
-<Para>Probably not.</Para>
-<Para>This is why I would establish quality expectations separately for different categories of requests, alongside any mandatory checks that every response must pass.</Para>
-<Para className="de-insight"><strong>The existing application becomes our baseline. The quality it is expected to deliver becomes a constraint within which we optimise.</strong></Para>
+<Para>As routine requests become more frequent, the smaller model’s average improves. Its ability to explain the increase in losses stays exactly the same.</Para>
+<Para className="de-insight"><strong>Set a minimum for each type of request. Better summaries cannot compensate for weaker analysis.</strong></Para>
 </section>
-
 <section className="route-chapter" id="eligible">
 <h2>Where can the model change?</h2>
-<Para>An AI application may have an orchestrator, a planner, multiple agents, tools, skills, knowledge sources and validation mechanisms.</Para>
-<Para>The application development team would have made several design decisions to arrive at this architecture.</Para>
-<Para>For the purpose of evaluating model routing, we will retain that architecture.</Para>
-<Para>We are interested in identifying the points within the existing workflow where an alternative model could be used.</Para>
-<h3>The application remains the same</h3>
+<Para>Ask the application owner which stages already allow a choice of model. In this example, the team can change the model that plans the analysis and the one that writes the response.</Para>
+<Para>The orchestrator, agents, data sources, permissions, tools and validation rules stay as tested.</Para>
 <div id="architecture"><Figure /></div>
-<Para>Some stages may require a specific model because of its reasoning capabilities, context requirements, tool support or other application dependencies.</Para>
-<Para>Some stages may be entirely deterministic and require no model.</Para>
-<Para>Others may allow considerable flexibility.</Para>
-<Para>We need to establish these boundaries before exploring possible combinations.</Para>
-<h3>Identifying eligible models</h3>
+<Para>SQL execution and business rules need no model. For the remaining stages, check which models support the required reasoning, context length and tools before testing combinations.</Para>
+<h3>Which models qualify for testing?</h3>
 <table className="de-matrix">
 <thead><tr><th>Application stage</th><th>Model A</th><th>Model B</th><th>Model C</th></tr></thead>
 <tbody>
@@ -87,20 +69,14 @@ featured: true
 <tr><th>Response generation</th><td>✓</td><td>✓</td><td>✓</td></tr>
 </tbody>
 </table>
-<Para className="de-caption">Illustrative example. A tick indicates an eligible candidate for testing. The existing response stage also handles fallback.</Para>
-<Para>In this example, three models are available. However, only two stages allow model selection.</Para>
-<Para>This considerably reduces the number of combinations we need to investigate.</Para>
-<Para>There is another important consideration.</Para>
-<Para>If the application retrieves incorrect information or the planner fails to request the necessary data, changing the model responsible for writing the response may make little difference.</Para>
-<Para>We need to distinguish a model selection problem from an application design problem. If a change requires redesigning the workflow, it falls outside this assessment.</Para>
+<Para className="de-caption">A tick marks an eligible model. The response stage already handles fallback.</Para>
+<Para>There’s a limit to what a model change can fix. If the planner retrieves only the portfolio total, even the best writer lacks the segment figures needed to explain it.</Para>
+<Para>Check the data reaching each stage before blaming the model. Any change that requires redesigning the workflow falls outside this assessment.</Para>
 </section>
-
 <section className="route-chapter" id="matched-quality">
-<h2>Which plan gives us the same quality at a lower cost?</h2>
-<Para>Once we have established the quality expectations and identified the eligible models, we can start evaluating different combinations.</Para>
-<Para>I would approach this in three steps.</Para>
+<h2>Which plan delivers the same quality at a lower cost?</h2>
 <h3 id="runtime">Step 1 — Measure the existing application</h3>
-<Para>Run a representative set of requests through the application and capture the actual behaviour at each stage.</Para>
+<Para>Run a representative mix of summaries and complex questions through the application. Record what happens at each stage.</Para>
 <dl className="de-list">
 <div><dt>Model used</dt><dd>Establishes the current assignment</dd></div>
 <div><dt>Input and output tokens</dt><dd>Measures actual consumption</dd></div>
@@ -109,58 +85,34 @@ featured: true
 <div><dt>Final answer quality</dt><dd>Establishes whether the outcome is acceptable</dd></div>
 <div><dt>Actual charges or supplied model prices</dt><dd>Determines execution cost</dd></div>
 </dl>
-<Para>We may not know in advance how many tokens a planning agent or an analytical agent will consume.</Para>
-<Para>These measurements should be collected during testing wherever possible.</Para>
-<Para>Information that cannot be measured, such as contractual model prices, should be supplied by the application owner.</Para>
-<h3 id="evaluation">Step 2 — Compare alternative model assignments</h3>
-<Para>Start with the simplest alternatives.</Para>
-<Para>Can one less expensive model handle the application? Could a fixed combination work? Would selectively changing models based on the nature of the request improve the result further?</Para>
-<Para>As the number of eligible models and stages increases, <a href="/insights/when-is-a-second-model-worth-it#video-evaluation">testing every possible combination</a> may become impractical.</Para>
-<Para>We can narrow the search by excluding incompatible models, retaining mandatory assignments and using initial evaluations to identify promising combinations.</Para>
-<Para>These shortlisted combinations should then be evaluated end to end. Compare the same unseen requests against the UAT baseline, using the same acceptance criteria.</Para>
+<Para>Measure token use during the test. Where the application cannot supply a value, such as a negotiated model price, ask the owner. Leave missing costs open until you have the evidence.</Para>
+<h3 id="evaluation">Step 2 — Compare the alternatives</h3>
+<Para>First try one less expensive model across eligible stages. Then test a fixed model for each stage. Finally, let the model choice vary by request where the application supports it.</Para>
+<Para>As the workflow grows, <a href="/insights/when-is-a-second-model-worth-it#video-evaluation">testing every combination</a> can become impractical. Exclude incompatible models and use an initial set of requests to shortlist promising plans.</Para>
+<Para>Run each shortlisted plan end to end on the same unseen requests. Score the final answers against the UAT criteria. Divide the total cost of all attempts, including retries and fallback, by the number of accepted answers.</Para>
 <h3>Step 3 — Identify the best qualifying plan</h3>
-<Para>Consider the following illustrative comparison.</Para>
 <div id="analysis-variation"><div id="path-comparison"><AssignmentLab /></div></div>
-<Para>In the starting example, the least expensive combination fails our quality requirement. Another relatively inexpensive combination takes too long to respond.</Para>
-<Para>Selective routing A is the lowest-cost option among the combinations that meet both requirements.</Para>
-<Para>However, there is something particularly important about this comparison.</Para>
-<Para>The existing application costs 100, while the best fixed combination costs 78.</Para>
-<Para>Selective routing brings this down further to 62.</Para>
-<Para className="de-insight"><strong>The additional benefit attributable to selective routing is the difference between 78 and 62.</strong></Para>
-<Para>We could potentially achieve the first reduction without introducing dynamic routing at all.</Para>
-<Para>That distinction becomes important when we evaluate the investment.</Para>
+<Para>In the starting example, the cheapest plan fails the quality check. Another plan costs less than selective routing A but takes too long to respond.</Para>
+<Para>The existing application has a cost index of 100. A fixed combination brings it down to 78. Selective routing A takes it to 62.</Para>
+<Para className="de-insight"><strong>Selective routing saves 16 index points.</strong> The fixed assignment already saves 22. Use only the additional saving from 78 to 62 when deciding how much to invest in routing.</Para>
 <PlannedVideo slot="optimization" />
 </section>
-
 <section className="route-chapter" id="routing-decision">
 <div className="route-phase">Routing Decision</div>
-<Para className="de-part">Determining whether the benefits of the proposed routing strategy justify the investment.</Para>
-<h2>What will it take to implement and maintain this plan?</h2>
-<Para>Let us assume we have identified a model combination that delivers the expected quality at a lower execution cost.</Para>
-<Para>We now have a potential opportunity.</Para>
-<Para>Before implementing it, we need to understand what additional work this creates for the organisation.</Para>
-<Para>Introducing routing may require configuration of existing model choices, additional evaluation capabilities, monitoring infrastructure and ongoing engineering support.</Para>
-<Para>Some of these costs are incurred once. Others continue throughout the life of the application.</Para>
-<h3>The cost of introducing routing</h3>
+<Para className="de-part">Decide whether the additional savings justify the investment.</Para>
+<h2>What will it take to run this plan?</h2>
+<Para>Suppose selective routing A wins the comparison. What will the team need to do once, and what will it need to repeat every time a model, prompt or business rule changes?</Para>
 <div className="de-costs">
 <div><strong>One-time investment</strong><ul><li>Configuring routing logic</li><li>Integration with existing model interfaces</li><li>Revalidation against UAT criteria</li><li>Infrastructure setup</li><li>Initial governance reviews</li></ul></div>
 <div><strong>Recurring expenditure</strong><ul><li>Model and routing evaluations</li><li>Performance monitoring</li><li>Engineering support</li><li>Model upgrades and maintenance</li><li>Periodic reviews and assurance</li></ul></div>
 </div>
-<Para>The extent of this investment will vary considerably across organisations.</Para>
-<Para>An organisation with an existing model gateway, evaluation platform and monitoring infrastructure may be able to introduce routing with relatively little additional effort.</Para>
-<Para>Another organisation may have to build most of these capabilities from the beginning.</Para>
-<Para>The same model combination could therefore make economic sense for one organisation and be difficult to justify for another.</Para>
-<Para className="de-insight"><strong>We should account for the additional expenditure created by the proposed change.</strong></Para>
-<Para>If an existing evaluation platform is already being used, for instance, we should establish what additional evaluation effort routing introduces.</Para>
-<Para>We also need to ensure that costs already included in the execution comparison are not counted again.</Para>
+<Para>Two teams can reach different decisions about the same route. One already has a model gateway, an evaluation platform and monitoring in place. The other needs to set them up before it can run a pilot.</Para>
+<Para>For the first team, the relevant expense might be the additional tests it runs with each release. For the second, the investment also includes setting up the testing capability.</Para>
+<Para className="de-insight"><strong>Count only the extra work routing creates, and count it once.</strong> If the execution comparison already includes retries or human review, leave those costs out of the maintenance estimate.</Para>
 </section>
-
 <section className="route-chapter" id="payback">
 <h2>Will the savings last long enough?</h2>
-<Para>The economics of model routing depend on more than the difference in model prices.</Para>
-<Para>They also depend on how frequently the application is used, how often it changes and how long we expect the application to remain relevant.</Para>
-<Para>Let us take the routing plan identified earlier.</Para>
-<h3>From potential savings to actual economic benefit</h3>
+<Para>A team processing thousands of requests a day has more opportunities to recover its investment than one preparing a handful of monthly reports. Start with the expected workload and the application’s remaining life.</Para>
 <ol className="de-steps">
 <li>Potential savings from model selection</li>
 <li>Account for routing, retries and fallback</li>
@@ -170,38 +122,26 @@ featured: true
 <li>Recover the initial investment</li>
 <li>Net economic benefit</li>
 </ol>
-<Para>Suppose the proposed routing strategy generates a monthly operating benefit of $400 after accounting for the additional recurring expenditure.</Para>
-<Para>The initial implementation requires an investment of $4,800.</Para>
-<Para>At the current workload, it would take twelve months to recover that investment.</Para>
-<h3>How the investment recovers over time</h3>
-<Para className="de-caption">Illustrative example assuming stable monthly volumes and costs, consistent with the worked example in the Model Routing Toolkit. The framework uses a simplified model comparison to illustrate the same financial outcome. The toolkit measures its own eligible choices.</Para>
+<Para>In the starting example, cheaper model calls save $1,200 a month. Extra retries, routing, support and evaluation leave $400. At that rate, recovering the $4,800 setup cost takes 12 months.</Para>
+<Para className="de-caption">These illustrative figures match the financial outcome in the Model Routing Toolkit. The toolkit tests its own set of eligible assignments.</Para>
 <div id="design"><InvestmentLab /></div>
-<Para>In the starting example, if we expect the application to be replaced within nine months, the investment may be difficult to justify.</Para>
-<Para>If we expect to use it for another three years, we may arrive at a different conclusion.</Para>
-<h3>What happens when our assumptions change?</h3>
-<Para>AI economics are particularly sensitive to changes in <a href="/insights/when-is-a-second-model-worth-it#calculator">model capabilities and pricing</a>.</Para>
-<Para>A model that is expensive today could become significantly cheaper. A smaller model could improve sufficiently to handle requests that currently require a more capable model.</Para>
-<Para>Our application could also change in ways that increase the cost of maintaining routing.</Para>
+<Para>Try retiring the application after nine months. The team saves $3,600 in operating costs but still falls $1,200 short of recovering its investment. At 24 months, the same plan delivers a net benefit of $4,800.</Para>
+<h3>What could reverse the decision?</h3>
+<Para>Change one assumption at a time. Start with the ones most likely to move, such as <a href="/insights/when-is-a-second-model-worth-it#calculator">model prices</a>, request volumes or release frequency.</Para>
 <dl className="de-list">
 <div><dt>Request volumes increase</dt><dd>The investment is recovered sooner.</dd></div>
-<div><dt>The more capable model becomes cheaper</dt><dd>The opportunity for routing may reduce.</dd></div>
+<div><dt>The more capable model becomes cheaper</dt><dd>The potential saving from routing shrinks.</dd></div>
 <div><dt>Complex requests become more frequent</dt><dd>Fewer requests can use the smaller model.</dd></div>
 <div><dt>Application releases become more frequent</dt><dd>Evaluation expenditure may increase.</dd></div>
 <div><dt>A new model meets all requirements</dt><dd>A single-model approach may become preferable.</dd></div>
 <div><dt>Application life is shortened</dt><dd>The investment may never be recovered.</dd></div>
 </dl>
-<Para>I would therefore evaluate more than one scenario before making an investment decision.</Para>
-<Para>It is useful to understand how much we expect to save. It is equally useful to understand what would have to change for those savings to disappear.</Para>
+<Para>Before committing, I would ask the team which assumption could erase the saving and how soon we would know it had changed.</Para>
 <PlannedVideo slot="decision" />
 </section>
-
 <section className="route-chapter" id="outcome">
-<h2>Should we retain, test or change the existing approach?</h2>
-<Para>By this stage, we should have answers to two important questions.</Para>
-<Para>We should know whether an alternative model assignment can deliver the required quality at a lower execution cost.</Para>
-<Para>We should also understand whether the potential economic benefit justifies the expenditure required to implement and maintain it.</Para>
-<Para>The outcome of this exercise could lead us in several directions.</Para>
-<h3>The routing decision</h3>
+<h2>Should we keep the current setup, gather evidence or run a pilot?</h2>
+<Para>Follow the decision from the quality check through to payback. A plan needs to clear both tests before I would recommend a pilot.</Para>
 <ol className="de-tree" id="decision-record">
 <li><b>Does an alternative meet the quality requirements?</b><span>No → Retain the existing approach</span></li>
 <li><b>Does it cost less than the best simpler alternative?</b><span>No → Retain the simpler approach</span></li>
@@ -210,29 +150,19 @@ featured: true
 <li><b>Proceed with a controlled pilot</b><span>Measure quality, cost and reliability. Review the implementation decision.</span></li>
 </ol>
 <Verdict />
-<h3>Retain the existing approach</h3>
-<Para>The current model or a simpler fixed assignment meets the requirements, and introducing routing does not generate sufficient additional value.</Para>
+<h3>Retain the simpler approach</h3>
+<Para>If the fixed assignment meets expectations and routing adds little value, keep the fixed assignment. The optimisation exercise may already have delivered a saving.</Para>
 <h3>Gather additional evidence</h3>
-<Para>The proposed combination appears promising, but the available quality measurements, workload estimates or implementation costs are insufficient to make a reliable decision.</Para>
-<h3>Proceed with a controlled pilot</h3>
-<Para>The proposed combination meets the quality requirements and demonstrates a sufficiently attractive economic benefit under realistic assumptions.</Para>
-<Para>A controlled pilot allows us to validate these assumptions against actual application behaviour before committing to a wider implementation.</Para>
-<Para>The existing approach should remain available as a fallback during this period.</Para>
-<h3 id="retire">A decision that needs to be revisited</h3>
-<Para>Model routing is unlikely to be a one-time decision.</Para>
-<Para>Model prices change. New capabilities become available. Applications evolve. Business requirements and usage patterns change.</Para>
-<Para>A routing strategy that makes economic sense today may become unnecessary six months from now.</Para>
-<Para>Similarly, an application that does not justify routing today may become a suitable candidate as its usage increases.</Para>
-<Para>I would revisit the decision whenever there is a material change in model pricing, capability, application design, evaluation requirements or workload.</Para>
-<Para>The framework should be equally useful in deciding when to introduce routing, when to modify it and when to retire it.</Para>
-<Para className="de-insight"><strong>The objective is to find the simplest model assignment that consistently delivers the required business outcome at the best overall economic value.</strong></Para>
+<Para>If complex requests are underrepresented, test more of them. If the engineering estimate is missing, get it before calculating payback. An unknown cost is easy to mistake for zero.</Para>
+<h3>Run a controlled pilot</h3>
+<Para>Compare real requests against the existing application. Track accepted answers, response time, reliability and total cost by request type. Keep the existing assignment available as a fallback.</Para>
+<h3 id="retire">When should we revisit the decision?</h3>
+<Para>Reassess when prices, capabilities, workload or release frequency change materially. A growing workload could make routing worthwhile. A single model that handles both questions equally well could make it unnecessary.</Para>
+<Para className="de-insight"><strong>Keep the simplest assignment that consistently delivers the required outcome at the lowest overall cost.</strong></Para>
 </section>
 <div className="de-intro">
-<h3>How do we apply this framework to an actual application?</h3>
-<Para>We have explored how to identify eligible models, evaluate alternative combinations, establish comparable quality, estimate the cost of implementation and assess the resulting economic benefit.</Para>
-<Para>Performing this exercise manually can become challenging as the number of models, application stages and evaluation scenarios increases.</Para>
-<Para>The <strong>Model Routing Toolkit</strong> provides a practical starting point for applying this framework to an existing AI application.</Para>
-<Para>It brings together the two stages of the assessment and provides a way to work through them using application-specific measurements and investment assumptions.</Para>
+<h3>Apply the framework to your application</h3>
+<Para>Use the <strong>Model Routing Toolkit</strong> to compare eligible assignments with your own measurements, then test whether the savings cover your team’s implementation and operating costs.</Para>
 </div>
 </EngineExample>
 <a className="route-next" id="engineering" href="/projects/model-routing-toolkit">
