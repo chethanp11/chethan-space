@@ -1,56 +1,58 @@
 ---
 title: Routing Decision Engine
-summary: "Which model choices preserve the quality of the final answer? Once a plan qualifies, check whether the saving covers the cost of putting it to work."
-readingTime: "Interactive framework"
+summary: "First find a model assignment that protects answer quality at a lower cost. Then decide whether it is worth implementing."
+readingTime: "3 min read"
 date: '2026-12-22'
 tags: [Model routing, AI economics, Evaluation]
 category: Frameworks
 status: Public
 featured: true
 ---
-<section className="resources" id="routing-optimization">
-<div className="eyebrow">First · Compare execution</div>
-<h2>Routing Optimization</h2>
-<Para>“Summarise what changed in our card portfolio this quarter.” Arrears fell from 3.2% to 2.8% while quarterly losses rose from $100,000 to $120,000. Now ask, “Which accounts contributed to the increase in losses?” Repeating the total fails this second test.</Para>
-<div className="route-flow">
-<div><small>01 · Fixed</small><strong>Orchestrator and planner</strong><br />Identify the question and the permitted evidence.</div>
-<div><small>02 · Fixed</small><strong>Executor, agents and skills</strong><br />Run the same SQL and tools with the same access. Check +$25,000 − $5,000 = +$20,000.</div>
-<div><small>03 · Eligible choice</small><strong>Draft the response</strong><br />Medium for both turns, or Small for summaries and Medium for breakdowns.</div>
+<section className="route-chapter" id="routing-optimization">
+<div className="route-phase">Routing Optimization</div>
+<h2>What does a good answer look like?</h2>
+<Para>Take the card portfolio conversation. The analyst first asks what changed this quarter, then asks which accounts contributed to the rise in losses. Before comparing models, write down what you would accept for each request.</Para>
+<div className="route-exchange">
+<blockquote>For the summary</blockquote>
+<Para>Report the fall in arrears and the rise in losses for the right periods.</Para>
+<blockquote>For the breakdown</blockquote>
+<Para>Show the increase on older accounts and the offset on other accounts. Check that the two movements explain the total. Avoid guessing what caused them.</Para>
 </div>
-<Para>The owner keeps prompts, checks and fallback rules fixed. A breakdown must attribute the increase to older accounts and the offset to other accounts. A claim about the cause needs separate evidence.</Para>
-<h3 id="matched-quality">Which answers would we accept?</h3>
-<Para>Save the incumbent, the simplest fixed assignment and each eligible alternative. Use one set of requests to choose, then freeze the plan. Have reviewers grade the same unseen final answers blind to the model. Check every group against both baselines and its service limits. One critical error can rule out a cheaper choice.</Para>
-<div className="route-ledger" aria-label="Illustrative held-out comparison">
-<b>Worked example <strong>Fixed → selective</strong></b>
-<div>Summaries · accepted per 80 assigned<strong>79 → 79</strong></div>
-<div>Breakdowns · accepted per 20 assigned<strong>20 → 20</strong></div>
-<div>Coverage · answers returned per group<strong>80/80 and 20/20 for both</strong></div>
-<div>95th percentile by group · limit 3 seconds<strong>2 s and 3 s for both</strong></div>
-<b>99 accepted in each arm<strong>Eligible if scores also match</strong></b>
-</div>
-<Para>Try sending both turns to Small. Even 80 correct summaries and 19 correct breakdowns still give 99 overall. Losing one breakdown drops that group from 100% to 95%. Reject the change if no loss is allowed. If nothing qualifies, keep the approved fallback or refer the request for review.</Para>
-<Para><strong>Execution cost per accepted answer</strong> is the measured spend on all attempts, routing, repeats and corrections divided by the number accepted. Include failed attempts in spend. No accepted answers means no usable estimate. Missing usage or a missing tariff means the comparison is incomplete.</Para>
-<Para>Rank the qualifying plans at the same request mix. In the monthly illustration, fixed specialists spend $8,042 on execution and the proposed route spends $7,032 including repeats and routing. Divide each by the assumed 99,000 accepted answers. That gives 8.12 versus 7.10 cents, a difference of 1.02 cents per accepted answer. Check this on real traffic samples before using the forecast.</Para>
+<Para>Save the current application’s answers as the baseline. Keep a separate set of questions aside for the final check.</Para>
+</section>
+
+<section className="route-chapter" id="eligible">
+<h2>Where can the model change?</h2>
+<Para>Ask the application owner which assignments can vary. Here the orchestrator, planner, agents, permissions, skills and calculation tools stay as they are. The only choice is which model drafts the answer.</Para>
+<Figure />
+<Para>If a query returns only the total, neither writer can explain the movement. Ask for the missing rows before trying another model.</Para>
+</section>
+
+<section className="route-chapter" id="matched-quality">
+<h2>Which plan gives the same quality at a lower cost?</h2>
+<Para>Compare the current application, the simplest fixed assignment and the proposed route on the same unseen requests. Have reviewers score the final answers without seeing which model wrote them.</Para>
+<Para>Check summaries and breakdowns separately. A better average can hide worse breakdowns. Reject a plan if it misses a critical check, leaves more questions unanswered than allowed or takes too long.</Para>
+<Para>For each plan that qualifies, add the cost of every attempt, including retries, fallback and corrections. Divide by the number of accepted answers. If no answer passes or a price is missing, you cannot establish a saving.</Para>
+<Para><strong>What goes forward?</strong> The lowest-cost qualifying plan, its fixed alternative and the evidence for both. If they tie, keep the simpler one.</Para>
 <PlannedVideo slot="optimization" />
 </section>
-<section className="resources" id="routing-decision">
-<div className="eyebrow">Next · Assess the investment</div>
-<h2>Routing Decision</h2>
-<Para>Keep the same plan. Compare it to fixed specialists over the period the team expects to use it. The figures below are teaching assumptions in US dollars for 100,000 requests a month, 80% routine, one release each month.</Para>
-<div className="route-ledger" aria-label="Monthly change against fixed specialists">
-<div>80,000 cheaper drafts × $0.015<strong>+$1,200</strong></div>
-<div>Repeat work and routing<strong>−$90 − $100</strong></div>
-<b>Execution benefit<strong>+$1,010 per month</strong></b>
-<div>Maintenance including monitoring and extra evaluation<strong>−$310 − $300</strong></div>
-<b>Operating benefit · $8,542 less $8,142<strong>+$400 per month</strong></b>
-<div>Build and migration at the start<strong>−$4,800</strong></div>
-<b>After 9 / 12 / 24 months<strong>−$1,200 / $0 / +$4,800</strong></b>
-</div>
-<Para>At nine months I’d keep fixed specialists. With stable prices and workload, month 12 is the first break-even month and the balance stays non-negative thereafter. For uneven costs, add each month’s net benefit to the running balance. Check whether a later release pushes it below zero again. Report both first and sustained recovery, or no recovery within the horizon.</Para>
-<Para>At this mix each request contributes $0.0101 before $610 of monthly obligations. The first whole volume covering those obligations is 60,397 requests a month. Recovering setup in a year needs 100,000. A non-positive monthly gain never repays a positive build cost at constant rates. Vary prices, traffic and release frequency before committing. Count each cost once and defer if a material input is unknown.</Para>
-<PlannedVideo slot="decision" />
-<Para>Use the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a> for your own evidence, or explore the assumptions below.</Para>
+
+<section className="route-chapter" id="routing-decision">
+<div className="route-phase">Routing Decision</div>
+<h2>What will it take to run this plan?</h2>
+<Para>Suppose selective drafting wins the first comparison. Keep that plan unchanged while you check the investment. The starting point is the saving over the best fixed option at the same workload.</Para>
+<Para>Allow for the one-time work of building and integrating the route. Then deduct the ongoing cost of monitoring it, testing each release and maintaining both choices. Count each item once. Ask for missing estimates before recommending a pilot.</Para>
 </section>
+
+<section className="route-chapter" id="payback">
+<h2>Will the saving last long enough?</h2>
+<Para>Imagine the team needs a year to recover the build cost. If the application will be replaced in nine months, keep the fixed assignment. If it will run for another three years, a pilot may be worthwhile.</Para>
+<Para>Change one assumption at a time. What if summaries become less frequent, the stronger model gets cheaper or releases become more frequent? Check whether the saving still covers the investment after the next major release.</Para>
+<PlannedVideo slot="decision" />
+<details className="story-exercise" id="practice">
+<summary>Optional · Test the decision with the simulator</summary>
+<div className="routing-tool">
+<RoutingInteractions kind="tool" />
 <section className="requestHero">
 <div className="requestIntro">
 <div className="eyebrow">
@@ -93,7 +95,7 @@ featured: true
 <div className="eyebrow">
 Exercise 1 &nbsp; / &nbsp; Strategy comparison
 </div>
-<h2>Compare the monthly bills</h2>
+<h3>Compare the monthly bills</h3>
 <Para className="deck">Start with the simplest design that meets the quality requirement. Compare the extra cost of routing with what it saves over the application’s useful life.</Para>
 <div className="panel">
 <div className="heading">
@@ -166,7 +168,7 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <div className="eyebrow">
 Exercise 2 &nbsp; / &nbsp; Request trace
 </div>
-<h2>How does the strategy handle a difficult request?</h2>
+<h3>How does the strategy handle a difficult request?</h3>
 <Para className="deck">The application supplies the task and its difficulty. The router picks the cheapest eligible primary. If none qualify, it checks the approved reserve. If that also fails, the request goes to review.</Para>
 <div className="panel">
 <div className="heading">
@@ -205,7 +207,7 @@ Exercise 2 &nbsp; / &nbsp; Request trace
 <div className="eyebrow">
 Exercise 3 &nbsp; / &nbsp; Release assessment
 </div>
-<h2>How much work will the next release take?</h2>
+<h3>How much work will the next release take?</h3>
 <Para className="deck">If a shared instruction changes, I’d check every model that can receive it. Then I’d follow the result through the workflow. A passing component test can still leave the wrong figure in the final answer.</Para>
 <div className="panel" id="release">
 <div className="heading">
@@ -239,14 +241,14 @@ Exercise 3 &nbsp; / &nbsp; Release assessment
 </div>
 <details className="sub">
 <summary>Compare the number of tests for one coding prompt</summary>
-<Figure />
+<Para>For a change to the coding prompt alone, 100 cases per eligible model means 100 checks for one model, 200 for two and 400 for four.</Para>
 </details>
 </section>
 <section className="end" id="retire">
 <div className="eyebrow">
 Your assessment
 </div>
-<h2>What would you take forward?</h2>
+<h3>What would you take forward?</h3>
 <Para className="deck">This recommendation follows the assumptions in step 1. You can explore a different trial in steps 2 and 3 without changing it.</Para>
 <div className="output" id="assessmentResult" aria-live="polite"></div>
 <h3>Would you keep a route already in use?</h3>
@@ -265,5 +267,23 @@ Your assessment
 <Para>Try 2,000 requests. The permitted models stay the same but execution saves only $48. The second path now costs $32 more after upkeep. These figures belong to this variation alone.</Para>
 <RoutePathExample />
 </details>
-<Para>Revisit the <a href="/insights/when-is-a-second-model-worth-it#calculator">article’s model prices</a> or apply the method with the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a>.</Para>
+<Para>Revisit the <a href="/insights/when-is-a-second-model-worth-it#calculator">article’s model prices</a>.</Para>
 </section>
+</div>
+</details>
+</section>
+
+<section className="route-chapter" id="outcome">
+<h2>Should we keep, test or change the plan?</h2>
+<div className="route-verdicts">
+<Para><strong>Keep the fixed assignment</strong> if routing weakens the answer or the saving cannot cover the extra work.</Para>
+<Para><strong>Gather more evidence</strong> if you lack enough breakdowns to judge quality or still need a cost estimate.</Para>
+<Para><strong>Run a limited pilot</strong> if both tests pass. Track accepted answers, time and total cost by request type. Keep the fixed assignment available if performance slips.</Para>
+</div>
+<Para>If the card portfolio plan passes both tests, I’d start the pilot with routine summaries. I’d keep the stronger writer on breakdowns and check every week how often analysts had to ask again.</Para>
+</section>
+<a className="route-next" href="/projects/model-routing-toolkit">
+<small>Next · Engineering tools</small>
+<strong>Explore Model Routing Toolkit <span aria-hidden="true">→</span></strong>
+<span>Try both steps on the card portfolio, then repeat them with your own application.</span>
+</a>

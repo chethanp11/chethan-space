@@ -19,7 +19,10 @@ local = urlparse(base).hostname in ["localhost", "127.0.0.1"]
 
 def visit(path):
     response = page.goto(base + path, wait_until="domcontentloaded", timeout=30000)
-    assert response.ok, (path, response.status)
+    if response is None:  # Moving to another fragment in the same document
+        assert page.url == base + path
+    else:
+        assert response.ok, (path, response.status)
     page.wait_for_timeout(180)
 
 
@@ -42,9 +45,21 @@ def check_page(index, path):
         for label in cards.all_inner_texts():
             assert ("Concept" if index == 1 else "Screen walkthrough").lower() in label.lower()
         assert "youtube-nocookie.com/embed/" not in page.content()
+    if index < 2:
+        expect(page.locator(".route-chapter > h2")).to_have_count(6)
+        expect(page.locator(".route-story details[open]:visible")).to_have_count(0)
+        assert "$" not in page.locator(".route-story").inner_text()
+        next_step = page.locator(".route-next")
+        expect(next_step).to_have_attribute("href", pages[index+1])
+        expect(next_step).to_contain_text("Explore " + ("Routing Decision Engine" if not index else "Model Routing Toolkit"))
+        next_step.press("Enter")
+        expect(page.locator('.route-pages [aria-current]')).to_have_attribute('href',pages[index+1])
+        visit(path)
     if index == 1:
         assert not re.search(r"Routing Optimizer|Routing Decider|RouteCostCheck|RoutePathOpt",page.content())
     if index == 2:
+        expect(page.locator("#browser-experience")).to_be_visible()
+        expect(page.locator(".route-guide")).to_contain_text("Planned browser workflow")
         for slug in ("routepathopt", "routecostcheck"):
             expect(page.locator('a[href="https://github.com/chethanp11/'+slug+'"]')).to_have_count(1)
         for image in page.locator(".route-guide img").all():
@@ -63,6 +78,7 @@ def check_page(index, path):
 
 def article_tests():
     visit(article)
+    page.locator("#calculator > summary").click()
     result = page.locator("#calcView")
     for label in ("$8,542","$8,142","Month 12"):
         expect(result).to_contain_text(label)
@@ -70,12 +86,13 @@ def article_tests():
     expect(result).to_contain_text("−$400")
     page.locator("#rates button").first.press("Enter")
     expect(result).to_contain_text("$8,142")
-    page.locator("details:has(#months) > summary").last.click()
+    page.locator("#calculator .other > summary").click()
     page.locator("#months").fill("9")
     expect(result).to_contain_text("−$1,200")
     page.locator("#months").fill("")
     expect(result).not_to_contain_text("$8,142")
     page.locator("#rates button").first.click()
+    page.locator("#simulator > summary").click()
     lab = page.frame_locator('iframe[src="/portfolio-routing.html"]')
     expect(lab.locator("#results")).to_contain_text("8,542")
     for target in ["Trace a request", "Plan tests", "Compare costs"]:
@@ -97,6 +114,8 @@ def article_tests():
 
 def framework_tests():
     visit(framework)
+    page.locator("#practice > summary").click()
+    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), "Expanded exercises overflow"
     result = page.locator("#compare")
     expect(result).to_contain_text("$8,142")
     page.locator("#presets").get_by_text("Medium half-price").click()
@@ -161,6 +180,9 @@ with sync_playwright() as pw:
         visit(origin+"#"+historic)
         page.wait_for_url(base+dest)
         expect(page.locator("#"+fragment)).to_be_visible()
+    for fragment, control in [("calculator","#rates"),("simulator",".lab iframe"),("replay","#video-planner")]:
+        visit(article+"#"+fragment)
+        expect(page.locator(control)).to_be_visible()
     for path in pages:
         visit(path)
         url=page.locator('meta[property="og:image"]').get_attribute("content")

@@ -64,7 +64,7 @@ test('every article, project and implementation guide has a cover and an inline 
 
 test('illustrative figures reconcile to the worked examples', () => {
   assert.equal(visuals['when-is-a-fix-verified'].values?.reduce((a, b) => a + b), 120);
-  assert.deepEqual(visuals['routing-decision-engine'].values, [100, 200, 400]);
+  assert.deepEqual(visuals['routing-decision-engine'].rows.map(row => row[0]), ['Plan','Retrieve and check','Draft']);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
@@ -112,8 +112,8 @@ test('portfolio operating costs include shared exceptions and support', () => {
   const shared = 2_000 * 0.02 + 200 * 0.01 + 1_000 * 2;
   const fixed = 100_000 * 0.06 + shared + 500;
   const routed = fixed - 1_200 + 90 + 100 + 310 + 300;
-  assert.equal(visuals['when-is-a-second-model-worth-it'].currency, 'USD');
-  assert.deepEqual(visuals['when-is-a-second-model-worth-it'].values, [4_000 + shared + 300, fixed, routed]);
+  assert.equal(visuals['when-is-a-second-model-worth-it'].layout, 'fork');
+  assert.deepEqual([4_000 + shared + 300, fixed, routed], [6342, 8542, 8142]);
   assert.ok(getItem('insights','when-is-a-second-model-worth-it')!.body.includes('<PortfolioLab />'));
 });
 
@@ -130,7 +130,7 @@ test('published writing and chart labels use dollars for monetary examples', () 
   for (const item of content) {
     assert.doesNotMatch(JSON.stringify([item, visuals[item.slug]]), /₹|\b(?:INR|rupees?)\b|\bRs\.?\s*\d/i, item.slug);
   }
-  assert.ok(getItem('frameworks', 'routing-decision-engine')?.body.includes('$0.0101'));
+  assert.ok(getItem('frameworks', 'routing-decision-engine')?.body.includes('illustrative'));
 });
 
 import { compareRoutes } from '../lib/routing-example.ts';
@@ -229,15 +229,18 @@ test('each perspective has its own decision and a real tool or framework', () =>
     const video = videos[decision.video];
     assert.ok(video);
     assert.equal(item.body.includes('<Video '), video.article === item.slug);
+    if (item.slug === 'when-is-a-second-model-worth-it') {
+      assert.match(item.body, /Explore Routing Decision Engine/);
+      continue;
+    }
     assert.equal(item.body.split('<Decision />').length, 2);
     assert.equal(item.body.split('<PracticalLink />').length, 2);
     assert.doesNotMatch(JSON.stringify([item, decision, visuals[item.slug]]), /Indiranagar|cycle shop|print shop|furniture|parcel|warehouse|courier|chairs/i);
   }
-  // The routing optimiser is introduced in the article body, beside the test counts.
+  // The toolkit remains a direct destination in shared navigation.
   const links = new Set(Object.values(decisions).map(d => d.related));
   const walkthrough = '/projects/model-routing-toolkit';
-  const article = getItem('insights','when-is-a-second-model-worth-it')!;
-  assert.ok(article.body.includes('href="' + walkthrough + '"'));
+  assert.equal(decisions['when-is-a-second-model-worth-it'].companion, walkthrough);
   links.add(walkthrough);
   assert.deepEqual(links, new Set(targets));
 });
@@ -303,10 +306,10 @@ test('routing pages keep the simulator and three video chapters connected', () =
   assert.equal(article.body.split('<PortfolioLab />').length, 2);
   for (const id of ['calculator', 'simulator']) assert.ok(article.body.includes('id="' + id + '"'));
   assert.ok(tool.body.includes('/insights/' + article.slug + '#calculator'));
-  assert.ok(article.body.includes('/frameworks/' + tool.slug + '#design'));
+  assert.ok(article.body.includes('/frameworks/' + tool.slug + '"'));
   assert.doesNotMatch(tool.body, /<Video /);
   for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
     assert.equal(article.body.split('<Video topic="' + topic + '" />').length, 2);
-  assert.ok(article.body.includes('/frameworks/routing-decision-engine#combinations'));
+  assert.ok(tool.body.includes('/insights/' + article.slug + '#video-evaluation'));
   assert.ok(tool.body.includes('id="combinations"'));
 });

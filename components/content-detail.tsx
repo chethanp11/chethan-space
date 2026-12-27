@@ -48,8 +48,6 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             )}
             <div className="byline">
               {!routing && (item.slug === 'model-routing-toolkit' ? <a className="more" href="#routing-optimizer">Start the guide ↓</a> : <span>Example</span>)}
-              {routing === 'article' && <a className="more" href="#simulator">Try the routing simulator ↓</a>}
-              {routing === 'tool' && <a className="more" href="#design">Compare strategies ↓</a>}
               {topic && !routing && <a className="more" href="#resources">Related resources &amp; video ↓</a>}
               {item.repository && <RepositoryLink repository={item.repository} />}
               {item.date && <span>{formatDate(item.date)} · {item.readingTime}</span>}
@@ -60,13 +58,12 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
         <JourneyNav slug={item.slug} />
       </div>
       <article className={routing ? "wrap detail-body routing-body" : "wrap detail-body"}>
-        <div className={routing ? 'routing-' + routing : (item.slug === 'model-routing-toolkit' ? 'route-guide ' : '') + 'prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue'}>
-          {routing && <RoutingInteractions kind={routing} />}
+        <div className={routing ? 'route-story' : (item.slug === 'model-routing-toolkit' ? 'route-guide ' : '') + 'prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue'}>
           <MDXRemote
             source={item.body}
             components={{
               ...mdxComponents,
-              PlannedVideo,
+              PlannedVideo, RoutingInteractions,
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),
               ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,
@@ -76,7 +73,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             options={{ mdxOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [[rehypePrettyCode, { theme: 'github-dark' }]] } }}
           />
         </div>
-        {topic && (
+        {topic && !routing && (
           <nav aria-label={topic.name} className="series-nav">
             <Link className="more" href={'/insights#' + topic.id}>All of {topic.name}</Link>
             <div>
@@ -86,7 +83,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           </nav>
         )}
         <RelatedWriting key={item.slug} slug={item.slug} kind={item.kind} />
-        <div className="mt-8"><TagList tags={item.tags} /></div>
+        {!routing && <div className="mt-8"><TagList tags={item.tags} /></div>}
         <ReadingEnd section={item.kind === 'insights' ? 'writing' : item.kind === 'projects' ? 'projects' : 'frameworks'} />
       </article>
     </>

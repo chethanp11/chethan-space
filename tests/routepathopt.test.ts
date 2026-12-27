@@ -22,7 +22,8 @@ test('one guide links to both packages and the framework owns the analysis varia
   assert.match(framework.body, /<RoutePathExample \/>/);
   for (const other of [framework, getItem('insights','when-is-a-second-model-worth-it')!]) {
     assert.ok(page.body.includes('/'+other.kind+'/'+other.slug));
-    assert.ok(other.body.includes('href="/projects/model-routing-toolkit"'));
+    const next = other.kind === 'frameworks' ? '/projects/model-routing-toolkit' : '/frameworks/routing-decision-engine';
+    assert.ok(other.body.includes('href="'+next+'"'));
   }
 });
 

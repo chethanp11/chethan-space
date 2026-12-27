@@ -13,8 +13,10 @@ test('each decision has one planned video and the article owns the existing play
     assert.deepEqual([...body.matchAll(/<PlannedVideo slot="(\w+)"/g)].map(m => m[1]), slots);
     for (const slot of slots) {
       const pos = body.indexOf('slot="'+slot+'"');
-      assert.ok(body.slice(0,pos).split('<h2').pop()?.includes('id="routing-'+slot+'"') ||
-        body.slice(0,pos).split('<section').pop()?.includes('id="routing-'+slot+'"'));
+      const start = body.indexOf('id="routing-'+slot+'"');
+      const end = {optimization: 'routing-decision', decision: 'practice', optimizer: 'routing-decider', decider: ''}[slot];
+      assert.ok(start >= 0 && start < pos);
+      if (end) assert.ok(pos < body.indexOf('id="'+end+'"'));
     }
   }
   for (const [id,topic] of [['economics','routingEconomics'],['evaluation','routing'],['planner','routingPlanner']]) {
@@ -23,16 +25,32 @@ test('each decision has one planned video and the article owns the existing play
 });
 
 test('the method and the operating instructions use separate vocabularies', () => {
-  assert.match(framework, /<h2>Routing Optimization<\/h2>[^]*<h2>Routing Decision<\/h2>/);
+  assert.match(framework, /className="route-phase">Routing Optimization<[^]*className="route-phase">Routing Decision</);
   assert.match(guide, /<h2 id="routing-optimizer">Routing Optimizer<\/h2>[^]*<h2 id="routing-decider">Routing Decider<\/h2>/);
   for (const body of [article,framework,guide]) {
     assert.match(body,/breakdown/i);
     assert.doesNotMatch(body,/RouteCostCheck|RoutePathOpt|Routing Benefit Assessment|Selective Routing Algorithm|Routing Path Optimizer/);
-    for (const number of ['$1,010','$4,800','$8,542','$8,142']) assert.ok(body.includes(number),number);
+
   }
-  assert.ok(article.includes('<DecisionSteps kind="cycle" />'));
+  assert.match(guide,/Available today[^]*Planned browser workflow[^]*Monitor[^]*Recompute/);
+  for (const number of ['$1,010','$4,800','$8,542','$8,142']) assert.ok(guide.includes(number),number);
   assert.ok(guide.includes('/frameworks/routing-decision-engine#matched-quality'));
   assert.ok(guide.includes('routepathopt assess --config workflow.json'));
   assert.ok(guide.includes('routecostcheck --profile missing.json --decision'));
   assert.ok(guide.includes('routecostcheck --profile higher.json'));
+});
+
+test('the two stories have six questions and one closing action in order', () => {
+  for (const [body, target, title] of [
+    [article, '/frameworks/routing-decision-engine', 'Routing Decision Engine'],
+    [framework, '/projects/model-routing-toolkit', 'Model Routing Toolkit']
+  ]) {
+    assert.equal(body.match(/<section className="route-chapter"/g)?.length, 6);
+    assert.equal(body.match(/<h2>[^<]+\?<\/h2>/g)?.length, 6);
+    assert.equal(body.match(/className="route-next"/g)?.length, 1);
+    const end = body.slice(body.indexOf('className="route-next"'));
+    assert.ok(end.includes('href="'+target+'"'));
+    assert.ok(end.includes('Explore '+title));
+    assert.ok(end.trim().endsWith('</a>'));
+  }
 });

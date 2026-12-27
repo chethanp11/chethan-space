@@ -116,10 +116,9 @@ export const visuals: Record<string, Visual> = {
   },
   'when-is-a-second-model-worth-it': {
     coverSrc: '/images/economics-01/routes.webp',
-    ink: 'blue', symbol: 'routing', layout: 'bars', heading: 'Operating cost at 100,000 requests a month',
-    rows: [['One medium model', 'Below the assumed consistency target.'], ['Fixed specialists', 'One capable planner and one medium drafter.'], ['Selective routing', 'Only the drafter can switch models.']],
-    currency: 'USD', values: [6342, 8542, 8142],
-    takeaway: 'Monthly costs before setup. Routing saves $400 a month over fixed specialists. The initial build costs $4,800.'
+    ink: 'blue', symbol: 'routing', layout: 'fork', heading: 'One application, two writing choices',
+    rows: [['Routine summary', 'Use the smaller model to describe the checked totals.'], ['Follow-up breakdown', 'Use the stronger model to explain how the groups contributed.']],
+    takeaway: 'Keep the stronger writer available when the request is unclear.'
   },
   'testing-an-agent-with-missing-data': {
     ink: 'blue', symbol: 'calendar', layout: 'calendar', heading: "The missing week",
@@ -193,10 +192,9 @@ export const visuals: Record<string, Visual> = {
   },
   'routing-decision-engine': {
     coverSrc: '/images/economics-01/selector.jpg',
-    ink: 'teal', symbol: 'routing', layout: 'bars', heading: 'If I change only the coding prompt',
-    rows: [['Fixed', 'Retest D'], ['Selective', 'Retest C and D'], ['Unrestricted', 'Retest A, B, C and D']],
-    values: [100, 200, 400],
-    takeaway: 'Component test runs for the changed prompt, assuming 100 cases per model. I check the routing decisions and the whole workflow separately.'
+    ink: 'teal', symbol: 'routing', layout: 'flow', heading: 'Which parts of the workflow stay fixed?',
+    rows: [['Plan', 'The same planner identifies the question.'], ['Retrieve and check', 'The executor runs the same SQL and reconciles the figures.'], ['Draft', 'Compare one writer for both requests with a different writer for summaries.']],
+    takeaway: 'Only the drafting model can change in this example.'
   },
   'context-optimizer-tool': {
     ink: 'teal', symbol: 'context', layout: 'flow', heading: 'Where the format changes',

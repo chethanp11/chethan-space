@@ -10,9 +10,27 @@ export function LegacySection({ page }: { page: number }) {
         location.replace('/insights/when-is-a-second-model-worth-it' + search + hash);
       if (page === 1 && ['#implementation', '#python'].includes(hash))
         location.replace('/projects/model-routing-toolkit' + search + '#routing-decider');
-      if (page === 1 && hash === '#path-comparison') {
-        document.querySelector('details#analysis-variation')?.setAttribute('open', '');
-        document.getElementById('path-comparison')?.scrollIntoView();
+      // A shared link can land inside one or more collapsed examples.
+      const target = document.getElementById(hash.slice(1));
+      if (target && page !== 2) {
+        let node: HTMLElement | null = target;
+        let opened = false;
+        while (node) {
+          if (node instanceof HTMLDetailsElement && !node.open) {
+            node.open = true;
+            opened = true;
+          }
+          node = node.parentElement;
+        }
+        if (opened) target.scrollIntoView();
+      }
+      if (page === 0) {
+        const aliases: Record<string, string> = {
+          '#resources': '#engineering', '#arch': '#architecture', '#architectureView': '#architecture',
+          '#who': '#workflows', '#whoView': '#workflows', '#change': '#evaluation', '#impact': '#evaluation',
+          '#trace': '#replay', '#case': '#replay', '#sensitivity': '#calculator', '#senseNote': '#calculator',
+        };
+        if (Object.hasOwn(aliases, hash)) location.replace(aliases[hash]);
       }
       if (page === 1 && hash === '#coding') location.replace('#combinations');
       if (page === 2 && hash === '#compare')

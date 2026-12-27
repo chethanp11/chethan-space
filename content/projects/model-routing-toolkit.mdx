@@ -18,7 +18,19 @@ featured: true
 
 Install either Python package independently. If you already have a tested assignment, start at [Routing Decider](#routing-decider). Both run locally. Keep credentials, raw prompts and customer data off this website.
 
-<Figure />
+<h3 id="browser-experience">How will I use the tools in a browser?</h3>
+
+**Available today.** Launch the local Studio in Routing Optimizer. Import a scenario, compare the paths and select a model to inspect its result. Save the proposal. Routing Decider currently runs through Python or the terminal using a separate financial profile.
+
+**Planned browser workflow**
+
+<div className="route-flow not-prose">
+<div><small>Set up</small>Choose the stages where a model can change and import measured runs.</div>
+<div><small>Monitor</small>Follow the comparison as it runs. Inspect failed answers and save the plan that qualifies.</div>
+<div><small>Recompute</small>Open that plan in Routing Decider. Enter missing costs, change an estimate and compare the updated recommendation.</div>
+</div>
+
+You’ll be able to revisit an earlier step and rerun it. A change of model needs another quality check. A different engineering estimate only needs a fresh investment calculation.
 
 <h3 id="github">Run the case on your computer</h3>
 
@@ -87,6 +99,8 @@ An API key alone cannot reveal internal stages or grant permission to change the
 </div>
 
 Use the [measurement guide](https://github.com/chethanp11/routepathopt/blob/main/docs/PROFILING.md) to create a list of calls with `profile_plan` and import recordings by job ID with `collect`. Record provider usage, revisions, elapsed time and charges or dated tariffs. Keep unmeasured values unknown. Freeze the assignments with `freeze_comparison` and grade both sets of final answers on untouched cases. Check coverage, critical errors and the 95th percentile of response time per group. Defer if comparison evidence is incomplete.
+
+<Figure />
 
 [Continue with the qualified plan ↓](#routing-decider)
 

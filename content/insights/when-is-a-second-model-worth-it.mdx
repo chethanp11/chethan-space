@@ -1,242 +1,80 @@
 ---
 title: When Is Model Routing Worth the Cost?
-summary: "A smaller model can write the summary. Can it also explain why losses rose? First check the answer, then ask whether the saving pays for the change."
-readingTime: "12 min read"
+summary: "A routine summary and a difficult follow-up can arrive in the same conversation. Should we pay for the same model to answer both?"
+readingTime: "3 min read"
 date: '2026-12-25'
 tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
 category: AI Economics
 economicsPart: 1
 ---
-<nav className="jumps" aria-label="Shortcuts">
-<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">Decision method ↓</a>
-</nav>
-<details className="mobile">
-<summary>In this article</summary>
-<nav>
-<a href="#decision"><span>01</span>The decision</a><a href="#choices"><span>02</span>Three choices</a><a href="#architecture"><span>03</span>Architecture</a><a href="#workflows"><span>04</span>Who is asking?</a><a href="#economics"><span>05</span>Pricing and payback</a><a href="#evaluation"><span>06</span>What to retest</a><a href="#replay"><span>07</span>A missed question</a><a href="#scenarios"><span>08</span>What changes?</a><a href="#rule"><span>09</span>My decision rule</a>
-</nav>
-</details>
-<div className="layout">
-<aside className="rail">
-<div className="tag">
-In this article
+<section className="route-chapter" id="decision">
+<h2>Why use the most capable model for every request?</h2>
+<Para>Imagine an analyst looking at a quarterly card portfolio report. The application has already retrieved the figures and checked the totals. All the analyst wants is a short summary.</Para>
+<div className="route-exchange" id="workflows">
+<blockquote>“What changed this quarter?”</blockquote>
+<Para>Arrears fell, but losses rose.</Para>
+<blockquote>“Which accounts contributed to the rise in losses?”</blockquote>
+<Para>Losses on older accounts increased. Lower losses on other accounts partly offset that increase.</Para>
 </div>
-<nav>
-<a href="#decision"><span>01</span>The decision</a><a href="#choices"><span>02</span>Three choices</a><a href="#architecture"><span>03</span>Architecture</a><a href="#workflows"><span>04</span>Who is asking?</a><a href="#economics"><span>05</span>Pricing and payback</a><a href="#evaluation"><span>06</span>What to retest</a><a href="#replay"><span>07</span>A missed question</a><a href="#scenarios"><span>08</span>What changes?</a><a href="#rule"><span>09</span>My decision rule</a>
-</nav>
-<div className="links">
-<a href="#video-economics">▶ &nbsp; Economics &nbsp; 3:07</a><a href="#video-evaluation">▶ &nbsp; Evaluation &nbsp; 1:31</a><a href="#video-planner">▶ &nbsp; Complexity &nbsp; 3:07</a>
-</div>
-<a href="#routing-start">Back to top ↑</a>
-</aside>
-<article>
-<section id="decision">
-<div className="tag num">
-01 &nbsp; / &nbsp; The decision
-</div>
-<h2>Why pay for the most capable model on every draft?</h2>
-<Para>“Summarise what changed in our card portfolio this quarter.” A smaller model can write that answer from the approved figures. Then comes the follow-up. “Which accounts contributed to the increase in losses?”</Para>
-<Para>If the answer repeats the total, the analyst has to ask again. A cheaper draft just bought us a second attempt. I’d want to know how often that happens before counting the saving.</Para>
-<Para>There’s another bill on Friday. Suppose I change the prompt that writes the summary for the next release. Which models can receive it? Who will check that each one still gets the numbers right? And who will check whether we sent it the right question in the first place?</Para>
-<figure className="lead">
-<figcaption>Card portfolio example · one month</figcaption>
-<div className="numbers">
-<div>
-<strong>$1,200</strong>Gross saving
-</div>
-<div>
-<strong>$400</strong>Operating saving
-</div>
-<div>
-<strong>$0</strong>With extra reviews
-</div>
-</div>
-<Para>At 100,000 requests a month, two additional reviews per thousand at $2 each would absorb the entire $400.</Para>
-</figure>
-<Para>That last number is the one I’d want to check in a pilot. A team could see its model bill come down while its analysts spend more time correcting answers.</Para>
-<Para><strong>Keep the application as it is.</strong> The owner controls the orchestrator, planner, executor, agents, tools, skills and permissions. First find a cheaper way to draft the answer that preserves its quality. Then ask whether the saving pays for the change.</Para>
-<Para className="note">All costs, volumes and quality scores here are assumptions for a worked example. The calculator uses scripted scenarios and makes no live model calls.</Para>
+<Para>The first answer needs the direction of change. The follow-up needs a breakdown that adds up to the change in the total. A model that writes a good summary may simply repeat it when the analyst asks for the breakdown.</Para>
 </section>
-<section id="choices">
-<div className="tag num">
-02 &nbsp; / &nbsp; Three choices
-</div>
-<h2>What exactly are we changing?</h2>
-<Para>Suppose a new model becomes available on Monday. I’d separate three decisions before asking the team to evaluate it.</Para>
-<div className="decisions">
-<div>
-<div className="mini">
-<b>Plan</b> → <em>Capable</em>
-</div>
-<div>
-<h3>Selection</h3>Choose a model for a task before the application runs. Planning and drafting can use different models.
-</div>
-</div>
-<div>
-<div className="mini">
-<s>Old</s> → <em>New</em>
-</div>
-<div>
-<h3>Replacement</h3>Test the candidate against the current model. If it earns the place, change the assignment and retire the old one after the transition.
-</div>
-</div>
-<div>
-<div className="mini">
-<b>Draft</b> <span className="fork"><em>Small</em><em>Medium</em></span>
-</div>
-<div>
-<h3>Routing</h3>Keep both options available. Decide which one should write each draft as requests arrive.
-</div>
-</div>
-</div>
-<Para>The third decision creates a continuing obligation. Every time the drafting prompt changes, both options need attention. Even a model that handles only a few requests can add work to every release.</Para>
+
+<section className="route-chapter" id="choices">
+<h2>Would a simpler change do the job?</h2>
+<Para>I’d first try a smaller model on both questions and compare the answers with what the application produces today. If it answers both just as well, we can replace the current model and leave the application alone.</Para>
+<Para>If the smaller model struggles with the follow-up, try one writer that can handle both requests at a lower cost. With a good enough writer, there’s no need to choose a model every time someone asks a question.</Para>
 </section>
-<section id="architecture">
-<div className="tag num">
-03 &nbsp; / &nbsp; Architecture
-</div>
-<h2>Which task needs a choice of models?</h2>
-<Para>The existing planner asks for the right evidence. SQL retrieves the approved rows and the calculation tool checks that the movements add up. For the comparison between fixed specialists and selective routing, only the drafting model can change.</Para>
-<figure>
-<figcaption>How would you assign the work?</figcaption>
-<div className="tabs" id="arch" aria-label="Model assignments">
-<button>A · One model</button><button>B · Fixed specialists</button><button aria-pressed="true">C · Selective routing</button>
-</div>
-<div id="architectureView" aria-live="polite">
-<div className="flow">
-<div>
-Plan<b>Capable</b>
-</div>
-<div>
-Retrieve &amp; check<b>Tools</b>
-</div>
-<div>
-Draft<b>Small or Medium</b>
-</div>
-</div>
-<Para>Only the drafting step has a choice. Use Small for summaries and Medium for exceptions.</Para>
-</div>
-<div className="note">
-The reserve for an unavailable model is separate from these everyday assignments.
-</div>
-</figure>
-<Para>I’d keep the assignments in one place so we can change them without rewriting each agent. If Medium handles both tasks well, I’d stay with A. If it struggles with planning, I’d give that job to Capable and leave every draft with Medium. That gives us B.</Para>
-<Para>Now suppose Small can write a routine summary just as well as Medium. Should I let the application choose between them? I’d keep planning fixed and test that choice only for drafting. That’s C, <strong>selective routing</strong>.</Para>
-<Para>Compared with letting every model handle every task, C limits what we need to test. Compared with B, it adds a model to test and a decision that can go wrong. <strong>Would I save enough on routine drafts to cover that extra work?</strong></Para>
-<aside id="selective-routing" className="tool-invite" aria-labelledby="tool-invite-title">
-<div>
-<div className="tag">Interactive framework</div>
-<h3 id="tool-invite-title">Routing Decision Engine</h3>
-<Para>Can the cheaper draft explain the full movement in losses? Compare answers first, then see how many months it takes to earn back the investment.</Para>
-<a className="route-action" href="/frameworks/routing-decision-engine">Explore the two decisions →</a>
-</div>
-<img src="/images/economics-01/selector.jpg" width="160" height="160" alt="" />
-</aside>
-</section>
-<section id="workflows">
-<div className="tag num">
-04 &nbsp; / &nbsp; Who is asking?
-</div>
-<h2>Who is doing the planning?</h2>
-<Para>Consider two figures from the same card portfolio. The quarter-end arrears rate fell from 3.2% to 2.8%. Losses during the quarter rose from $100,000 to $120,000.</Para>
-<blockquote>“If arrears came down, why did losses go up?”</blockquote>
-<Para>Arrears are measured at a point in time. Losses accumulate over a period. The accounts behind the two numbers may differ. Someone has to notice that before the explanation is drafted.</Para>
-<figure>
-<figcaption>The same question in two workflows</figcaption>
-<div className="tabs" id="who" aria-label="Compare ways of working">
-<button aria-pressed="true">Analyst assisted</button><button>Conversational</button>
-</div>
-<div id="whoView" aria-live="polite">
-<div className="flow">
-<div>
-Analyst<b>Sets the groups</b>
-</div>
-<div>
-Tool<b>Reconciles</b>
-</div>
-<div>
-Analyst<b>Reviews draft</b>
-</div>
-</div>
-<Para>The analyst supplies the comparison. One medium model can be enough. I’d count the time the analyst spends steering it.</Para>
-</div>
-<div className="note">
-The <a href="#simulator">portfolio lab</a> changes volume, review rate and assumed consistency together between these two presets. It cannot isolate the effect of human involvement.
-</div>
-</figure>
-<Para>In a conversation the user may see only the answer. The planner has to recognise the comparison, request both groups and flag missing information. I’d test that ability separately. A short question can require quite a bit of planning.</Para>
-</section>
-<section id="economics">
-<div className="tag num">
-05 &nbsp; / &nbsp; Pricing and payback
-</div>
-<h2>How much of the saving survives?</h2>
-<Para>For the conversational example, assume we want repeated answers to agree on the material conclusions at least 98% of the time. A scores 95%. B and C each score 99%. Agreement alone cannot establish correctness, so I’d also check the figures and the claims against the underlying data.</Para>
-<div className="table">
-<table>
-<caption>100,000 requests · One release a month</caption>
-<thead>
-<tr>
-<th>Design</th><th>Consistency</th><th>Monthly cost</th>
-</tr>
-</thead>
-<tbody>
-<tr className="muted">
-<th>A · One model</th><td>95% · Below target</td><td>$6,342</td>
-</tr>
-<tr>
-<th>B · Fixed specialists</th><td>99%</td><td>$8,542</td>
-</tr>
-<tr>
-<th>C · Selective routing</th><td>99%</td><td>$8,142</td>
-</tr>
-</tbody>
-</table>
-</div>
-<details>
-<summary>Compare the monthly costs visually</summary>
+
+<section className="route-chapter" id="architecture">
+<h2>Where does selective routing help?</h2>
+<Para>Suppose most requests are summaries. The smaller model handles them well, but we still need the stronger writer for breakdowns. This is where I’d consider letting the application choose a writer for each request.</Para>
+<div id="selective-routing">
 <Figure />
-</details>
-<Para><strong>B is the comparison that matters here.</strong> Both B and C use the same planner. For 80,000 routine requests, C replaces a $0.020 draft with a $0.005 draft. At 1.5 cents each, that saves $1,200.</Para>
-<figure className="water">
-<figcaption>Where the $1,200 goes</figcaption>
-<div className="note">
-Monthly change from fixed specialists to selective routing
 </div>
-<div className="fall" role="img" aria-label="Gross savings of $1,200 less $90 repeat work, $100 routing, $310 maintenance and $300 testing leave $400. An extra $400 of reviews would eliminate the saving.">
-<div>
-Cheaper drafts <span><i className="drop-1"></i></span><b>+$1,200</b>
-</div>
-<div>
-Repeat work <span><i className="drop-2"></i></span><b>−$90</b>
-</div>
-<div>
-Routing <span><i className="drop-3"></i></span><b>−$100</b>
-</div>
-<div>
-Maintenance <span><i className="drop-4"></i></span><b>−$310</b>
-</div>
-<div>
-Release tests <span><i className="drop-5"></i></span><b>−$300</b>
-</div>
-<div className="remaining">
-Saving <span><i className="drop-6"></i></span><b>$400</b>
+<Para id="replay">The application still plans the work, runs the same queries and checks the figures. Only the writer changes. Watch what happens when the application misses the second part of the question.</Para>
+<div className="movie" id="video-planner">
+<Video topic="routingPlanner" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s"><b>01:22</b> Missing breakdown →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s"><b>01:57</b> Switch or stop →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s"><b>02:18</b> Shared service →</a>
 </div>
 </div>
-<details>
-<summary>Check the arithmetic and assumptions</summary><Para>Each plan costs $0.04. On 2,000 of the 20,000 complex requests, C first produces an unnecessary Small draft and repeats the plan. That adds 2,000 × $0.045 = $90. Both designs pay for the final Medium draft once.</Para><Para>Selection costs $0.001 per request. C adds $310 monthly upkeep and $300 per release. B and C both include $40 for retries, $2 for reserve use, $2,000 for human review, $300 for support and $200 for one standard evaluation cycle.</Para><Para>The extra build takes 80 hours at $60 an hour. The example assumes the same acceptance rate for each design. It excludes the cost of errors that escape review and the cost of waiting for reviewers.</Para>
-</details>
-</figure>
-<Para>At this mix, <strong>60,397 requests a month</strong> cover the extra recurring costs. The $4,800 build is still outstanding. At 100,000 requests a month, we recover it in 12 months. If we expect to replace the application in nine months, I’d keep B.</Para>
-<h3>What does an accepted answer cost?</h3>
-<Para>To compare execution, divide the cost of all attempts by the answers we accept. For the investment decision, include setup and ongoing support as well. Assume 99,000 accepted answers each month. Over two years, B costs <strong>8.63 cents</strong> per accepted answer and C costs <strong>8.43 cents</strong>. I’d measure acceptance separately for summaries and investigations. An overall average can hide a poor result on the harder questions.</Para>
-<div id="simulator" className="lab">
-<h3>Try the routing simulator</h3>
-<Para>Start with the same card portfolio as the video. Compare the three designs, trace one request, then see how many tests a change would trigger. Try three releases a month. Does selective routing still save money?</Para>
+</section>
+
+<section className="route-chapter" id="evaluation">
+<h2>What extra work does a second model create?</h2>
+<Para>Suppose we change one instruction on Friday. Every answer must now explain which account groups moved in opposite directions. With one writer there is one set of answers to check. With two, we have to check both writers and whether the application chose the right one.</Para>
+<Para>Even a model used occasionally adds work at every release. The video shows how quickly the number of combinations grows.</Para>
+<div className="movie" id="video-evaluation">
+<Video topic="routing" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s"><b>00:24</b> Count the assignments →</a>
+</div>
+</div>
+</section>
+
+<section className="route-chapter" id="economics">
+<h2>When does a lower model bill actually save money?</h2>
+<Para>If the analyst has to ask twice, count both attempts. If someone has to repair the breakdown, count that time too. Compare what it costs to get an answer the analyst can use.</Para>
+<Para>Now consider two teams. One produces thousands of similar summaries every day. The other produces a handful each quarter. Both might save the same amount per draft. The first team has a much better chance of covering the work of building and maintaining the route.</Para>
+<div className="movie" id="video-economics">
+<Video topic="routingEconomics" />
+<div className="chap">
+<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=78s"><b>01:18</b> Compare costs →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s"><b>01:58</b> Three releases →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=139s"><b>02:19</b> Consistency falls →</a>
+</div>
+</div>
+<div className="story-options" id="scenarios">
+<details id="simulator">
+<summary>Optional · Try the routing simulator</summary>
+<div className="lab">
+<Para>Compare a single model, fixed assignments and selective routing. Try more frequent releases to see how the recommendation changes. The example uses illustrative prices.</Para>
 <PortfolioLab />
-<Para className="note">The <a href="#calculator">pricing experiment below</a> starts afresh. It lets you change input and output prices separately while keeping the workload fixed.</Para>
 </div>
-<figure id="calculator">
+</details>
+<details id="calculator">
+<summary>Optional · Change model prices</summary>
+<div className="routing-article">
+<RoutingInteractions kind="article" />
+<figure>
 <figcaption>Model pricing simulator</figcaption>
 <Para>What if the price of Medium falls faster than the price of Small?</Para>
 <Para className="note">Example rates in USD per million tokens. Each call uses 2,000 input and 500 output tokens. The rest of the article keeps the original assumptions.</Para>
@@ -255,7 +93,7 @@ Saving <span><i className="drop-6"></i></span><b>$400</b>
 <div className="result r3">
 <b>Medium halved</b><br />Small $1.25 in / $5 out · Medium $2.50 in / $10 out<Para><strong>−$400 per month · −$14,400 over 24 months</strong></Para>Fixed drafting is cheaper. Keep fixed specialists.
 </div>
-<Para className="note">For custom prices, enable JavaScript or use the routing simulator above. In the full simulator, expand “Change the assumptions” and look under “Demand and price”.</Para>
+<Para className="note">For custom prices, enable JavaScript or use the separate routing simulator. In the full simulator, expand “Change the assumptions” and look under “Demand and price”.</Para>
 </div>
 <div className="editable">
 <Para className="note">Choose a starting point or edit any rate. Baseline restores the video example.</Para>
@@ -281,176 +119,23 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <Para>At the starting volume, selective routing saves $400 a month and recovers the build in month 12. The two-year saving is $4,800.</Para>
 </div>
 </div>
-<div className="ref">
-<a href="#simulator">Return to the routing simulator ↑</a> · <a href="/frameworks/routing-decision-engine#design">Inspect the assumptions →</a>
-</div>
 </figure>
-<Para>After repeats and routing, $1,010 remains. Upkeep and testing bring it down to $400 a month.</Para>
-<Para>Return to the baseline prices and run three releases a month. The extra two rounds of testing cost $600. The same route now costs $200 more each month. I’d ask how often we expect to release changes before asking for a better token price.</Para>
-<Para>Go back to one release and reduce C’s consistency to 96%. The saving is still $400. I’d leave routing off because it falls short of the 98% requirement.</Para>
-<Para>Of the saving on routine drafts, how much is left after repeat calls, testing and upkeep?</Para>
-<div className="movie" id="video-economics">
-<Video topic="routingEconomics" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=78s"><b>01:18</b> Compare costs →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s"><b>01:58</b> Three releases →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=139s"><b>02:19</b> Consistency falls →</a>
 </div>
-</div>
-</section>
-<section id="evaluation">
-<div className="tag num">
-06 &nbsp; / &nbsp; What to retest
-</div>
-<h2>Can we test every route we approve?</h2>
-<Para>Back to Friday’s prompt change. Say the planner and drafter share an instruction about which account groups to compare. One planner and two drafting options mean three task–model pairs to recheck. At 100 examples per pair, that’s 300 component checks.</Para>
-<Para>We still need to see what happens at the boundary. Give the system two nearly identical questions. One asks for the total increase. The other adds “by account group”. Does the plan change? Does the final answer include the breakdown?</Para>
-<figure>
-<figcaption>Which parts of the workflow need another test?</figcaption>
-<label className="choose">Change to release<select id="change"><option value="prompt">Edit the shared prompt</option><option value="upgrade">Upgrade Medium</option><option value="new">Add Small for drafting</option><option value="policy">Change the ranking rule</option><option value="fallback">Approve a reserve</option><option value="dependency">Change a downstream dependency</option></select></label>
-<div id="impact" aria-live="polite">
-<Para>Shared prompt · 300 component checks plus 11 routing and workflow checks. Review the full path from planning to release.</Para>
-</div>
-<details>
-<summary>Why the test estimate differs from the release budget</summary><Para>This separate planning example includes an optional quality-checking agent. It allows two checks per affected stage, three per task needing a routing replay and 100 per changed pair. At 30 seconds per check and $60 an hour, 311 checks cost $155.50 in labour. The $300 above is an independent assumption for the extra cost of a full release. Adding the two would double count some work.</Para>
 </details>
-<div className="ref">
-<a href="#simulator">Try Plan tests in the simulator ↑</a> · <a href="/frameworks/routing-decision-engine#combinations">Compare test counts →</a>
 </div>
-</figure>
-<Para>The evaluation video uses a separate example with four tasks and four models. Suppose each task runs once. What changes if only the coding step can choose between two models?</Para>
-<div className="table route-scope">
-<table>
-<caption>Four tasks · 100 test cases per approved task–model pair</caption>
-<thead>
-<tr>
-<th scope="col">Policy</th><th scope="col">Pairs</th><th scope="col">Possible<br />assignments</th><th scope="col">Component<br />checks</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row">Fixed</th><td>4</td><td>1</td><td>400</td>
-</tr>
-<tr className="selective-row">
-<th scope="row">Selective</th><td>5</td><td>2</td><td>500</td>
-</tr>
-<tr>
-<th scope="row">Unrestricted</th><td>16</td><td>Up to 256</td><td>1,600</td>
-</tr>
-</tbody>
-</table>
-</div>
-<Para>Selective routing saves 1,100 component checks against unrestricted routing. It still adds 100 to the fixed design. I’d ask what we get for those extra 100 checks.</Para>
-<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/frameworks/routing-decision-engine#combinations">Change the model choices in the evaluation planner →</a></Para>
-<Para>When the drafting prompt changes, which combinations will the team need to verify?</Para>
-<div className="movie" id="video-evaluation">
-<Video topic="routing" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s"><b>00:24</b> Count the assignments →</a>
-</div>
-</div>
-<aside className="tool-invite" aria-label="Model Routing Toolkit">
-<div className="col-span-full">
-<div className="tag">Engineering tools</div>
-<h3>Model Routing Toolkit</h3>
-<Para>Have a set of reviewed answers? Use the guide to compare model assignments and carry a qualifying plan into a cost assessment.</Para>
-<a className="route-action" href="/projects/model-routing-toolkit">Work through the two steps →</a>
-</div>
-</aside>
-<Para>My test of readiness is practical. Can the team identify which routes a change affects, replay difficult cases, follow the numbers through to the final answer and switch off a failing route? Until we can do that reliably, I’d keep the approved set small.</Para>
 </section>
-<section id="replay">
-<div className="tag num">
-07 &nbsp; / &nbsp; A missed question
-</div>
-<h2>The numbers were right. Why send it back?</h2>
-<Para>“Losses rose by $20,000” is a perfectly good answer to “How much did losses increase?” Now ask which groups contributed to the increase. The same answer is incomplete.</Para>
-<Para>Before changing the model, I’d look at the instruction the planner gave it. If it asked for a summary, the drafter may have done exactly what it was asked to do.</Para>
-<figure>
-<figcaption>Follow one request through the planner</figcaption>
-<label className="choose">Request or exception<select id="case"><option value="summary">Routine portfolio summary</option><option value="variance">Breakdown requested up front</option><option selected value="hidden">Hidden complexity</option><option value="offline">Primary model unavailable</option><option value="exhausted">Reserve unavailable too</option><option value="missing">Missing account group</option></select></label>
-<div id="trace" aria-live="polite">
-<Para>The first draft misses the comparison. The planner asks a tool to reconcile both groups and Medium writes the revised answer. Model calls cost $0.105.</Para>
-</div>
-<div className="ref">
-<a href="#simulator">Trace a request in the simulator ↑</a> · <a href="/frameworks/routing-decision-engine#runtime">Inspect a request →</a>
-</div>
-</figure>
-<Para>Older accounts contributed an additional $25,000. Losses on other accounts fell by $5,000. That reconciles the $20,000 increase. It tells us where to investigate. We still need evidence to say why the older accounts deteriorated.</Para>
-<Para>Spotting the need for a breakdown up front costs $0.060 in model calls. Discovering it after the first draft costs $0.105. That extra $0.045 is the repeat work in the earlier calculation.</Para>
-<Para><strong>An unavailable model and an incomplete extract need different responses.</strong> If the primary model is unavailable, try an approved reserve. If neither qualifies, hold the answer for review. If a group is missing from the data, get the missing evidence before proceeding.</Para>
-<Para>Watch the follow-up get mistaken for a summary. The application stays the same, but the missing breakdown changes which draft we can accept.</Para>
-<div className="movie" id="video-planner">
-<Video topic="routingPlanner" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s"><b>01:22</b> Missing breakdown →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s"><b>01:57</b> Switch or stop →</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s"><b>02:18</b> Shared service →</a>
-</div>
-</div>
-<h3>Do we need a separate routing service?</h3>
-<Para>I’d start with a planner that can call the right tools and apply approved selection rules. I’d consider a shared service when several applications have to enforce the same rules, share capacity or respond to model outages. The decision to route a draft can come well before the decision to run a separate service.</Para>
-</section>
-<section id="scenarios">
-<div className="tag num">
-08 &nbsp; / &nbsp; What changes?
-</div>
-<h2>What would change my mind?</h2>
-<Para>There’s a reasonable case for investing early. If several teams can reuse an evaluation suite, the cost of checking an extra route may come down. Take the three-release example again. How much would testing have to improve?</Para>
-<figure>
-<figcaption>Which change matters most?</figcaption><Para className="note">24-month saving from routing compared with fixed specialists, after the $4,800 build. Each row starts from the baseline unless stated.</Para>
-<div id="sensitivity">
-<Para>Baseline +$4,800 · Half-price models −$8,520 · Triple volume +$53,280 · Three releases −$9,600 · Three releases with 75% lower testing costs +$6,600.</Para>
-</div>
-<div id="senseNote" aria-live="polite">
-</div>
-</figure>
-<Para>At three releases a month, the additional testing bill is $900. To cover the $200 monthly shortfall and recover the build over 24 months, we need to save $400 of that $900 each month. That’s about 44.4% before paying for automation.</Para>
-<Para>Cutting evaluation costs by 75% brings the monthly saving back to $475. Over two years that leaves $6,600. If we need to spend more than that to automate tests for this application alone, we’ve lost the advantage again. I’d also want evidence that the faster tests catch the same failures.</Para>
-<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/frameworks/routing-decision-engine#design">Medium half-price in the framework</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
-<Para className="ref">The research gives me a reason to test both sides. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2406.18665">RouteLLM</a> reported savings on benchmark tasks. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2601.07206">LLMRouterBench</a> found several approaches struggled to beat a simple baseline consistently. Neither tells me how many extra reviews this portfolio would need.</Para>
-</section>
-<section id="rule">
-<div className="tag num">
-09 &nbsp; / &nbsp; My decision rule
-</div>
-<h2>What I’d approve for a pilot</h2>
-<Para>There’s one exception worth separating. A second route might handle an investigation that no fixed design can complete reliably. In that case I’d compare it with the cost and quality of having an analyst handle those cases. I’d make that case explicitly before claiming a saving.</Para>
-<Para>For the portfolio pilot, I’d take one task, keep the fixed version available and replay the same unseen questions through both designs. I’d mix routine summaries with difficult investigations and have reviewers assess the answers without knowing which model wrote them.</Para>
-<figure className="rule">
-<figcaption>Should this task have a second route?</figcaption>
-<ol>
-<li>
-<div>
-<b>What already meets the requirements?</b><Para>Keep the existing application as the baseline. Include the simplest qualifying fixed assignment.</Para>
-</div>
-</li>
-<li>
-<div>
-<b>Does the cheaper plan preserve final quality?</b><Para><b>Yes</b> · Check the full investment. <br /><b>No</b> · Stay fixed until we can check assignments, final answers and fallback.</Para>
-</div>
-</li>
-<li>
-<div>
-<b>Does the extra route justify its cost?</b><Para><b>Yes</b> · Pilot if it pays back in time or meets a requirement the fixed options miss at an acceptable cost. <br /><b>No</b> · Stay fixed and reassess when prices, volumes or testing costs change.</Para>
-</div>
-</li>
-<li>
-<div>
-<b>Trial one route and keep a way back.</b><Para>Track acceptance, response time, retries and reviewer minutes by type of request. Disable the route if it fails a critical check.</Para>
-</div>
-</li>
+
+<section className="route-chapter" id="rule">
+<h2>So, when would I introduce routing?</h2>
+<Para>I’d keep the simpler option unless I could answer yes to two questions.</Para>
+<ol className="route-questions">
+<li>Can we lower the cost of producing an accepted answer while keeping the same quality on both questions?</li>
+<li>Will the saving cover the build, testing and upkeep while we still use this application?</li>
 </ol>
-</figure>
-<Para>In this example, I’d take selective drafting into a pilot. Before switching it on, I’d ask the reviewers to count one thing in particular. <strong>For every thousand answers, how many more did they have to correct?</strong></Para>
-<Para>At two additional $2 reviews per thousand, our entire monthly saving is gone. I’d keep the option to switch models, but leave drafting with Medium until the numbers change.</Para>
+<Para>That order matters. A cheaper answer that misses the breakdown fails the first test. A good answer that saves too little to justify the effort fails the second.</Para>
 </section>
-<details>
-<summary>Try a summary, a breakdown or a question about cause</summary>
-<Decision />
-</details>
-<div id="engineering">
-<h2>What would I take to a pilot?</h2>
-<Para>Which permitted plan protects final quality at lower execution cost? Would implementing that plan be worth the total investment?</Para>
-<DecisionSteps kind="cycle" />
-<Para>Use the <a href="/frameworks/routing-decision-engine">Routing Decision Engine</a> to check the reasoning or open the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a> to work with your own evidence.</Para>
-</div>
-</article>
-</div>
-<PracticalLink />
+<a className="route-next" id="engineering" href="/frameworks/routing-decision-engine">
+<small>Next · The framework</small>
+<strong>Explore Routing Decision Engine <span aria-hidden="true">→</span></strong>
+<span>Work through both questions using the same card portfolio.</span>
+</a>

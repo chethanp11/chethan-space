@@ -16,14 +16,14 @@ export function JourneyNav({ slug }: { slug: string }) {
     <LegacySection page={current} />
     {pages.map(([url, label, title], i) =>
       <a key={url} href={url} aria-current={current === i ? 'page' : undefined}>
-        <small>{label}</small>{title}
+        <small>{label.slice(0,2)}<span>{label.slice(2)}</span></small>{title}
       </a>)}
   </nav>;
 }
 
 const slots = {
-  optimization: ['Concept', 'Which model choices preserve answer quality?', 'Follow a summary and a breakdown through the same workflow to see why a cheaper draft can fail on unseen questions.'],
-  decision: ['Concept', 'When is the better plan worth implementing?', 'Compare the saving with build, evaluation and maintenance costs to see when the simpler option wins.'],
+  optimization: ['Concept', 'How do you test the two answers?', 'Follow a summary and a breakdown through the same workflow to see why a cheaper draft can fail on unseen questions.'],
+  decision: ['Concept', 'When does a cheaper plan pay for itself?', 'Compare the saving with build, evaluation and maintenance costs to see when the simpler option wins.'],
   optimizer: ['Screen walkthrough', 'Getting started with Routing Optimizer', 'Install and launch, bring in measured runs, choose eligible models, follow progress, check final answers and export the plan.'],
   decider: ['Screen walkthrough', 'Getting started with Routing Decider', 'Load the same plan, fill a missing cost, recompute payback, compare a revised scenario and export the decision.'],
 } as const;

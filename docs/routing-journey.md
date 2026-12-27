@@ -4,9 +4,9 @@ A portfolio owner asks for a quarterly summary and then the account groups behin
 
 | Reader question | What stays or moves | Evidence passed forward |
 | --- | --- | --- |
-| Why investigate? | Keep article sections #decision through #rule, pricing and replay. Put economics, evaluation and complexity videos here alone. Replace the screening cycle at #engineering. | Two turns, reference answers, fixed alternative and the cost of missed detail |
-| What qualifies? | Framework keeps #design, #runtime, #evaluation, #combinations and #retire as teaching controls. Move the separate analysis widget here. Two concept slots. | Eligible assignments, independent checks by group and a cost ledger |
-| How do I run it? | Retire the old coding demo and duplicate package pitches. Toolkit has a written guide and a walkthrough slot per step. | Record revision, assumptions and actual results separately. Verify release support before documenting automatic transfer. |
+| Why investigate? | Six questions follow the same summary and breakdown. Keep the three videos with the relevant questions. Prices and calculators are optional. | Two tests for the Routing Decision Engine. Does the route protect quality at lower cost? Can it pay for itself? |
+| How do I decide? | Three questions on optimization, then three on the investment. Two concept slots. Keep the exercises inside #practice and expand them for deep links. | A decision to stay with the fixed choice, gather evidence or pilot. Close with the Model Routing Toolkit. |
+| How do I run it? | Keep the written guide and a walkthrough slot per package. Distinguish the local Studio and terminal commands from planned browser monitoring and recomputation. | Record revision, assumptions and actual results separately. Verify release support before documenting automatic transfer. |
 
 ## Incoming links
 
