@@ -1,6 +1,6 @@
 ---
 title: When Is Model Routing Worth the Cost?
-summary: "A cheaper draft can mean more work for the team. I’d compare one model, fixed specialists and selective routing before deciding which design deserves a pilot."
+summary: "A smaller model can write the summary. Can it also explain why losses rose? First check the answer, then ask whether the saving pays for the change."
 readingTime: "12 min read"
 date: '2026-12-25'
 tags: [Portfolio reporting, Model routing, Evaluation, Credit cards, Engineering costs]
@@ -8,7 +8,7 @@ category: AI Economics
 economicsPart: 1
 ---
 <nav className="jumps" aria-label="Shortcuts">
-<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">RouteCostCheck ↓</a>
+<a href="#decision">Start reading ↓</a><a href="#simulator">Routing simulator ↓</a><a href="#calculator">Model pricing&nbsp;↓</a><a href="#selective-routing">Decision method ↓</a>
 </nav>
 <details className="mobile">
 <summary>In this article</summary>
@@ -34,9 +34,10 @@ In this article
 <div className="tag num">
 01 &nbsp; / &nbsp; The decision
 </div>
-<h2>What will we have to test on Friday?</h2>
-<Para>I started looking at model routing because of token costs. If a smaller model could write a perfectly good summary, why pay more for every draft?</Para>
-<Para>Then I thought about the next release. Suppose I change the prompt that writes the summary on Friday. Which models can receive it? Who will check that each one still gets the numbers right? And who will check whether we sent it the right question in the first place?</Para>
+<h2>Why pay for the most capable model on every draft?</h2>
+<Para>“Summarise what changed in our card portfolio this quarter.” A smaller model can write that answer from the approved figures. Then comes the follow-up. “Which accounts contributed to the increase in losses?”</Para>
+<Para>If the answer repeats the total, the analyst has to ask again. A cheaper draft just bought us a second attempt. I’d want to know how often that happens before counting the saving.</Para>
+<Para>There’s another bill on Friday. Suppose I change the prompt that writes the summary for the next release. Which models can receive it? Who will check that each one still gets the numbers right? And who will check whether we sent it the right question in the first place?</Para>
 <figure className="lead">
 <figcaption>Card portfolio example · one month</figcaption>
 <div className="numbers">
@@ -53,7 +54,7 @@ In this article
 <Para>At 100,000 requests a month, two additional reviews per thousand at $2 each would absorb the entire $400.</Para>
 </figure>
 <Para>That last number is the one I’d want to check in a pilot. A team could see its model bill come down while its analysts spend more time correcting answers.</Para>
-<Para><strong>I’d design for routing from day one and start with fixed assignments.</strong> Before giving a task a second model, I’d ask what it buys us over the simplest fixed setup that meets our requirements. Only then would I decide how to choose between the two models for each request.</Para>
+<Para><strong>Keep the application as it is.</strong> The owner controls the orchestrator, planner, executor, agents, tools, skills and permissions. First find a cheaper way to draft the answer that preserves its quality. Then ask whether the saving pays for the change.</Para>
 <Para className="note">All costs, volumes and quality scores here are assumptions for a worked example. The calculator uses scripted scenarios and makes no live model calls.</Para>
 </section>
 <section id="choices">
@@ -95,7 +96,7 @@ In this article
 03 &nbsp; / &nbsp; Architecture
 </div>
 <h2>Which task needs a choice of models?</h2>
-<Para>I’d start by taking unnecessary model calls out of the workflow. A query can retrieve the approved figures. A calculation can check whether the parts add up. That leaves two tasks for this comparison. The first call plans the work. The second drafts the answer.</Para>
+<Para>The existing planner asks for the right evidence. SQL retrieves the approved rows and the calculation tool checks that the movements add up. For the comparison between fixed specialists and selective routing, only the drafting model can change.</Para>
 <figure>
 <figcaption>How would you assign the work?</figcaption>
 <div className="tabs" id="arch" aria-label="Model assignments">
@@ -124,12 +125,10 @@ The reserve for an unavailable model is separate from these everyday assignments
 <Para>Compared with letting every model handle every task, C limits what we need to test. Compared with B, it adds a model to test and a decision that can go wrong. <strong>Would I save enough on routine drafts to cover that extra work?</strong></Para>
 <aside id="selective-routing" className="tool-invite" aria-labelledby="tool-invite-title">
 <div>
-<div className="tag">
-Interactive framework · Python package
-</div>
-<h3 id="tool-invite-title">RouteCostCheck – Routing Benefit Assessment</h3>
-<Para>Would a second drafter earn its place in your application? I built RouteCostCheck to compare these three strategies. Change the workload, prices or release frequency and see whether the saving covers the extra testing and upkeep.</Para>
-<a className="route-action" href="/frameworks/routecostcheck">Assess your routing strategy <span aria-hidden="true">→</span></a>
+<div className="tag">Interactive framework</div>
+<h3 id="tool-invite-title">Routing Decision Engine</h3>
+<Para>Can the cheaper draft explain the full movement in losses? Compare answers first, then see how many months it takes to earn back the investment.</Para>
+<a className="route-action" href="/frameworks/routing-decision-engine">Explore the two decisions →</a>
 </div>
 <img src="/images/economics-01/selector.jpg" width="160" height="160" alt="" />
 </aside>
@@ -230,7 +229,7 @@ Saving <span><i className="drop-6"></i></span><b>$400</b>
 </figure>
 <Para>At this mix, <strong>60,397 requests a month</strong> cover the extra recurring costs. The $4,800 build is still outstanding. At 100,000 requests a month, we recover it in 12 months. If we expect to replace the application in nine months, I’d keep B.</Para>
 <h3>What does an accepted answer cost?</h3>
-<Para>I’d add setup and operating costs, including failed attempts, then divide by the answers we accept. Assume 99,000 accepted answers each month. Over two years, B costs <strong>8.63 cents</strong> per accepted answer and C costs <strong>8.43 cents</strong>. I’d measure acceptance separately for summaries and investigations. An overall average can hide a poor result on the harder questions.</Para>
+<Para>To compare execution, divide the cost of all attempts by the answers we accept. For the investment decision, include setup and ongoing support as well. Assume 99,000 accepted answers each month. Over two years, B costs <strong>8.63 cents</strong> per accepted answer and C costs <strong>8.43 cents</strong>. I’d measure acceptance separately for summaries and investigations. An overall average can hide a poor result on the harder questions.</Para>
 <div id="simulator" className="lab">
 <h3>Try the routing simulator</h3>
 <Para>Start with the same card portfolio as the video. Compare the three designs, trace one request, then see how many tests a change would trigger. Try three releases a month. Does selective routing still save money?</Para>
@@ -283,11 +282,13 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </div>
 </div>
 <div className="ref">
-<a href="#simulator">Return to the routing simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/lab/economics.cjs">Inspect the calculation →</a>
+<a href="#simulator">Return to the routing simulator ↑</a> · <a href="/frameworks/routing-decision-engine#design">Inspect the assumptions →</a>
 </div>
 </figure>
+<Para>After repeats and routing, $1,010 remains. Upkeep and testing bring it down to $400 a month.</Para>
 <Para>Return to the baseline prices and run three releases a month. The extra two rounds of testing cost $600. The same route now costs $200 more each month. I’d ask how often we expect to release changes before asking for a better token price.</Para>
 <Para>Go back to one release and reduce C’s consistency to 96%. The saving is still $400. I’d leave routing off because it falls short of the 98% requirement.</Para>
+<Para>Of the saving on routine drafts, how much is left after repeat calls, testing and upkeep?</Para>
 <div className="movie" id="video-economics">
 <Video topic="routingEconomics" />
 <div className="chap">
@@ -312,7 +313,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <summary>Why the test estimate differs from the release budget</summary><Para>This separate planning example includes an optional quality-checking agent. It allows two checks per affected stage, three per task needing a routing replay and 100 per changed pair. At 30 seconds per check and $60 an hour, 311 checks cost $155.50 in labour. The $300 above is an independent assumption for the extra cost of a full release. Adding the two would double count some work.</Para>
 </details>
 <div className="ref">
-<a href="#simulator">Try Plan tests in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/EVALUATION.md">See the test planner →</a>
+<a href="#simulator">Try Plan tests in the simulator ↑</a> · <a href="/frameworks/routing-decision-engine#combinations">Compare test counts →</a>
 </div>
 </figure>
 <Para>The evaluation video uses a separate example with four tasks and four models. Suppose each task runs once. What changes if only the coding step can choose between two models?</Para>
@@ -338,21 +339,22 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </table>
 </div>
 <Para>Selective routing saves 1,100 component checks against unrestricted routing. It still adds 100 to the fixed design. I’d ask what we get for those extra 100 checks.</Para>
-<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/frameworks/routecostcheck#combinations">Change the model choices in the evaluation planner →</a></Para>
-<aside className="tool-invite" aria-label="RoutePathOpt example">
-<div className="col-span-full">
-<div className="tag">Python package · RoutePathOpt – Routing Path Optimizer</div>
-<h3>Which stage earns a second model?</h3>
-<Para>RouteCostCheck helps decide whether routing is worth testing. RoutePathOpt searches for the model to use at each stage. In this separate three-stage example, only analysis benefits from a choice. Reduce the volume and even that switch costs more than it saves.</Para>
-<a className="route-action" href="/projects/routepathopt">Try the RoutePathOpt example →</a>
-</div>
-</aside>
+<Para className="note">The 256 possible assignments assume every combination is reachable. The counts exclude reserve models, tests of the routing decision and full workflow replays. <a href="/frameworks/routing-decision-engine#combinations">Change the model choices in the evaluation planner →</a></Para>
+<Para>When the drafting prompt changes, which combinations will the team need to verify?</Para>
 <div className="movie" id="video-evaluation">
 <Video topic="routing" />
 <div className="chap">
 <a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s"><b>00:24</b> Count the assignments →</a>
 </div>
 </div>
+<aside className="tool-invite" aria-label="Model Routing Toolkit">
+<div className="col-span-full">
+<div className="tag">Engineering tools</div>
+<h3>Model Routing Toolkit</h3>
+<Para>Have a set of reviewed answers? Use the guide to compare model assignments and carry a qualifying plan into a cost assessment.</Para>
+<a className="route-action" href="/projects/model-routing-toolkit">Work through the two steps →</a>
+</div>
+</aside>
 <Para>My test of readiness is practical. Can the team identify which routes a change affects, replay difficult cases, follow the numbers through to the final answer and switch off a failing route? Until we can do that reliably, I’d keep the approved set small.</Para>
 </section>
 <section id="replay">
@@ -369,12 +371,13 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <Para>The first draft misses the comparison. The planner asks a tool to reconcile both groups and Medium writes the revised answer. Model calls cost $0.105.</Para>
 </div>
 <div className="ref">
-<a href="#simulator">Trace a request in the simulator ↑</a> &nbsp; · &nbsp; <a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PORTFOLIO_WALKTHROUGH.md">Follow the worked cases →</a>
+<a href="#simulator">Trace a request in the simulator ↑</a> · <a href="/frameworks/routing-decision-engine#runtime">Inspect a request →</a>
 </div>
 </figure>
 <Para>Older accounts contributed an additional $25,000. Losses on other accounts fell by $5,000. That reconciles the $20,000 increase. It tells us where to investigate. We still need evidence to say why the older accounts deteriorated.</Para>
 <Para>Spotting the need for a breakdown up front costs $0.060 in model calls. Discovering it after the first draft costs $0.105. That extra $0.045 is the repeat work in the earlier calculation.</Para>
 <Para><strong>An unavailable model and an incomplete extract need different responses.</strong> If the primary model is unavailable, try an approved reserve. If neither qualifies, hold the answer for review. If a group is missing from the data, get the missing evidence before proceeding.</Para>
+<Para>Watch the follow-up get mistaken for a summary. The application stays the same, but the missing breakdown changes which draft we can accept.</Para>
 <div className="movie" id="video-planner">
 <Video topic="routingPlanner" />
 <div className="chap">
@@ -400,7 +403,7 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 </figure>
 <Para>At three releases a month, the additional testing bill is $900. To cover the $200 monthly shortfall and recover the build over 24 months, we need to save $400 of that $900 each month. That’s about 44.4% before paying for automation.</Para>
 <Para>Cutting evaluation costs by 75% brings the monthly saving back to $475. Over two years that leaves $6,600. If we need to spend more than that to automate tests for this application alone, we’ve lost the advantage again. I’d also want evidence that the faster tests catch the same failures.</Para>
-<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/frameworks/routecostcheck#design">Medium half-price in the framework</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
+<Para>Prices can pull us the other way. In the <a href="#calculator">model pricing simulator</a>, halving only Small’s prices increases the monthly saving to $605. Halving only Medium’s turns it into a $400 monthly loss. Try <a href="/frameworks/routing-decision-engine#design">Medium half-price in the framework</a> and apply the recommendation. The same router can stay available even when every draft goes to Medium. On the next model release, I’d rerun the single-model option too. If it now meets the quality bar, we may be able to retire a route.</Para>
 <Para className="ref">The research gives me a reason to test both sides. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2406.18665">RouteLLM</a> reported savings on benchmark tasks. <a rel="noopener noreferrer" target="_blank" href="https://arxiv.org/abs/2601.07206">LLMRouterBench</a> found several approaches struggled to beat a simple baseline consistently. Neither tells me how many extra reviews this portfolio would need.</Para>
 </section>
 <section id="rule">
@@ -415,12 +418,12 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <ol>
 <li>
 <div>
-<b>Does one model meet the requirements?</b><Para><b>Yes</b> · Use it as the baseline. <br /><b>No</b> · Specialise the step that fails and test again.</Para>
+<b>What already meets the requirements?</b><Para>Keep the existing application as the baseline. Include the simplest qualifying fixed assignment.</Para>
 </div>
 </li>
 <li>
 <div>
-<b>Can we verify every proposed route?</b><Para><b>Yes</b> · Compare costs. <br /><b>No</b> · Stay fixed until we can check assignments, final answers and fallback.</Para>
+<b>Does the cheaper plan preserve final quality?</b><Para><b>Yes</b> · Check the full investment. <br /><b>No</b> · Stay fixed until we can check assignments, final answers and fallback.</Para>
 </div>
 </li>
 <li>
@@ -443,22 +446,11 @@ Capable plans each request. Small handles routine drafts under C. Medium writes 
 <Decision />
 </details>
 <div id="engineering">
-<div className="tag">
-From assessment to pilot
-</div>
-<h2>How would you test this on your workload?</h2>
-<Para>I’d start with the simplest fixed design that meets the requirements. The $400 is a forecast. To find out how much survives, I’d take one candidate back through the same assessment.</Para>
+<h2>What would I take to a pilot?</h2>
+<Para>Which permitted plan protects final quality at lower execution cost? Would implementing that plan be worth the total investment?</Para>
 <DecisionSteps kind="cycle" />
-<Para>You don’t have to guess how many tokens a breakdown will take. Record the usage, time and charges during the test. Give reviewers the same unseen questions and hide the model names. Count corrections as well as accepted answers. A lower bill means little if the difficult answers get worse.</Para>
-<Para><a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/HANDOFF.md#run-both-packages">Run both Python packages together →</a> This separate two-stage example shows why a one-point drop in quality can put the proposal on hold.</Para>
-<div className="resources">
-<a href="/frameworks/routecostcheck"><b>Open RouteCostCheck →</b>Test which strategy fits your workload and quality requirements.</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md"><b>Plan a paired pilot →</b>Compare the same cases, count corrections and investigate differences in coverage.</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck#reproduce-the-article-example"><b>Get RouteCostCheck on GitHub →</b>Reproduce the example offline, then replace the assumptions with your own evidence.</a>
-<a href="/projects/routepathopt#github"><b>Get RoutePathOpt →</b>Compare model paths, then check which stages can stay fixed.</a>
-</div>
+<Para>Use the <a href="/frameworks/routing-decision-engine">Routing Decision Engine</a> to check the reasoning or open the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a> to work with your own evidence.</Para>
 </div>
 </article>
 </div>
 <PracticalLink />
-

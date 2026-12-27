@@ -190,10 +190,6 @@ function matrix(i){
  const tasks=['Extraction','Summary','Reasoning','Coding'];
  put('matrix','<div class="gridmatrix"><b>Task</b>'+['A','B','C','D'].map(k=>'<b>'+k+'</b>').join('')+tasks.map((t,j)=>'<span>'+t+'</span>'+tasks.map((_,k)=>'<span class="'+(i===2||k===j||i===1&&k===2&&j===3?'dot':'blank')+'">'+(i===2||k===j||i===1&&k===2&&j===3?'✓':'·')+'</span>').join('')).join('')+'</div>'+metrics([['Approved pairs',[4,5,16][i]],['Assignments',[1,2,256][i]],['Component checks',fmt([4,5,16][i]*num('cases'))]])+'<p class="muted">'+fmt(num('cases'))+' examples per pair, as set above. An assignment is one combination of model choices. The maximum of 256 assumes every path is reachable. It is not a test quota.</p>')
 }
-function coding(i){
- const q=i?.85:.78,b=[0,0,.0075,.0055][i];
- put('codeResult','<p>Minimum score '+q.toFixed(2)+(b?' · Budget $'+b.toFixed(5):' · No budget cap')+'</p>'+[['C',.83,.00216,.0024],['D',.91,.0072,.008],['E',.88,.0054,.006]].map(([m,score,a,u],j)=>line(m+' · '+score.toFixed(2)+' · $'+(b?u:a).toFixed(5),j===2&&i<2?'Standby':score<q?'Below score':b&&u>b?'Over budget':i===j?'Selected':'Eligible')).join('')+msg(['Choose C','Choose D','Choose reserve E','Request review'][i],['Both qualify. C costs less.','C falls below the minimum. D qualifies.','D exceeds the buffered budget. The approved reserve passes.','All approved options fail. No model is called.'][i],i===3))
-}
 const info=[
 ['Catalogue','Store token prices, task scores, capability limits and availability. A new catalogue entry does not automatically qualify for any task.','Model data → eligible candidates'],
 ['Assignment planner','Compare candidate policies on representative traffic. A reviewer approves the task list and the reserve after checking unseen examples.','Workload and costs → proposed assignments'],
@@ -209,10 +205,10 @@ function render(){
  $('decisionJson').textContent='Correct the inputs to see the decision.';
  valid=!invalid('#design')&&num('review')+num('extra')/10<=100;
  $('warning').textContent=valid?'':'Check the highlighted inputs. Use non-negative rates and a combined review rate of at most 100%. Results pause until the inputs are valid.';
- if(!valid){$('apply').disabled=true;$('retireDemo').disabled=true;['compare','retirement','assessmentResult','runView','heroView','sync'].forEach(k=>put(k,'<p>Check the assignment inputs to resume.</p>'));return}
+ if(!valid){$('apply').disabled=true;$('retireDemo').disabled=true;['compare','retirement','assessmentResult','runView','heroView','sync','evalView','matrix','trialName','testPolicy','routeQuote','runPolicy','question'].forEach(k=>put(k,'<p>Check the assignment inputs to resume.</p>'));return}
  $('retireDemo').disabled=false;compute();showPolicy();
  runOK=!invalid('#runtime');
- if(runOK)run();else{['runView','heroView'].forEach(k=>put(k,'<p>Enter a score from 0 to 1 and valid request limits to continue.</p>'))}
+ if(runOK)run();else{['runView','heroView','routeQuote','question'].forEach(k=>put(k,'<p>Enter a score from 0 to 1 and valid request limits to continue.</p>'))}
  if(!invalid('#release')){evaluate();matrix(gridChoice)}else{put('evalView','Check the number of cases, time and hourly rate.');put('matrix','Enter a valid case count above.')}
 }
 function setTrial(p){
@@ -223,16 +219,16 @@ function setTrial(p){
 picker('quick',i=>{$('request').value=['summary','variance','hidden'][i];render()});
 picker('presets',setPreset);
 picker('matrixPick',i=>{gridChoice=i;render()});
-picker('nodes',architecture);picker('codePick',coding);
+picker('nodes',architecture);
 $('apply').onclick=()=>{if(choice)setTrial(choice)};
 $('trial').onchange=()=>setTrial(policy());
 
 $('resetRun').onclick=()=>{all('#runtime input').forEach(e=>e.value=e.defaultValue);models.forEach((m,i)=>$('on'+i).checked=true);$('request').value='summary';render()};
-all('input,select').filter(e=>e.id!=='trial').forEach(e=>e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.closest('#design'))select('presets',-1);render()},{signal:controller.signal}));
+all('input,select').filter(e=>!e.closest('.rpo')&&e.id!=='trial').forEach(e=>e.addEventListener(e.tagName==='SELECT'||e.type==='checkbox'?'change':'input',()=>{if(e.closest('#design'))select('presets',-1);render()},{signal:controller.signal}));
 $('retireDemo').onclick=()=>{if(!valid)return;$('before').value='C';$('trial').value='B';lastPolicy='B';$('change').value='compare';render();location.hash='release'};
 function reset(){
- all('input').forEach(e=>{e.value=e.defaultValue;e.checked=e.defaultChecked});all('select').forEach(e=>e.selectedIndex=0);$('trial').value='C';lastPolicy='C';$('before').value='B';gridChoice=1;
- select('matrixPick',1);select('nodes',0);architecture(0);select('codePick',0);coding(0);setPreset(0);
+ all('input').filter(e=>!e.closest('.rpo')).forEach(e=>{e.value=e.defaultValue;e.checked=e.defaultChecked});all('select').forEach(e=>e.selectedIndex=0);$('trial').value='C';lastPolicy='C';$('before').value='B';gridChoice=1;
+ select('matrixPick',1);select('nodes',0);architecture(0);setPreset(0);
 }
 $('reset').onclick=reset;
 const nav=all('.modules a');

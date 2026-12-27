@@ -92,7 +92,7 @@ function Drawing({ symbol }: Pick<Visual, 'symbol'>) {
 }
 
 export function Cover({ visual, repository }: { visual: Visual; repository?: string }) {
-  if (repository && repository !== 'routepathopt' && !visual.coverSrc) return <ProjectArt repository={repository} />;
+  if (repository && !visual.coverSrc) return <ProjectArt repository={repository} />;
   if (visual.coverSrc) {
     return (
       <div className={visual.coverSrc.endsWith('selector.jpg') ? 'cover portfolio-art selector-art' : 'cover portfolio-art'} aria-hidden="true">

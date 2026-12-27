@@ -3,9 +3,9 @@ import styles from './decision-figures.module.css';
 const guides = 'https://github.com/chethanp11/routecostcheck/blob/main/docs/';
 
 const cycle = [
-  ['RouteCostCheck', 'Set the baseline', 'Find the simplest fixed design that meets the requirements.', '/frameworks/routecostcheck#design'],
-  ['RoutePathOpt', 'Choose a candidate', 'If a change looks worthwhile, find the stage that benefits from a choice.', '/projects/routepathopt#compare'],
-  ['RouteCostCheck', 'Test it again', 'Price the proposed path and compare final answers on the same unseen cases.', '/frameworks/routecostcheck#matched-quality'],
+  ['Existing application', 'Record the baseline', 'Keep the workflow fixed. Capture the summary and the breakdown.', '#architecture'],
+  ['Routing Optimization', 'Which plan qualifies?', 'Compare permitted drafts on the same unseen requests at matched quality.', '/frameworks/routing-decision-engine#matched-quality'],
+  ['Routing Decision', 'Will it pay back?', 'Deduct ongoing costs and check whether the remaining gain covers the build.', '/frameworks/routing-decision-engine#routing-decision'],
 ];
 
 const evidence = [

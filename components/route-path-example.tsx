@@ -18,7 +18,7 @@ export function RoutePathExample() {
   const complex = winner.investigation;
   const reset = () => {setVolume(10000); setShare(80); setFee(80); setRepair(false);};
   return (
-    <section id="compare" className="not-prose rpo" aria-label="Monthly routing comparison">
+    <section id="path-comparison" className="not-prose rpo" aria-label="Monthly routing comparison">
       <div className="rpo-top">
         <span>Try the portfolio example</span>
         <button type="button" onClick={reset}>Reset</button>
@@ -39,7 +39,7 @@ export function RoutePathExample() {
         <label className="rpo-check"><input type="checkbox" checked={repair} onChange={e=>setRepair(e.target.checked)} /> Add 10¢ of rework when Small both analyses and drafts a routine answer.</label>
       </div>
       <div className="rpo-result" aria-live="polite" aria-atomic="true">
-        <div className="rpo-cap">Recommended policy</div>
+        <div className="rpo-cap">Monthly cost comparison</div>
         <div className="rpo-title">{winner.fixed ? 'Keep one path for both requests' : 'Switch only for analysis'}</div>
         <p>{difference === 0 ? 'Both cost the same. Keep the simpler policy.' : (winner.fixed ? 'One path saves ' : 'Two paths save ') + usd.format(difference) + ' a month.'}</p>
       </div>
@@ -60,6 +60,8 @@ export function RoutePathExample() {
           <span>{model(summary[2])}</span>
         </div>
         <div className="rpo-costs">
+          <div className="rpo-row"><span>Execution saving before upkeep</span><b>{usd.format(fixed.usd - pair.usd + fee)}</b></div>
+          <div className="rpo-row"><span>Extra monthly upkeep</span><b>{usd.format(fee)}</b></div>
           {[fixed,pair].map(p=><div key={String(p.fixed)}>
             <div className="rpo-row"><span>{p.fixed ? 'Best fixed path' : 'Best pair including upkeep'}</span><b>{usd.format(p.usd)}</b></div>
             <div className="rpo-track" aria-hidden="true"><div className={winner===p ? 'best' : ''} style={{width:100*p.usd/Math.max(fixed.usd,pair.usd)+'%'}} /></div>

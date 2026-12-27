@@ -108,7 +108,7 @@ The free workshop uses a same-origin form. Submissions go to a configured privat
 
 AppFlow, KnowledgeFlow and Context Quality Score use interactive MDX components. The examples run locally in the browser. The decision rules in `lib/experiments.ts` have deterministic tests.
 
-The routing assessment example uses four SVGs from [the routing repository](https://github.com/chethanp11/routecostcheck/tree/d280c145fecab99a01d30fa1497dca5a9fd80ca1/docs/diagrams). The request trace adds a separate fallback example with model E. Its calculator reproduces the synthetic coding example in `demo/build.py`. When updating that example, check the diagrams, phone-sized SVGs, request trace, cost constants, article snippets, tests and the social preview at `/share/routecostcheck?v=2` together.
+See the [routing content and link map](docs/routing-journey.md) before moving routing content. The optional analysis example and the article’s drafting simulation have different cost boundaries.
 
 The footer links to the owner's YouTube channel and to `/admin`. The free three-day workshop form remains available via Beyond work and Contact. The read-only dashboard uses production private Blob storage, lists recent submissions in IST and excludes the original form verification record. A webhook-only deployment does not support reading responses.
 
@@ -128,7 +128,7 @@ Keep real customer data out of examples. To check the recorded measurements in `
 
 [When Is Model Routing Worth the Cost?](https://chethan-space.vercel.app/insights/when-is-a-second-model-worth-it)
 
-[RouteCostCheck](https://chethan-space.vercel.app/frameworks/routecostcheck) is the Python package and interactive framework for comparing costs and payback. RoutePathOpt evaluates model choices across stages. Both use offline examples with independent inputs. Legacy project and share URLs redirect. The article URL, series position and recorded video titles are unchanged. Copy the generated assessment lab index.html to public/portfolio-routing.html, replacing its offline guide link with the public framework link (target _top), after each simulator change. The PortfolioLab MDX component embeds this self-contained asset. The cover data, portfolio test and case decision belong to the same synthetic scenario. Use the package manager recorded by the repository, then run npm test, npm run typecheck and npm run build. Verify the iframe on mobile and the video and article links before release.
+[Routing Decision Engine](https://chethan-space.vercel.app/frameworks/routing-decision-engine) explains how to select an eligible plan and then assess its economics. [Model Routing Toolkit](https://chethan-space.vercel.app/projects/model-routing-toolkit) covers the two Python packages. Keep the three original recordings in the article. The framework and toolkit each have two independently replaceable video slots. Preserve redirects, working package identifiers and the article simulator in public/portfolio-routing.html.
 
 | [When Does Model Routing Become Economically Justified?](https://www.youtube.com/watch?v=pPp-ubfTNmI) | [How Does Model Routing Adapt as Tasks Get Harder?](https://www.youtube.com/watch?v=QmAGK52ahIE) |
 | --- | --- |
@@ -139,6 +139,6 @@ The homepage and article use the same video IDs, runtimes and local posters from
 
 For AI Economics 01, the reading list and article header use the square illustration in public/images/economics-01. The share route returns the 1200 × 630 JPEG in that directory. Increment the image version in lib/content-metadata.ts after replacing it. Check each poster at phone width and ensure the play button clears the headline. The home comparison uses fixed specialists and selective drafting at 100,000 requests. One release is included in both starting costs.
 
-### RoutePathOpt walkthrough
+### Testing the toolkit
 
-The Engineering Tools collection links to the RoutePathOpt repository. The browser comparison works independently of GitHub. The walkthrough includes a GitHub quick start and a direct link to the configuration guide. The example evaluates eight policies with adjustable volume, request mix, upkeep and rework. Reconcile them with the package before changing the figures. The article and framework link to this page near the evaluation example. No credentials or model calls are needed.
+Use the [downloadable inputs](public/images/routing/cards-v1.zip) with the releases pinned in the toolkit. Verify the two paths against the fixed alternative, then check lower quality, missing labour rate and higher setup cost. These inputs are for education only. Run npm test, npm run lint, npm run typecheck and npm run build. With the server running, use python scripts/check-routing.py http://127.0.0.1:3000 with Python Playwright and Chromium installed.

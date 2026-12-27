@@ -29,10 +29,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
       headers: { 'Content-Type': 'image/jpeg' }
     });
   }
-  if (slug === 'routepathopt') {
+  if (slug === 'model-routing-toolkit') {
     return new ImageResponse(<RoutePathShare />, { width: 1200, height: 630 });
   }
-  if (slug === 'routecostcheck') {
+  if (slug === 'routing-decision-engine') {
     return new ImageResponse(<RoutingShare title={item.title} />, { width: 1200, height: 630 });
   }
   const decision = decisions[slug];

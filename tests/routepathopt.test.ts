@@ -5,23 +5,24 @@ import { visuals } from '../lib/visuals.ts';
 import { comparePaths } from '../lib/route-path-example.ts';
 import { createContentMetadata } from '../lib/content-metadata.ts';
 
-test('RoutePathOpt connects the article, framework, code and configuration reference', () => {
-  const page = getItem('projects','routepathopt')!;
-  assert.equal(page.title,'RoutePathOpt – Routing Path Optimizer');
-  assert.equal(page.repository, 'routepathopt');
-  assert.ok(page.body.includes('href="https://github.com/chethanp11/routepathopt"'));
+test('one guide links to both packages and the framework owns the analysis variation', () => {
+  const page = getItem('projects','model-routing-toolkit')!;
+  assert.equal(page.title,'Model Routing Toolkit');
+  assert.equal(page.repository, undefined);
+  for (const repo of ['routepathopt','routecostcheck']) {
+    assert.ok(page.body.includes('(https://github.com/chethanp11/' + repo + ')'));
+    assert.ok(page.body.includes('/' + repo + '/blob/main/docs/ASSESSMENT.md'));
+  }
   assert.ok(page.body.includes('docs/CONFIGURATION.md'));
-  assert.doesNotMatch(page.body,/404|restricted to people|with repository access/i);
-  assert.doesNotMatch(page.body,/private repository|pypi\.org|pip install routepathopt/i);
-  assert.match(page.body,/<RoutePathExample \/>/);
-  assert.deepEqual(visuals[page.slug].values,[1200,900,740]);
-  assert.ok(page.body.includes('3,334'));
-  const meta = createContentMetadata(page,'/projects/routepathopt');
-  assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/routepathopt?v=4'));
-  const destinations = [['insights','when-is-a-second-model-worth-it'],['frameworks','routecostcheck']] as const;
-  for (const [kind, slug] of destinations) {
-    assert.ok(page.body.includes('/'+kind+'/'+slug));
-    assert.ok(getItem(kind,slug)!.body.includes('href="/projects/routepathopt"'));
+  assert.doesNotMatch(page.body,/404|private repository|pypi\.org|pip install routepathopt/i);
+  assert.equal(visuals[page.slug].layout, 'flow');
+  const meta = createContentMetadata(page,'/projects/model-routing-toolkit');
+  assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/model-routing-toolkit?v=4'));
+  const framework = getItem('frameworks','routing-decision-engine')!;
+  assert.match(framework.body, /<RoutePathExample \/>/);
+  for (const other of [framework, getItem('insights','when-is-a-second-model-worth-it')!]) {
+    assert.ok(page.body.includes('/'+other.kind+'/'+other.slug));
+    assert.ok(other.body.includes('href="/projects/model-routing-toolkit"'));
   }
 });
 

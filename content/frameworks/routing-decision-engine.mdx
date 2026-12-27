@@ -1,20 +1,62 @@
 ---
-title: RouteCostCheck – Routing Benefit Assessment
-summary: "Does routing pay for the extra work it creates? Try the interactive framework or use the RouteCostCheck Python package to compare cost, quality and payback."
-readingTime: "Interactive assessment"
+title: Routing Decision Engine
+summary: "Which model choices preserve the quality of the final answer? Once a plan qualifies, check whether the saving covers the cost of putting it to work."
+readingTime: "Interactive framework"
 date: '2026-12-22'
-tags: [Model routing, AI economics, Python]
+tags: [Model routing, AI economics, Evaluation]
 category: Frameworks
 status: Public
 featured: true
-repository: routecostcheck
 ---
+<section className="resources" id="routing-optimization">
+<div className="eyebrow">First · Compare execution</div>
+<h2>Routing Optimization</h2>
+<Para>“Summarise what changed in our card portfolio this quarter.” Arrears fell from 3.2% to 2.8% while quarterly losses rose from $100,000 to $120,000. Now ask, “Which accounts contributed to the increase in losses?” Repeating the total fails this second test.</Para>
+<div className="route-flow">
+<div><small>01 · Fixed</small><strong>Orchestrator and planner</strong><br />Identify the question and the permitted evidence.</div>
+<div><small>02 · Fixed</small><strong>Executor, agents and skills</strong><br />Run the same SQL and tools with the same access. Check +$25,000 − $5,000 = +$20,000.</div>
+<div><small>03 · Eligible choice</small><strong>Draft the response</strong><br />Medium for both turns, or Small for summaries and Medium for breakdowns.</div>
+</div>
+<Para>The owner keeps prompts, checks and fallback rules fixed. A breakdown must attribute the increase to older accounts and the offset to other accounts. A claim about the cause needs separate evidence.</Para>
+<h3 id="matched-quality">Which answers would we accept?</h3>
+<Para>Save the incumbent, the simplest fixed assignment and each eligible alternative. Use one set of requests to choose, then freeze the plan. Have reviewers grade the same unseen final answers blind to the model. Check every group against both baselines and its service limits. One critical error can rule out a cheaper choice.</Para>
+<div className="route-ledger" aria-label="Illustrative held-out comparison">
+<b>Worked example <strong>Fixed → selective</strong></b>
+<div>Summaries · accepted per 80 assigned<strong>79 → 79</strong></div>
+<div>Breakdowns · accepted per 20 assigned<strong>20 → 20</strong></div>
+<div>Coverage · answers returned per group<strong>80/80 and 20/20 for both</strong></div>
+<div>95th percentile by group · limit 3 seconds<strong>2 s and 3 s for both</strong></div>
+<b>99 accepted in each arm<strong>Eligible if scores also match</strong></b>
+</div>
+<Para>Try sending both turns to Small. Even 80 correct summaries and 19 correct breakdowns still give 99 overall. Losing one breakdown drops that group from 100% to 95%. Reject the change if no loss is allowed. If nothing qualifies, keep the approved fallback or refer the request for review.</Para>
+<Para><strong>Execution cost per accepted answer</strong> is the measured spend on all attempts, routing, repeats and corrections divided by the number accepted. Include failed attempts in spend. No accepted answers means no usable estimate. Missing usage or a missing tariff means the comparison is incomplete.</Para>
+<Para>Rank the qualifying plans at the same request mix. In the monthly illustration, fixed specialists spend $8,042 on execution and the proposed route spends $7,032 including repeats and routing. Divide each by the assumed 99,000 accepted answers. That gives 8.12 versus 7.10 cents, a difference of 1.02 cents per accepted answer. Check this on real traffic samples before using the forecast.</Para>
+<PlannedVideo slot="optimization" />
+</section>
+<section className="resources" id="routing-decision">
+<div className="eyebrow">Next · Assess the investment</div>
+<h2>Routing Decision</h2>
+<Para>Keep the same plan. Compare it to fixed specialists over the period the team expects to use it. The figures below are teaching assumptions in US dollars for 100,000 requests a month, 80% routine, one release each month.</Para>
+<div className="route-ledger" aria-label="Monthly change against fixed specialists">
+<div>80,000 cheaper drafts × $0.015<strong>+$1,200</strong></div>
+<div>Repeat work and routing<strong>−$90 − $100</strong></div>
+<b>Execution benefit<strong>+$1,010 per month</strong></b>
+<div>Maintenance including monitoring and extra evaluation<strong>−$310 − $300</strong></div>
+<b>Operating benefit · $8,542 less $8,142<strong>+$400 per month</strong></b>
+<div>Build and migration at the start<strong>−$4,800</strong></div>
+<b>After 9 / 12 / 24 months<strong>−$1,200 / $0 / +$4,800</strong></b>
+</div>
+<Para>At nine months I’d keep fixed specialists. With stable prices and workload, month 12 is the first break-even month and the balance stays non-negative thereafter. For uneven costs, add each month’s net benefit to the running balance. Check whether a later release pushes it below zero again. Report both first and sustained recovery, or no recovery within the horizon.</Para>
+<Para>At this mix each request contributes $0.0101 before $610 of monthly obligations. The first whole volume covering those obligations is 60,397 requests a month. Recovering setup in a year needs 100,000. A non-positive monthly gain never repays a positive build cost at constant rates. Vary prices, traffic and release frequency before committing. Count each cost once and defer if a material input is unknown.</Para>
+<PlannedVideo slot="decision" />
+<Para>Use the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a> for your own evidence, or explore the assumptions below.</Para>
+</section>
 <section className="requestHero">
 <div className="requestIntro">
 <div className="eyebrow">
 <a href="/insights/when-is-a-second-model-worth-it">← AI Economics 01 · Read the article</a>
 </div>
-<h2>Which requests need a different model?</h2>
+<h3>Which requests need a different model?</h3>
 <Para>Start with a card portfolio. A summary needs a total. A breakdown needs evidence from both groups. Try each request, then see what a missed detail costs. In this trial only the drafting step can switch models.</Para>
 <div className="pick js" id="quick">
 <button data-req="summary">Summary</button><button data-req="variance">Breakdown</button><button data-req="hidden">Missed detail</button>
@@ -28,31 +70,11 @@ repository: routecostcheck
 <a href="#runtime">Inspect the request <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </section>
-<aside className="github-invite" id="implementation" aria-labelledby="github-invite-title">
-<div className="git-summary">
-<div className="git-label">
-<GitHubMark /> GitHub · Python package
-</div>
-<h2 id="github-invite-title">Test the decision on your own workload</h2>
-<Para>Install RouteCostCheck from GitHub and run the comparison offline. It checks which strategies meet your requirements, then compares their costs over the period you choose. Change the prices or workload mix and check whether the recommendation holds.</Para>
-<div className="git-actions">
-<a className="route-action" href="https://github.com/chethanp11/routecostcheck" target="_blank" rel="noopener noreferrer">Get RouteCostCheck on GitHub →</a>
-<a href="#matched-quality">Use your own evidence →</a>
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md" target="_blank" rel="noopener noreferrer">Plan a paired pilot →</a>
-</div>
-</div>
-<div className="git-demo">
-<h3>What if Medium costs half as much?</h3>
-<Para>Python 3.10+ · No API key</Para>
-<code>routecostcheck --scenario medium-half-price</code>
-<Para>With the starting prices, selective routing saves $400 per month. Halving Medium’s prices makes fixed specialists cheaper by $400. The same workload leads to a different choice.</Para>
-</div>
-</aside>
 <nav className="modules" aria-label="Assessment steps">
 <a href="#design"><span>01</span> Compare<span className="wide"> strategies</span></a><a href="#runtime"><span>02</span> Trace<span className="wide"> a request</span></a><a href="#evaluation"><span>03</span> Plan tests</a><button className="js plain" id="reset" aria-label="Reset all settings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg> <span className="wide">Reset all</span></button>
 </nav>
 <div className="opening">
-<Para><strong>What would justify a change?</strong> I’d start with one model. If planning needs more capability, I’d give it a specialist and keep drafting fixed. I’d test a choice of drafters only if it covers a gap or saves enough to pay for the extra checks.</Para>
+<Para>These three controls explore one illustrative forecast. They cannot establish matched final quality. The first compares total cost, the second replays a request, and the third estimates release work.</Para>
 <Para className="muted"><strong>Try one change across all three steps.</strong> Select <b>Medium half-price</b> and <b>Use recommendation</b> below. Trace the routine summary, then see which drafting option drops out and what still needs testing. All three steps share one trial policy. Prices, scores and portfolio data are illustrative. No live models are called.</Para>
 </div>
 <details id="architecture" className="architecture">
@@ -65,14 +87,13 @@ repository: routecostcheck
 <div className="output" id="nodeInfo">
 </div>
 <Para>I’d let one application call a routing function directly. A shared service becomes useful when several applications have to enforce the same policies or share capacity. The application still owns data checks, retries after a failed call and the review queue.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/ARCHITECTURE.md">Read the architecture notes <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </div>
 </details>
 <section id="design" className="module">
 <div className="eyebrow">
-01 &nbsp; / &nbsp; Strategy comparison
+Exercise 1 &nbsp; / &nbsp; Strategy comparison
 </div>
-<h2>Is routing worth the extra cost?</h2>
+<h2>Compare the monthly bills</h2>
 <Para className="deck">Start with the simplest design that meets the quality requirement. Compare the extra cost of routing with what it saves over the application’s useful life.</Para>
 <div className="panel">
 <div className="heading">
@@ -119,8 +140,6 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <Para>Compare A, B and C on the same traffic. A uses Medium throughout. B fixes Capable for planning and Medium for drafts. C uses the same planner and allows Small for routine work. Retrieval and reconciliation stay with tools.</Para>
 <Para>Exclude designs below the agreement floor or without the required drafting scores. Choose the lowest total cost including setup, preferring a fixed option on ties. Agreement measures repeatability. Correctness still needs a separate test.</Para>
 <Para>C pays $4,800 to build, $310 extra upkeep per month, $0.001 per request and the extra testing charge. A missed comparison adds a repeat plan and a Small draft. A and B include $200 and $300 in monthly support and $100 and $200 in evaluation per release, respectively. C adds its incremental costs to B. The example allows 2% Medium retries, reserve substitution for 1% of complex drafts and $2 per review. Accepted answers are assumed to be 99% of requests. Transient outages in a single replay do not change this monthly forecast.</Para>
-<Para>The browser includes planning, drafting, retries, review and release costs. For a single task in Python, supply representative requests, their frequency and the extra cost of supporting a pair. Test the proposal on separate examples before approving it.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/routing_plan.py">Inspect recommend_route() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
 </details>
 <div className="trial">
 <div>
@@ -142,16 +161,10 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <div className="asideLink" id="economics">
 <b>Try the price change.</b> Halve Medium’s prices. The fixed option becomes cheaper. Use the recommendation, then see which model writes a routine summary and which pairs need retesting. <a href="/insights/when-is-a-second-model-worth-it#calculator">Open the article’s pricing simulator <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
-<div className="movie" id="video-economics">
-<Video topic="routingEconomics" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=78s">01:18 &nbsp;Costs</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=118s">01:58 &nbsp;Three releases</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=pPp-ubfTNmI&t=139s">02:19 &nbsp;Consistency</a>
-</div>
-</div>
 </section>
 <section className="module" id="runtime">
 <div className="eyebrow">
-02 &nbsp; / &nbsp; Request trace
+Exercise 2 &nbsp; / &nbsp; Request trace
 </div>
 <h2>How does the strategy handle a difficult request?</h2>
 <Para className="deck">The application supplies the task and its difficulty. The router picks the cheapest eligible primary. If none qualify, it checks the approved reserve. If that also fails, the request goes to review.</Para>
@@ -183,33 +196,14 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <pre className="record" id="decisionJson"></pre>
 </details>
 <div className="outlinks">
-<a href="#evaluation">Plan tests for this case <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/routecostcheck/router.py">Router and dispatcher <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/lab/portfolio.py">Scripted replays <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<a href="#evaluation">Plan tests for this case <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
 </div>
 </div>
 <Para className="deck">Ask for the breakdown, then remove one group of accounts. The planner should ask for evidence. Switching models cannot complete an incomplete extract.</Para>
-<div className="movie" id="video-planner">
-<Video topic="routingPlanner" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=82s">01:22 &nbsp;Missing breakdown</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=117s">01:57 &nbsp;Switch or stop</a><a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=QmAGK52ahIE&t=138s">02:18 &nbsp;Shared service</a>
-</div>
-</div>
-<details id="coding" className="architecture">
-<summary><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 5h6v5H3zm12 9h6v5h-6zM9 7h5q4 0 4 4v3"/></svg> Advanced example · A coding request with a tight budget</summary>
-<div className="inner">
-<Para>For this separate four-task example, only coding can use two primary models. A local variable rename is routine. Renaming a field used by other systems requires more care.</Para>
-<div className="pick js" id="codePick">
-<button>Routine</button><button>Complex</button><button>Fallback</button><button>Review</button>
-</div>
-<div id="codeResult" className="output">
-</div>
-<Para>A routine call costs $0.00216 on C instead of $0.00720 on D, saving $0.00504. Here each call uses 1,000 input and 200 expected output tokens. Allowing 25% more output raises D’s budget requirement from $0.00720 to $0.00800. The approved reserve E stays out of the primary competition. These names and prices are independent of the banking example.</Para>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/demo/build.py">See the coding example <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-</div>
-</details>
 </section>
 <section className="module" id="evaluation">
 <div className="eyebrow">
-03 &nbsp; / &nbsp; Release assessment
+Exercise 3 &nbsp; / &nbsp; Release assessment
 </div>
 <h2>How much work will the next release take?</h2>
 <Para className="deck">If a shared instruction changes, I’d check every model that can receive it. Then I’d follow the result through the workflow. A passing component test can still leave the wrong figure in the final answer.</Para>
@@ -233,12 +227,9 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <summary>How to read the estimate</summary><Para>The release exercise adds a Medium reviewer to the article’s planning and drafting example. Every changed pair receives the selected number of cases. Each affected stage gets two workflow checks and each affected routing decision gets three boundary checks. Retired pairs trigger review of the remaining workflow.</Para>
 <Para>The comparison starts with primary assignments. Include the reserve when it can receive the change. This labour estimate is separate from the extra release budget in the pricing example. Adding both could count the same work twice.</Para>
 </details>
-<div className="outlinks">
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/routing_plan.py">Inspect evaluation_plan() <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/docs/EVALUATION.md">Evaluation guide <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-</div>
 </div>
 <h3 id="combinations" className="standalone">How many model combinations do we need to test?</h3>
-<Para className="deck">The video uses four tasks and four models. Compare fixed assignments, a second option for coding alone and unrestricted routing. The counts below exclude the reserve, routing checks and full workflow replays.</Para>
+<Para className="deck">The <a href="/insights/when-is-a-second-model-worth-it#video-evaluation">article’s evaluation video</a> uses four tasks and four models. Compare fixed assignments, a second option for coding alone and unrestricted routing. The counts below exclude the reserve, routing checks and full workflow replays.</Para>
 <div className="panel slim">
 <div className="pick js" id="matrixPick">
 <button>Fixed</button><button>Only coding routes</button><button>Any model</button>
@@ -250,17 +241,6 @@ Small $1.25 / $5 · Medium $5 / $20 · Capable $10 / $40 · Reserve $7.50 / $30
 <summary>Compare the number of tests for one coding prompt</summary>
 <Figure />
 </details>
-<aside className="panel slim" aria-label="RoutePathOpt example">
-<h3>How would you choose the paths?</h3>
-<Para>RouteCostCheck compares three strategies. My second Python package, RoutePathOpt, searches the allowed model combinations for each stage. In its three-stage example, only the analysis model needs to change. Try adding rework to see when that advantage disappears.</Para>
-<a className="route-action" href="/projects/routepathopt">Explore the RoutePathOpt example →</a>
-</aside>
-<div className="movie" id="video-evaluation">
-<Video topic="routing" />
-<div className="chap">
-<a rel="noopener noreferrer" target="_blank" href="https://www.youtube.com/watch?v=fV84oBQuaVo&t=24s">00:24 &nbsp;Four tasks and four models</a>
-</div>
-</div>
 </section>
 <section className="end" id="retire">
 <div className="eyebrow">
@@ -278,126 +258,12 @@ Your assessment
 <button className="primary" id="retireDemo">Test retiring Small <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a href="/insights/when-is-a-second-model-worth-it#rule">Read the pilot decision <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14"/></svg></a>
 </div>
 </section>
-<section className="resources" id="matched-quality">
-<h2>From simulation to an actual assessment</h2>
-<Para>The browser uses example prices so you can see what would change the decision. For your own workflow, start with a blank profile. The offline package uses your inputs and test records. It makes no calls to model providers.</Para>
-<DecisionSteps kind="evidence" />
-<h3>Does the cheaper path hold up?</h3>
-<Para>Keep the current workflow and the best fixed alternative. If you need help choosing a candidate, <a href="/projects/routepathopt#compare">compare stage assignments in RoutePathOpt</a>. Bring one candidate back with its own measured charges. Include development, evaluation, release checks, upkeep and reviewer time once. Adding the two packages’ savings would count the same work twice.</Para>
-<Para>Freeze the three designs before testing. Have reviewers grade final answers to the same unseen questions without seeing the model names. Check scores, acceptance, coverage, critical errors and response times separately for routine work and investigations.</Para>
-<Para><strong>Would you still pilot it?</strong> In the <a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/HANDOFF.md#run-both-packages">two-package walkthrough</a>, all four example answers pass. Lowering the candidate’s routine score from 90 to 89 still puts the proposal on hold. When scores match, the forecast supports a pilot. The example alone cannot establish realised savings.</Para>
-<div className="resourceLinks">
-<a href="https://github.com/chethanp11/routecostcheck#assess-your-own-workflow">Start a blank assessment →</a>
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/PILOT.md#installed-final-answer-gate">Compare final answers →</a>
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/ECONOMICS.md#hurdle-and-sensitivity">Test the financial assumptions →</a>
-</div>
-</section>
-<section className="resources" id="python">
-<h2>Take the assessment into a pilot</h2>
-<Para>To reproduce the article’s 100,000 monthly requests, <a href="https://github.com/chethanp11/routecostcheck#install-routecostcheck">install the Python package</a> and run <code>routecostcheck --scenario default</code>. In Python, select the example explicitly.</Para>
-<pre>from routecostcheck import compare_strategies<br /><br />report = compare_strategies(demo=True)<br />print(report["winner"], report["payback"])</pre>
-<Para>The example returns C and 12. Selective routing meets the stated quality and time limits, and its $400 monthly saving covers the $4,800 setup cost in 12 months.</Para>
-<Para>The <a href="https://github.com/chethanp11/routecostcheck#quick-start">GitHub quick start</a> and the two-package walkthrough use a separate two-stage example with 1,000 monthly requests. Its $9.60 saving is over a year, relative to fixed specialists. Compare each example against its own baseline.</Para>
-<div className="resourceLinks">
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/ASSESSMENT.md">Prepare a workflow →</a>
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/CONFIGURATION.md">Change the assumptions →</a>
-<a href="https://github.com/chethanp11/routecostcheck/blob/main/docs/INTEGRATION.md">Integration guide →</a>
-<a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/tree/main/lab">Card portfolio lab <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/lab/economics.cjs">Cost calculation <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck/blob/main/test_selective.py">Routing tests <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a rel="noopener noreferrer" target="_blank" href="https://github.com/chethanp11/routecostcheck">GitHub repository <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-</div>
-<details>
-<summary>Reproduce the portfolio assessment</summary><Para>Use Python 3.10+ from the repository root. The first run recommends C. The second applies B to a local trial after Medium becomes cheaper. The third compares the same synthetic cases under B and C.</Para><pre>python3 -m examples.portfolio.run<br />python3 -m examples.portfolio.run --scenario medium-half-price --apply<br />python3 -m examples.portfolio.pilot --export pilot.json</pre><Para>The last command compares eight synthetic cases and saves the paired report in pilot.json. These cases demonstrate the method. Use a representative sample before making a decision.</Para>
+<section className="resources">
+<details id="analysis-variation">
+<summary>Optional comparison · What if the choice moves to analysis?</summary>
+<Para>This separate monthly example uses 10,000 requests, 80% routine. Keep planning on Capable and drafting on Small. Only analysis can switch. At four cents per Capable call and one cent per Small call, fixed execution costs $900. Switching routine analysis saves $240 before $80 of upkeep. The remaining $160 excludes setup.</Para>
+<Para>Try 2,000 requests. The permitted models stay the same but execution saves only $48. The second path now costs $32 more after upkeep. These figures belong to this variation alone.</Para>
+<RoutePathExample />
 </details>
+<Para>Revisit the <a href="/insights/when-is-a-second-model-worth-it#calculator">article’s model prices</a> or apply the method with the <a href="/projects/model-routing-toolkit">Model Routing Toolkit</a>.</Para>
 </section>
-
-<div className="prose max-w-full">
-
-<details className="route-notes">
-<summary>Show the commands and three Python examples for the separate coding task</summary>
-
-Run these commands from the repository root.
-
-```bash
-python3 -m unittest test_selective
-python3 -m demo.build
-```
-
-Open the local file printed by the second command. Switch between a prompt rewrite and a model upgrade. Then try the same scenario directly in Python. These examples run in sequence.
-
-### 1. Compare the fixed route and the pair
-
-```python
-from demo.build import CATALOG, FIXED, RESERVE, request
-from router import route_request
-from routing_plan import recommend_route, evaluation_plan
-
-workload = [
-    (request("medium"), 90_000),
-    (request("high"), 10_000),
-]
-proposal = recommend_route(
-    CATALOG, workload, extra_pair_cost=200
-)
-assert proposal["reason"] == "net_savings"
-assert proposal["pair_net_savings"] == 253.60
-```
-
-### 2. Try the approved models
-
-Here C is `mid-engineer` and D is `frontier-max`. I set the approved IDs explicitly.
-
-```python
-approved = {
-    **FIXED,
-    "coding": ["mid-engineer", "frontier-max"],
-}
-options = {
-    "task_routes": approved,
-    "task_fallbacks": {"coding": RESERVE["id"]},
-}
-
-def choose(tier, **limits):
-    inputs = {**request(tier), **limits}
-    return route_request([*CATALOG, RESERVE], inputs, options)
-
-easy = choose("medium")
-hard = choose("high")
-assert easy["selected"]["model_id"] == "mid-engineer"
-assert hard["selected"]["model_id"] == "frontier-max"
-
-backup = choose("high", max_cost=0.00750)
-assert backup["selected"]["model_id"] == "reserve-e"
-
-pending = choose("high", max_cost=0.00550)
-assert pending["next_action"] == "review"
-```
-
-Inspect `pending["excluded"]` for all three reasons. The application owns the review queue.
-
-### 3. Scope the combined release
-
-```python
-plan = evaluation_plan(
-    approved,
-    previous_routes=approved,
-    cases_per_pair=100,
-    changed_tasks=["coding"],
-    changed_models=["mid-engineer"],
-)
-assert plan["component_runs"] == 300
-assert plan["routing_replay_tasks"] == ["coding"]
-assert plan["workflow_review_tasks"] == [
-    "coding", "reasoning"
-]
-
-# Separately, adding E to the original map.
-extra = evaluation_plan(
-    approved, previous_routes=approved,
-    task_fallbacks=options["task_fallbacks"],
-    cases_per_pair=100,
-)
-assert extra["component_runs"] == 100
-```
-
-</details>
-
-</div>

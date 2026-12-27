@@ -13,10 +13,14 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      { source: "/frameworks/routing-assessment-framework", destination: "/frameworks/routecostcheck", permanent: true },
-      { source: "/share/routing-assessment-framework", destination: "/share/routecostcheck", permanent: true },
-      { source: "/projects/selective-routing-algorithm", destination: "/frameworks/routecostcheck", permanent: true },
-      { source: "/share/selective-routing-algorithm", destination: "/share/routecostcheck", permanent: true },
+      { source: "/frameworks/routecostcheck", destination: "/frameworks/routing-decision-engine", permanent: true },
+      { source: "/projects/routepathopt", destination: "/projects/model-routing-toolkit", permanent: true },
+      { source: "/share/routecostcheck", destination: "/share/routing-decision-engine", permanent: true },
+      { source: "/share/routepathopt", destination: "/share/model-routing-toolkit", permanent: true },
+      { source: "/frameworks/routing-assessment-framework", destination: "/frameworks/routing-decision-engine", permanent: true },
+      { source: "/share/routing-assessment-framework", destination: "/share/routing-decision-engine", permanent: true },
+      { source: "/projects/selective-routing-algorithm", destination: "/frameworks/routing-decision-engine", permanent: true },
+      { source: "/share/selective-routing-algorithm", destination: "/share/routing-decision-engine", permanent: true },
       { source: "/insights/workflow-automation-readiness", destination: "/insights/workflow-reimagination-using-ai", permanent: true },
       { source: "/share/workflow-automation-readiness", destination: "/share/workflow-reimagination-using-ai", permanent: true },
       { source: "/insights/aml-analytics-needs-explainability", destination: "/insights/explaining-an-alert", permanent: true },

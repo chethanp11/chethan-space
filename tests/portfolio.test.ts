@@ -64,7 +64,7 @@ test('every article, project and implementation guide has a cover and an inline 
 
 test('illustrative figures reconcile to the worked examples', () => {
   assert.equal(visuals['when-is-a-fix-verified'].values?.reduce((a, b) => a + b), 120);
-  assert.deepEqual(visuals['routecostcheck'].values, [100, 200, 400]);
+  assert.deepEqual(visuals['routing-decision-engine'].values, [100, 200, 400]);
   assert.deepEqual(visuals['testing-an-agent-with-missing-data'].values, [31, 23]);
 });
 
@@ -130,7 +130,7 @@ test('published writing and chart labels use dollars for monetary examples', () 
   for (const item of content) {
     assert.doesNotMatch(JSON.stringify([item, visuals[item.slug]]), /₹|\b(?:INR|rupees?)\b|\bRs\.?\s*\d/i, item.slug);
   }
-  assert.ok(getItem('frameworks', 'routecostcheck')?.body.includes('$0.00504'));
+  assert.ok(getItem('frameworks', 'routing-decision-engine')?.body.includes('$0.0101'));
 });
 
 import { compareRoutes } from '../lib/routing-example.ts';
@@ -147,9 +147,9 @@ test('the coding simulator reproduces the public example and keeps ties fixed', 
   assert.equal(compareRoutes(39683, 100, 200).mode, 'selective');
 });
 
-test('routing starts with a diagram and keeps the code optional', () => {
-  const body = getItem('frameworks', 'routecostcheck')!.body;
-  const steps = ['heroView', 'design', 'runtime', 'decisionJson', 'evaluation', 'python'];
+test('the method retains all three connected exercises', () => {
+  const body = getItem('frameworks', 'routing-decision-engine')!.body;
+  const steps = ['heroView', 'design', 'runtime', 'decisionJson', 'evaluation', 'assessmentResult'];
   let previous = -1;
   for (const step of steps) {
     const offset = body.indexOf('id="' + step + '"');
@@ -157,8 +157,8 @@ test('routing starts with a diagram and keeps the code optional', () => {
     previous = offset;
   }
   for (const id of ['compare', 'trial', 'runView', 'evalView']) assert.ok(body.includes('id="' + id + '"'));
-  assert.ok(visuals['routecostcheck'].coverSrc);
-  assert.match(body, /<details[^>]*>\s*<summary>Show the commands[^]*?```python[^]*?<\/details>/);
+  assert.ok(visuals['routing-decision-engine'].coverSrc);
+  assert.doesNotMatch(body, /Python|GitHub|Routing Optimizer|Routing Decider/i);
 });
 
 import { videos } from '../lib/videos.ts';
@@ -222,8 +222,8 @@ test('each perspective has its own decision and a real tool or framework', () =>
     assert.ok(targets.includes(decision.companion));
     const resources = [decision.related,decision.companion];
     assert.notEqual(decision.related, decision.companion);
-    const framework = '/frameworks/routecostcheck';
-    if (resources.includes(framework)) assert.ok(resources.every(path => !path.startsWith('/projects/')));
+    const framework = '/frameworks/routing-decision-engine';
+    if (resources.includes(framework) && item.slug !== 'when-is-a-second-model-worth-it') assert.ok(resources.every(path => !path.startsWith('/projects/')));
     else assert.equal(resources.filter(path => path.startsWith('/projects/')).length, 1);
     assert.ok(decision.application.trim());
     const video = videos[decision.video];
@@ -235,7 +235,7 @@ test('each perspective has its own decision and a real tool or framework', () =>
   }
   // The routing optimiser is introduced in the article body, beside the test counts.
   const links = new Set(Object.values(decisions).map(d => d.related));
-  const walkthrough = '/projects/routepathopt';
+  const walkthrough = '/projects/model-routing-toolkit';
   const article = getItem('insights','when-is-a-second-model-worth-it')!;
   assert.ok(article.body.includes('href="' + walkthrough + '"'));
   links.add(walkthrough);
@@ -299,44 +299,14 @@ test('AI Transformation retains the four case study URLs in the numbered series'
 
 test('routing pages keep the simulator and three video chapters connected', () => {
   const article = getItem('insights', 'when-is-a-second-model-worth-it')!;
-  const tool = getItem('frameworks', 'routecostcheck')!;
+  const tool = getItem('frameworks', 'routing-decision-engine')!;
   assert.equal(article.body.split('<PortfolioLab />').length, 2);
   for (const id of ['calculator', 'simulator']) assert.ok(article.body.includes('id="' + id + '"'));
   assert.ok(tool.body.includes('/insights/' + article.slug + '#calculator'));
   assert.ok(article.body.includes('/frameworks/' + tool.slug + '#design'));
-  for (const page of [tool, article]) {
-    for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
-      assert.equal(page.body.split('<Video topic="' + topic + '" />').length, 2);
-  }
-});
-
-test('the architecture comparison leads to the workbench and the request example leads to runnable code', () => {
-  const article = getItem('insights', 'when-is-a-second-model-worth-it')!.body;
-  const guide = getItem('frameworks', 'routecostcheck')!.body;
-  const toolCard = article.match(/<aside id="selective-routing"[^]*?<\/aside>/)?.[0];
-  const codeCard = guide.match(/<aside className="github-invite"[^]*?<\/aside>/)?.[0];
-  assert.ok(toolCard && codeCard);
-  assert.ok(article.indexOf('id="architectureView"') < article.indexOf(toolCard));
-  assert.ok(article.indexOf(toolCard) < article.indexOf('id="workflows"'));
-  assert.ok(toolCard.includes('href="/frameworks/routecostcheck"'));
-  assert.ok(article.includes('href="#selective-routing"'));
-  assert.ok(article.includes('/frameworks/routecostcheck#combinations'));
-  assert.ok(guide.includes('id="combinations"'));
-  assert.ok(guide.indexOf('id="heroView"') < guide.indexOf(codeCard));
-  assert.ok(guide.indexOf(codeCard) < guide.indexOf('id="design"'));
-  const repo = 'https://github.com/chethanp11/routecostcheck';
-  for (const path of ['', '/blob/main/docs/PILOT.md']) {
-    assert.ok(codeCard.includes('href="' + repo + path + '"'));
-  }
-  assert.ok(codeCard.includes('routecostcheck --scenario medium-half-price'));
-  assert.ok(guide.includes('from routecostcheck import compare_strategies'));
-  assert.ok(guide.includes('python3 -m examples.portfolio.pilot'));
-  for (const body of [article,guide,getItem('projects','routepathopt')!.body]) {
-    assert.match(body,/RouteCostCheck/);
-    assert.match(body,/RoutePathOpt/);
-    assert.match(body,/Python package/);
-  }
-  assert.ok(guide.includes(repo + '/blob/main/docs/INTEGRATION.md'));
-  assert.ok(article.includes(repo + '/blob/main/docs/PILOT.md'));
-  assert.ok(guide.includes('id="assessmentResult"'));
+  assert.doesNotMatch(tool.body, /<Video /);
+  for (const topic of ['routingEconomics', 'routingPlanner', 'routing'])
+    assert.equal(article.body.split('<Video topic="' + topic + '" />').length, 2);
+  assert.ok(article.body.includes('/frameworks/routing-decision-engine#combinations'));
+  assert.ok(tool.body.includes('id="combinations"'));
 });

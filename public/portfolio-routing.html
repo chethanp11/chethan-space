@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RouteCostCheck | Portfolio lab</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing Decision Engine | Portfolio lab</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#102e50;font:16px/1.45 system-ui;background:#f1f6fc}main{padding:clamp(14px,3vw,32px);max-width:980px;margin:auto}
 header,nav,.line,.metrics,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{color:#145ab1;font-size:.76rem;letter-spacing:.1em;font-weight:750}
@@ -12,7 +12,7 @@ label{font-size:13px;font-weight:600;display:block}input{display:block;width:100
 .row{padding:12px 0;border-bottom:1px solid #e2eaf5;gap:6px}.row span:first-child{flex:1;min-width:135px}.row small{display:block}.step{padding:12px 14px;border-left:4px solid #2470cc;background:#f1f7ff;margin:10px 0}.step b{margin-right:10px}svg{width:100%;display:block}p{margin:12px 0}.line>select{flex:1;max-width:320px}.line>strong{font-size:17px}.line{margin:12px 0}
 @media(max-width:480px){.panel{padding:14px}.metrics b{font-size:22px}.grid{grid-template-columns:1fr 1fr}nav button{font-size:12px;padding:8px 6px}.row span{font-size:14px}nav{gap:4px}.line>select{max-width:100%;flex:auto}}
 </style>
-<main><header>ROUTECOSTCHECK <span>SIMULATION · USD</span></header>
+<main><header>ROUTING DECISION ENGINE <span>SIMULATION · USD</span></header>
 <div class="panel"><div class="line"><div><small>TRIAL POLICY</small><strong id="active" aria-live="polite"></strong></div>
 <button style="background:#12675a;color:white" id="apply">Use recommendation</button></div>
 <p id="status" class="note"></p></div><nav><button>Compare costs</button><button>Trace a request</button><button>Plan tests</button></nav>
@@ -27,7 +27,7 @@ label{font-size:13px;font-weight:600;display:block}input{display:block;width:100
 </section>
 <section hidden><h2>Where does the plan change?</h2><select id="req" aria-label="Select request"></select><div id="trace"></div></section>
 <section hidden><h2>What needs another test?</h2><select id="change" aria-label="Select change"></select><div id="impact"></div><p class="note">Separate release exercise with an optional QA agent. Each affected pair gets 100 examples. Allow two workflow checks per impacted stage and three boundary checks per routed task. Labour assumes 30 seconds per check at $60 an hour. Replace these planning assumptions before budgeting.</p></section>
-<p class="note">Example · No live model calls · Settings stay in this page.</p><a href="/frameworks/routecostcheck" target="_top">Open RouteCostCheck</a></main>
+<p class="note">Example · No live model calls · Settings stay in this page.</p><a href="/frameworks/routing-decision-engine" target="_top">Open Routing Decision Engine</a></main>
 <script>
 /* USD, synthetic expectations, no network. This file powers both the CLI and calculator. */
 const base = {

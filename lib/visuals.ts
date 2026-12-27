@@ -181,19 +181,17 @@ export const visuals: Record<string, Visual> = {
     rows: [["Alert", "Capture the signal and its timestamp."], ["Review", "Separate known facts from open questions."], ["Update", "Add the later response with its own timestamp."]],
     takeaway: "New evidence can change the interpretation without changing what was available earlier."
   },
-  routepathopt: {
-    ink: 'teal', symbol: 'routing', layout: 'bars', currency: 'USD',
-    heading: 'Three monthly bills at 10,000 requests',
-    rows: [['One model', 'Capable at all three stages.'], ['Fixed specialists', 'Small drafts every answer.'], ['Selective', 'Small also analyses routine cases. Includes $80 of upkeep.']],
-    values: [1200, 900, 740],
-    takeaway: 'The switch saves $160 against the best fixed assignment. Comparing only with the most expensive option would overstate its value.'
+  'model-routing-toolkit': {
+    ink: 'teal', symbol: 'routing', layout: 'flow', heading: 'What travels with the plan?',
+    rows: [['Record', 'Same questions, permissions and tools.'], ['Compare', 'Save the draft assignment, final answers and execution cost for each group.'], ['Decide', 'Price that revision against the simplest acceptable alternative.']],
+    takeaway: 'If the evidence changes, repeat the comparison. If only the build estimate changes, recalculate the investment.'
   },
   'agent-memory-manager': {
     ink: 'blue', symbol: 'memory', layout: 'fork', heading: 'Should this observation survive the task?',
     rows: [['Session only', 'The card is due at 9 am. Clear the temporary estimate at close.'], ['Approved for reuse', 'Copy an approved preference for card updates.']],
     takeaway: 'Keep the original source and version so an earlier answer remains explainable.'
   },
-  'routecostcheck': {
+  'routing-decision-engine': {
     coverSrc: '/images/economics-01/selector.jpg',
     ink: 'teal', symbol: 'routing', layout: 'bars', heading: 'If I change only the coding prompt',
     rows: [['Fixed', 'Retest D'], ['Selective', 'Retest C and D'], ['Unrestricted', 'Retest A, B, C and D']],

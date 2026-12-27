@@ -8,7 +8,7 @@ import type { VideoKey } from '@/lib/videos';
 import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
-import { Icon } from './icons';
+import { JourneyNav, PlannedVideo } from './routing/journey';
 import { Figure } from './figure';
 import { Fragment, type ComponentProps } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -29,7 +29,7 @@ type ContentDetailProps = {
 };
 
 export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetailProps) {
-  const routing = item.slug === 'routecostcheck' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
+  const routing = item.slug === 'routing-decision-engine' ? 'tool' : item.slug === 'when-is-a-second-model-worth-it' ? 'article' : null;
   const visual = visuals[item.slug];
   const part = item.seriesPart;
   const topic = item.kind === 'insights' ? writingTopics.find(entry => entry.name === item.category) : undefined;
@@ -47,7 +47,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
               <p className="preview-note"><strong>You’re reading a preview.</strong> {item.status}.</p>
             )}
             <div className="byline">
-              {!routing && <span>Example</span>}
+              {!routing && (item.slug === 'model-routing-toolkit' ? <a className="more" href="#routing-optimizer">Start the guide ↓</a> : <span>Example</span>)}
               {routing === 'article' && <a className="more" href="#simulator">Try the routing simulator ↓</a>}
               {routing === 'tool' && <a className="more" href="#design">Compare strategies ↓</a>}
               {topic && !routing && <a className="more" href="#resources">Related resources &amp; video ↓</a>}
@@ -57,15 +57,16 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
           </PageBanner>
           {visual && <Cover visual={visual} repository={item.repository} />}
         </div>
+        <JourneyNav slug={item.slug} />
       </div>
       <article className={routing ? "wrap detail-body routing-body" : "wrap detail-body"}>
-        <div className={routing ? 'routing-' + routing : 'prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue'}>
+        <div className={routing ? 'routing-' + routing : (item.slug === 'model-routing-toolkit' ? 'route-guide ' : '') + 'prose prose-ink max-w-prose prose-headings:tracking-tight prose-a:text-brand-blue'}>
           {routing && <RoutingInteractions kind={routing} />}
           <MDXRemote
             source={item.body}
             components={{
               ...mdxComponents,
-              ...(routing === 'tool' && { GitHubMark: () => <Icon name="github" /> }),
+              PlannedVideo,
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),
               ...(topic && { Video: ({ topic }: { topic: VideoKey }) => <div id={topic === 'routingEconomics' || topic === 'routingPlanner' ? `article-video-${topic}` : 'article-video'}><Video topic={topic} /></div> }),
               Figure: () => visual ? <Figure visual={visual} /> : null,

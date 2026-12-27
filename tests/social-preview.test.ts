@@ -54,7 +54,7 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
   assert.equal(twitter?.title, item.title);
   assert.equal(card.alt, item.title + ' Two tracks lead to different costs.');
   assert.equal(card.type, 'image/jpeg');
-  assert.equal(card.url, '/share/' + item.slug + '?v=11');
+  assert.equal(card.url, '/share/' + item.slug + '?v=12');
   assert.deepEqual(twitter?.images, [card.url]);
   const directory = 'public/images/economics-01/';
   assert.equal(readFileSync(directory + 'share.jpg').readUInt16BE(0), 0xffd8);
@@ -76,12 +76,12 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
   assert.equal(new Set(posters).size, 3);
 });
 
-test('the assessment lives in Frameworks and links to the assessment repository', () => {
-  const slug = 'routecostcheck';
+test('the decision framework is independent of the packages', () => {
+  const slug = 'routing-decision-engine';
   const entry = getCollection('frameworks').find(item => item.slug === slug);
   assert.ok(entry);
-  assert.equal(entry.title, 'RouteCostCheck – Routing Benefit Assessment');
-  assert.equal(entry.repository, slug);
+  assert.equal(entry.title, 'Routing Decision Engine');
+  assert.equal(entry.repository, undefined);
   assert.ok(!getCollection('projects').some(item => item.slug === slug || item.slug === 'selective-routing-algorithm'));
   const { alternates, openGraph, twitter } = createContentMetadata(entry, '/frameworks/' + slug);
   assert.equal(alternates?.canonical, '/frameworks/' + slug);
