@@ -1,9 +1,7 @@
 """Run with Python Playwright against a running production build or a deployed URL."""
-import io
 import os
 import re
 import sys
-import zipfile
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright, expect
 
@@ -39,7 +37,7 @@ def check_page(index, path):
     expect(page.locator(".inline-film")).to_have_count(0 if index else 3)
     cards = page.locator(".route-film")
     expect(cards).to_have_count(0 if not index else 2)
-    expect(cards.locator("a,button,iframe,img,video")).to_have_count(0)
+    expect(cards.locator("a,button,iframe,video")).to_have_count(0)
     if index:
         assert "VideoObject" not in page.content()
         for label in cards.all_inner_texts():
@@ -62,10 +60,10 @@ def check_page(index, path):
         assert not re.search(r"Routing Optimizer|Routing Decider|RouteCostCheck|RoutePathOpt",page.content())
     if index == 2:
         expect(page.locator("#browser-experience")).to_be_visible()
-        expect(page.locator(".route-guide")).to_contain_text("Planned browser workflow")
+        expect(page.locator(".route-guide")).to_contain_text("Both open-source Python packages")
         for slug in ("routing-optimizer", "routing-decider"):
             expect(page.locator('a[href="https://github.com/chethanp11/'+slug+'"]')).to_have_count(1)
-        for image in page.locator(".route-guide img").all():
+        for image in page.locator(".route-guide img:visible").all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property("complete", True)
             assert image.evaluate("i=>i.naturalWidth") > 0
@@ -129,56 +127,34 @@ def article_tests():
 def toolkit_tests():
     visit(guide)
     expect(page.locator(".feature-banner .banner")).to_contain_text("Two Python packages to help you find the most cost-efficient model combination for your AI application and determine whether it is worth implementing.")
-    expect(page.locator(".tk-panel")).to_have_count(3)
-    expect(page.locator(".route-film")).to_have_count(2)
-    expect(page.locator(".route-film iframe,.route-film button,.route-film a")).to_have_count(0)
-    for section in page.locator(".tk-detail").all():
-        section.locator("summary").click()
-        expect(section.locator("pre").first).to_be_visible()
-        assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
-        section.locator("summary").click()
-    workflow=page.locator("#workflow")
-    comparison=page.locator("#comparison")
-    money=page.locator("#investment")
-    totals=money.locator(".tk-stats")
-    table=page.locator("#tk-scenarios")
-    expect(totals).to_contain_text("Month 12")
-    expect(totals).to_contain_text("$4,800")
-    workflow.locator("li button").first.press("Enter")
-    expect(workflow.locator(".tk-inspect")).to_contain_text("existing workflow")
-    workflow.locator("li button").last.click()
-    page.locator("#enable-small").uncheck()
-    expect(comparison.get_by_text("Optimised plan",exact=True)).to_be_disabled()
-    expect(money).to_contain_text("Keep the existing assignment")
-    expect(totals).to_have_count(0)
-    page.locator("#enable-small").check()
-    comparison.get_by_text("Quality regression",exact=True).click()
-    expect(comparison).to_contain_text("98.75%")
-    expect(money).to_contain_text("Hold for quality")
-    expect(table).to_have_count(0)
-    comparison.get_by_text("Existing application",exact=True).click()
-    expect(money).to_contain_text("Keep the existing assignment")
-    comparison.get_by_text("Optimised plan",exact=True).click()
-    money.get_by_text("Pin current scenario",exact=True).click()
-    money.get_by_text("Higher engineering cost",exact=True).click()
-    expect(table).to_contain_text("Month 30")
-    expect(table).to_contain_text("−$2,400")
-    expect(table).to_contain_text("$4,800")
-    money.get_by_text("Restore pinned",exact=True).click()
-    expect(totals).to_contain_text("$4,800")
-    money.get_by_text("Missing cost",exact=True).click()
-    expect(money).to_contain_text("Gather more evidence")
-    expect(totals).to_have_count(0)
-    page.locator("#tk-rate").fill("0")
-    expect(totals).to_contain_text("Immediate")
-    money.get_by_text("Volume doubles",exact=True).click()
-    expect(totals).to_contain_text("$29,040")
-    money.get_by_text("Model prices fall",exact=True).click()
-    expect(totals).to_contain_text("No payback")
-    money.get_by_text("Quality failure",exact=True).click()
-    expect(money).to_contain_text("Hold for quality")
-    money.get_by_text("Reset all",exact=True).click()
-    expect(totals).to_contain_text("$4,800")
+    expect(page.locator(".route-film img")).to_have_count(2)
+    expect(page.locator(".route-guide input, .tk-panel")).to_have_count(0)
+    for name in ["optimizer","decider"]:
+        expect(page.locator('[data-slot="'+name+'"]')).to_contain_text("Starter kit")
+        expect(page.locator(".studio-code")).to_contain_text("routing-"+name+" studio")
+    if local:
+        page.context.grant_permissions(["clipboard-write", "clipboard-read"])
+        page.locator(".studio-code button").first.click()
+        assert (page.evaluate("navigator.clipboard.readText()")).startswith("python -m pip install git+")
+    stages=page.get_by_role("group",name="Inspect a workflow stage")
+    stages.get_by_text("Lookup").click()
+    expect(page.locator(".studio-map").first).to_contain_text("retrieves the portfolio")
+    stages.get_by_text("Review").press("Enter")
+    expect(page.locator(".studio-map").first).to_contain_text("same rule")
+    for i, expected in enumerate(["Mini","Mini","Nano"]):
+        page.locator(".studio-modes button").nth(i).click()
+        expect(page.locator(".studio-pair b").first).to_have_text("GPT-5.4 "+expected)
+        expect(page.locator(".studio-pair b").last).to_have_text("GPT-5.4 Mini")
+    photos=page.locator(".studio-shot")
+    expect(photos).to_have_count(7)
+    for shot in photos.all():
+        shot.locator(":scope > button").click()
+        dialog=shot.locator("dialog")
+        expect(dialog).to_be_visible()
+        dialog.get_by_text("Actual size").click()
+        expect(dialog.get_by_text("Fit to screen")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(dialog).not_to_be_visible()
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
 
 
@@ -267,7 +243,7 @@ with sync_playwright() as pw:
         i.onerror=fail;i.src=p})""",urlparse(url).path)
         assert size==[1200,630],(path,size)
     data=page.request.get(base+"/images/routing/cards-v1.zip")
-    assert data.ok and zipfile.ZipFile(io.BytesIO(data.body())).testzip() is None
+    assert data.status == 404
     assert not errors,errors
-    print("Redirects, share cards and archive OK")
+    print("Redirects, share cards and retired archive OK")
     browser.close()

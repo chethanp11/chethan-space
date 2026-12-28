@@ -182,8 +182,8 @@ export const visuals: Record<string, Visual> = {
   },
   'model-routing-toolkit': {
     ink: 'teal', symbol: 'routing', layout: 'flow', heading: 'What travels with the plan?',
-    rows: [['Record', 'Same questions, permissions and tools.'], ['Compare', 'Save the draft assignment, final answers and execution cost for each group.'], ['Decide', 'Price that revision against the simplest acceptable alternative.']],
-    takeaway: 'If the evidence changes, repeat the comparison. If only the build estimate changes, recalculate the investment.'
+    rows: [['Assignments', 'The tested model for each class and stage.'], ['Quality', 'Final grades on the same validation questions.'], ['Execution cost', 'Measured usage and cost per accepted answer.']],
+    takeaway: 'Keep the plan fixed while you assess the cost of implementing it.'
   },
   'agent-memory-manager': {
     ink: 'blue', symbol: 'memory', layout: 'fork', heading: 'Should this observation survive the task?',

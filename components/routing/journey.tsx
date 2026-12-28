@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Video } from '../video';
 import { videos, type VideoKey } from '@/lib/videos';
 import { LegacySection } from './legacy-section';
@@ -24,8 +25,8 @@ export function JourneyNav({ slug }: { slug: string }) {
 const slots = {
   optimization: ['Concept · 3 min', 'How Do You Find the Best Model Combination?', 'Follow the existing workflow, rule out unsuitable assignments and see why the cheapest answer can fail the quality check.'],
   decision: ['Concept · 3 min', 'When Is a Cheaper Routing Plan Worth Implementing?', 'Watch the investment recover over time, then see how an earlier retirement date can reverse the decision.'],
-  optimizer: ['Screen walkthrough · 3 min', 'Getting Started with Routing Optimizer', 'Can I reduce model expenditure without compromising application quality? Connect an application, monitor a benchmark, compare results and export a qualified plan.'],
-  decider: ['Screen walkthrough · 3 min', 'Getting Started with Routing Decider', 'If model routing saves $1,200 a month, should I implement it? Import a plan, complete missing costs, read the dashboard and see how a higher engineering rate reverses the decision.'],
+  optimizer: ['Starter kit · Screen walkthrough', 'Getting started with Routing Optimizer', 'Launch Studio, connect a test application and follow a benchmark through to a qualified plan.'],
+  decider: ['Starter kit · Screen walkthrough', 'Getting started with Routing Decider', 'Import a plan, resolve missing costs, compare two scenarios and export a decision report.'],
 } as const;
 
 type Slot = keyof typeof slots;
@@ -36,6 +37,14 @@ export function PlannedVideo({ slot }: { slot: Slot }) {
   const recording = published[slot];
   if (recording) return <Video topic={recording} />;
   const [kind, title, text] = slots[slot];
+  if (slot === 'optimizer' || slot === 'decider') {
+    const optimizer = slot === 'optimizer';
+    return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
+      <Image unoptimized src={'/images/routing/studio/' + (optimizer ? 'launch' : 'receive') + '.webp'}
+        width={1728} height={optimizer ? 647 : 339} alt={optimizer ? 'Routing Optimizer Studio with a recording ready to import.' : 'Routing Decider Studio asking for a review before saving.'} />
+      <div><small>Video coming soon · {kind}</small><strong>{title}</strong>{text}</div>
+    </aside>;
+  }
   return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
     <svg viewBox="0 0 72 56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
       {kind.startsWith('Concept') ? slot === 'optimization'

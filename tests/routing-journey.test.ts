@@ -32,12 +32,9 @@ test('the method and the operating instructions use separate vocabularies', () =
     assert.doesNotMatch(body,/RouteCostCheck|RoutePathOpt|Routing Benefit Assessment|Selective Routing Algorithm|Routing Path Optimizer/);
 
   }
-  assert.match(guide,/Available today[^]*Planned browser workflow[^]*Monitor[^]*Recompute/);
-  for (const number of ['$1,010','$4,800','$8,542','$8,142']) assert.ok(guide.includes(number),number);
+  assert.match(guide,/StudioCommands[^]*WorkflowMap[^]*RoutingModes[^]*Recompute/);
   assert.ok(guide.includes('/frameworks/routing-decision-engine#matched-quality'));
-  assert.ok(guide.includes('routing-optimizer assess --config workflow.json'));
-  assert.ok(guide.includes('routing-decider --profile missing.json --decision'));
-  assert.ok(guide.includes('routing-decider --profile higher.json'));
+  assert.doesNotMatch(guide,/Planned browser workflow|--profile|--config|\.zip|\$[0-9]|InvestmentExample|ComparisonLab|WorkflowLab/);
 });
 
 test('the two stories have six questions and one closing action in order', () => {

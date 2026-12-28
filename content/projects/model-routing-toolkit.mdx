@@ -1,244 +1,176 @@
 ---
 title: Model Routing Toolkit
-summary: "Can we use a smaller model for the summary and still get the breakdown right? Compare the answers in Routing Optimizer, then test the investment in Routing Decider."
+summary: "Use Routing Optimizer to test model assignments on your existing AI application. Then use Routing Decider to check whether the savings cover the cost of the change."
 opening: "Two Python packages to help you find the most cost-efficient model combination for your AI application and determine whether it is worth implementing."
-date: '2026-12-27'
-readingTime: "Hands-on guide"
-tags: [Model routing, AI economics, Python]
+date: '2026-12-28'
+readingTime: "8 min read"
+tags: [Model routing, AI economics, Python, MIT licence]
 category: Engineering Tools
 status: Public
 featured: true
 ---
 
-<ToolkitExample>
+Your AI application has passed user acceptance testing. You know what a good answer looks like and how quickly it needs to arrive.
 
-Your AI application has completed user acceptance testing. The architecture is in place, and the application delivers the expected results.
+**Where could you use a less expensive model without losing that quality?**
 
-**Can you reduce its operating cost without compromising quality?**
+Consider a conversational analytics application. A customer asks for a spending summary, then asks which products drove the change. A smaller model might handle the summary well and miss an important detail in the breakdown. An average score across both questions could hide that failure.
 
-The Model Routing Toolkit implements the [Routing Decision Engine](/frameworks/routing-decision-engine) through two open-source Python packages. Use them together or independently.
+The Model Routing Toolkit puts the [Routing Decision Engine](/frameworks/routing-decision-engine) into practice. It separates two decisions that are easy to confuse.
 
-<nav className="route-steps not-prose" aria-label="Python packages">
-<a href="#routing-optimizer"><small>01 · Configure, benchmark and compare</small>Routing Optimizer ↓<span>Find the best qualifying model combination. Take away a recommended routing plan.</span></a>
-<a href="#routing-decider"><small>02 · Assess, simulate and decide</small>Routing Decider ↓<span>Evaluate the investment. Decide whether to retain the current setup, gather evidence or pilot.</span></a>
+<nav className="route-steps not-prose" aria-label="Choose a Studio">
+<a href="#routing-optimizer"><small>01 · Routing Optimizer</small>Which model should run where?<span>Compare acceptable answers and their execution costs.</span></a>
+<a href="#routing-decider"><small>02 · Routing Decider</small>Is the change worth making?<span>Weigh the saving against implementation and upkeep.</span></a>
 </nav>
 
-<div className="tk-status not-prose" id="browser-experience">
-<strong>Available today</strong>
-<p>Routing Optimizer opens a local browser Studio. Routing Decider runs in Python or the terminal with a separate financial profile.</p>
-<strong>Planned browser workflow</strong>
-<p>The guide below shows the intended experience, including live monitoring, direct plan transfer and a local decision dashboard. Try all three connected examples on this page now. They use illustrative data and make no calls to your application.</p>
-</div>
+Your application keeps control of its agents, orchestration, prompts, tools and business logic. The toolkit evaluates permitted model choices. It never changes production.
 
-### How it works
+<nav className="studio-nav not-prose" aria-label="Toolkit sections">
+<a href="#github">Install</a>
+<a href="#routing-optimizer">Optimizer</a>
+<a href="#routing-decider">Decider</a>
+<a href="#reassess">Reassess</a>
+</nav>
 
-<div className="tk-flow not-prose">
-<b>Existing AI application</b>
-<div><strong>Routing Optimizer</strong>Connect or import records → Compare eligible assignments → Check quality, latency and cost</div>
-<b>Qualified plan and evidence</b>
-<div><strong>Routing Decider</strong>Add investment inputs → Calculate payback → Compare scenarios</div>
-<div className="tk-outcomes"><span>Retain</span><span>Gather evidence</span><span>Pilot</span></div>
-</div>
+<h2 id="github">Open the Studios</h2>
 
-**Your application architecture remains unchanged.** The toolkit evaluates permitted model choices. Your agents, orchestration, prompts, tools, business logic and access controls remain as tested.
+<div id="browser-experience">Both open-source Python packages include a local browser Studio. Install them together for direct transfer, or use separate environments and exchange a saved assessment.</div>
 
-<h3 id="github">1. Install and launch</h3>
+Start with Python 3.10 or later, Git and a fresh virtual environment. Run the installation command once. Then launch the Studio you need from your terminal.
 
-Use Python 3.10 or later, Git and a fresh virtual environment. Install either package in an approved local environment.
+<StudioCommands />
 
-<details className="tk-detail">
-<summary>Install the current packages and open Studio</summary>
+The terminal prints a private local link. If the browser does not open automatically, paste the link into Chrome on the same computer. Keep the terminal running while you work.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead.
-
-**Routing Optimizer**
-
-```bash
-python -m pip install "routing-optimizer[studio] @ git+https://github.com/chethanp11/routing-optimizer.git@62b0aa5d9f0c6dcf0ab6733ce26a6293fdd7fef6"
-python -m playwright install chromium
-routing-optimizer studio
-```
-
-**Routing Decider**
-
-```bash
-python -m pip install git+https://github.com/chethanp11/routing-decider.git@3ea42f956eefcf2cf5bf1a08b12da75658bfbab7
-routing-decider --help
-```
-
-These commands install the revisions used in the worked example. The planned browser launcher for Routing Decider is `routing-decider studio`.
-
-</details>
-
-<details className="tk-detail">
-<summary>Run the card portfolio example with the current packages</summary>
-
-[Download the example inputs (ZIP)](/images/routing/cards-v1.zip), extract the files and open a terminal in that folder. These local recordings use SQL and text classifiers on invented data, with illustrative prices and labour rates. No provider was billed.
-
-In Studio, select **Import scenario**, open `workflow.json` and choose **Compare paths**. Try `regression.json` to see a quality failure. Restore the original file before saving the proposal. To run from the terminal, close Studio and use the following command.
-
-```bash
-routing-optimizer assess --config workflow.json --output plan.json
-```
-
-The example includes a matching financial profile. Routing Decider currently requires this separate profile. Start with a missing engineering rate, supply the complete costs, then compare a higher estimate.
-
-```bash
-routing-decider --profile missing.json --decision
-routing-decider --profile investment.json --options options.json --decision
-routing-decider --profile higher.json --options revised.json --decision
-```
-
-</details>
-
-#### Your assessment workspace
-
-In the planned local workspace, start a **new assessment**, connect an authorised test environment, import recorded runs or **resume** a saved version. Your evidence and reports stay local. Keep credentials and application data off this website.
+The screens below come from the installed Studios using recorded runs of a conversational analytics application with sample portfolio data. Select **Enlarge** below a screenshot to inspect it.
 
 <div className="route-step">01 · Find a qualifying plan</div>
-
 <h2 id="routing-optimizer">Routing Optimizer</h2>
 
-**Which model should I use at each stage of my application?**
+Start with the application as it runs today. Ask which model assignments can reduce **cost per accepted answer** while meeting the same quality and response-time requirements.
 
-Routing Optimizer compares eligible assignments against your application and identifies the lowest-cost qualifying plan among those tested.
-
-[View on GitHub ↗](https://github.com/chethanp11/routing-optimizer) · [Configuration](https://github.com/chethanp11/routing-optimizer/blob/main/docs/CONFIGURATION.md) · [Performance measurement](https://github.com/chethanp11/routing-optimizer/blob/main/docs/PROFILING.md)
+[Routing Optimizer on GitHub](https://github.com/chethanp11/routing-optimizer) · [Studio guide](https://github.com/chethanp11/routing-optimizer/blob/main/docs/WORKSPACE.md)
 
 <PlannedVideo slot="optimizer" />
 
-### 2. Connect your application
+### 1. Connect your application or import a recording
 
-Connect an authorised test environment or import recorded execution traces. An API key alone may provide access only to the final answer. To compare models, the application owner must expose the eligible stages and permit testing alternatives.
+Choose the starting point that matches your access.
 
-Consider the conversational analytics application from our [main article](/insights/when-is-a-second-model-worth-it). Can a smaller model handle routine portfolio summaries while a more capable model provides the segment breakdown behind the increase in credit losses?
+- **Recorded runs.** Select **Import recorded runs** if you have a compatible recording with the workflow, approved model choices and measured outcomes. You can review completed work without calling a model again.
+- **Authorised test environment.** Launch Studio with the application's test adapter using the `--source` option. Select **Test connection** to inspect what the application exposes and which changes it permits.
 
-<WorkflowLab />
+An API key alone cannot tell Optimizer which stages can change. If you only have a summary of final answers, you can inspect the available evidence. Testing new assignments requires the application owner's support.
 
-#### Configure your assessment
+[Connect an existing application](https://github.com/chethanp11/routing-optimizer/blob/main/docs/WORKSPACE.md#connect-an-existing-application) · [Prepare a recording](https://github.com/chethanp11/routing-optimizer/blob/main/docs/WORKSPACE.md#evidence-contract)
 
-| Configuration | What to select |
-| --- | --- |
-| Application and environment | Conversational analytics in UAT |
-| Request groups | Summary and detailed analysis |
-| Eligible models | Permitted deployments at each stage |
-| Quality requirements | Acceptance criteria and mandatory checks |
-| Evaluation data | Representative requests and separate, unseen test cases |
-| Benchmark limits | Time and spend limits |
+### 2. Decide which model choices to test
 
-Provide the evaluation requirements and applicable commercial rates. Capture actual token consumption, response times, retries and model behaviour during testing wherever available. Resolve missing evidence before relying on a recommendation.
+In the portfolio application, data lookup and final review stay fixed. Only the model drafting the answer can change. Select a stage to see why.
 
-### 3. Run and monitor the benchmark
+<WorkflowMap />
 
-In the planned workspace, select **Validate configuration**, review the proposed tests and choose **Start benchmark**. Follow execution as measurements arrive from your test environment.
+If the application already classifies requests, it supplies that classification once, before choosing a model. Each class then follows a fixed assignment for each eligible stage. Optimizer does not add a classifier to the application.
 
-<figure className="tk-monitor not-prose">
-<figcaption>Live benchmark dashboard <small>Planned interface · Illustrative snapshot</small></figcaption>
-<div className="tk-stats"><span>Test progress<b>75%</b></span><span>Combinations<b>6 of 8</b></span><span>Budget<b>Within limit</b></span></div>
-<progress value="75" max="100" aria-label="Illustrative benchmark progress">75%</progress>
-<div><span>Baseline measurement</span><b>Completed</b></div>
-<div><span>Model profiling</span><b>Completed</b></div>
-<div><span>Alternative assignments</span><b>Running</b></div>
-<div><span>Final quality validation</span><b>Pending</b></div>
-<div><span>Recommendation</span><b>Pending</b></div>
-</figure>
+<RoutingModes />
 
-The snapshot shows a larger benchmark. The card example has two eligible assignments. Monitor input and output tokens, cost, latency, scores by request type and remaining budget. Select an execution to inspect retries, fallback or failures. If live events are unavailable, the workspace identifies the latest imported records as a snapshot.
+For a new benchmark, choose representative questions for each class. Define the acceptance rule for the final answer, the response-time limit and the approved deployments. Review the proposed tests and set limits on requests, elapsed time and spend before approving execution.
 
-<h3 id="search">4. Compare results and select a plan</h3>
+**You do not need to predict token usage for each stage.** Your application records usage during the test. Supply the applicable prices or recorded charges. If the evidence is missing, the cost remains unknown.
 
-Compare the existing application, the best fixed assignment and eligible selective plans on the same requests. In this example, the existing application already uses the best fixed assignment. Only the model drafting routine summaries changes.
+<StudioShot name="benchmark" />
 
-<div id="quality"><ComparisonLab /></div>
+During a live test, monitor completed requests, spend and interruptions. Check unexpected failures before continuing. A retry or fallback can add cost even when the final answer passes.
 
-#### Continue to Routing Decider
+[Configure a benchmark](https://github.com/chethanp11/routing-optimizer/blob/main/docs/CONFIGURATION.md) · [Monitor a run](https://github.com/chethanp11/routing-optimizer/blob/main/docs/WORKSPACE.md#generate-and-watch-a-benchmark)
 
-In the planned workflow, use **Inspect results** to examine failed answers. Choose **Change models** and **Run again** to retest an eligible alternative. A change of model requires fresh evidence.
+<h3 id="search">3. Check the recommendation on fresh questions</h3>
 
-When the plan qualifies, select **Open in Routing Decider**. Review and confirm the transfer of assignments, baseline, quality evidence and execution measurements. For separate installations, export the assessment and import it locally.
+Optimizer uses one set of questions to shortlist assignments. It then checks the selected plan and its alternatives on a separate set of matched questions. The shortlist stays fixed during validation.
+
+<div id="quality">Review each request class separately. Did the answer meet the same standard? Was it delivered on time? What did each accepted answer cost, including unsuccessful attempts?</div>
+
+<StudioShot name="plan" />
+
+In this run, using Nano everywhere failed a breakdown during selection. The qualifying plan used Nano for summaries and kept Mini for breakdowns. Mini was also the best fixed option. The validation set was small, so treat the result as evidence for the tested questions and workload mix.
+
+**If no plan qualifies**, keep the current configuration or correct the evidence and retest. If a plan qualifies, select **Open in Routing Decider**. For a separate installation, choose **Save assessment** and open the file using **Preview file** in Decider.
+
+[Review the measured run](https://github.com/chethanp11/routing-optimizer/blob/main/docs/ENTRY.md#measured-portfolio-run) · [How to compare quality](/frameworks/routing-decision-engine#matched-quality)
 
 <Figure />
 
-[Continue to the investment assessment ↓](#routing-decider)
-
-<div className="route-step">02 · Evaluate the investment</div>
-
+<div className="route-step">02 · Assess the investment</div>
 <h2 id="routing-decider">Routing Decider</h2>
 
-**Is the recommended routing plan worth implementing?**
+A model change can lower the bill for every answer and still cost more over the application's remaining life. Routing Decider checks whether the saving pays for the work of introducing and maintaining the change.
 
-Routing Decider evaluates whether the financial benefit justifies the additional cost of implementation, testing and ongoing maintenance.
-
-[View on GitHub ↗](https://github.com/chethanp11/routing-decider) · [Assessment inputs](https://github.com/chethanp11/routing-decider/blob/main/docs/ASSESSMENT.md) · [Decision report](https://github.com/chethanp11/routing-decider/blob/main/docs/DECISION.md)
+[Routing Decider on GitHub](https://github.com/chethanp11/routing-decider) · [Studio guide](https://github.com/chethanp11/routing-decider/blob/main/docs/WORKSPACE.md)
 
 <PlannedVideo slot="decider" />
 
-### 5. Complete the investment assessment
+### 4. Review the evidence before accepting it
 
-In the planned browser workspace, open a plan from Routing Optimizer or import an independently evaluated assignment. Verify the version and baseline, then select any incomplete item to provide the missing information.
+Check the application revision, proposed assignments and final grades. Compare the proposed plan with the current configuration and the best qualifying fixed alternative.
 
-<div className="tk-ready not-prose">
-<strong>Assessment readiness · Example</strong>
-<div><span>Model assignments and baseline</span><b>Imported</b></div>
-<div><span>Final answer quality</span><b>Verified</b></div>
-<div><span>Execution expenditure</span><b>Imported</b></div>
-<div><span>Engineering hours and rate</span><b>Input required</b></div>
-<div><span>Support and evaluation</span><b>Input required</b></div>
-<div><span>Expected application life</span><b>Input required</b></div>
-</div>
+<StudioShot name="handoff" />
 
-An unknown cost stays unknown. The recommendation remains on hold until the required evidence is available. Once complete, select **Calculate investment benefit**.
+Check whether charges came from measured usage and supplied rates or from a billing record. Reconcile discrepancies before relying on the estimate. Choose **Import assessment** to save the verified plan.
 
-### 6. Review the recommendation
+[Verify a handoff](https://github.com/chethanp11/routing-decider/blob/main/docs/HANDOFF.md#check-a-saved-receipt) · [Reconcile charges](https://github.com/chethanp11/routing-decider/blob/main/docs/RECORDS.md)
 
-In the starting example, cheaper model calls save $1,200 per month. Additional retries and routing leave **$1,010**. After support and evaluation, operating expenditure falls from **$8,542 to $8,142** per month.
+### 5. Add only the costs that change
 
-The $400 monthly benefit recovers the $4,800 setup cost in 12 months. The forecast supports a controlled pilot. Validate the projected savings on real application traffic before any wider implementation.
+Start with expected monthly volume of accepted answers, remaining application life and when benefits can begin. Then estimate the work the new plan adds.
 
-### 7. Change the assumptions and reassess
+| Cost | What to include |
+| --- | --- |
+| One-time work | Engineering hours and rates, integration, migration, testing and release |
+| Recurring work | Evaluation, monitoring, maintenance, support and rework |
+| Alternatives | Any additional setup or upkeep required by a simpler fixed plan |
 
-In the planned dashboard, pin the original assessment, edit a financial assumption and select **Recompute**. Save the revised scenario alongside the original or export a decision report with its supporting evidence.
+Leave out unchanged costs and past benchmark spend. Count engineering effort once, even if the same team handles integration and release.
 
-Try raising the engineering rate from $60 to $150 an hour below. The 80-hour build now costs $12,000. Payback moves to month 30, beyond the application’s 24-month life. The projected net benefit changes from **+$4,800 to −$2,400**.
+<StudioShot name="inputs" />
 
-**The technical recommendation stays the same. The investment decision reverses.**
+A blank field means the cost is unknown. Enter zero only when you have confirmed there is no additional cost. You can save an incomplete assessment and return to it later.
 
-<InvestmentExample />
+[Understand the investment inputs](https://github.com/chethanp11/routing-decider/blob/main/docs/ASSESSMENT.md)
 
-### What happens when something changes?
+### 6. Read the decision and test what could reverse it
 
-<div className="tk-retest not-prose">
-<div><small>Model, workload mix or quality changes</small><strong>Routing Optimizer</strong>Revalidate the assignments and final answers.</div>
-<div><small>Engineering or maintenance costs change</small><strong>Routing Decider</strong>Recompute the investment with the qualified plan.</div>
-<b>Compare with the previous assessment and save the revised decision.</b>
-</div>
+Select **Calculate investment benefit**. Start with the preferred option and its advantage over the next best alternative. Then check the monthly saving after upkeep and whether the initial investment is recovered before the application retires.
 
-If prices change, check whether another model now qualifies at a lower cost. Financial estimates alone can be reassessed while the technical evidence remains valid. Neither tool deploys changes to your application.
+<StudioShot name="decision" />
 
-### Start using the Model Routing Toolkit
+| Recommendation | What to do next |
+| --- | --- |
+| Retain current | Keep the existing assignments. |
+| Prefer fixed | Review the simpler assignment that costs less overall. |
+| Consider a controlled pilot | Validate the forecast in an approved trial. |
+| Gather evidence | Resolve a missing cost or return to Optimizer for fresh measurements. |
 
-Both packages are open source under the MIT licence.
+<StudioShot name="payback" />
 
-<div className="tk-repos not-prose">
-<div>
-<strong>Routing Optimizer</strong><span>Find the best qualifying combination.</span>
+Choose **Pin current scenario**, change one assumption and select **Recompute**. In the assessment below, the engineering estimate changed. The model assignments, quality scores and workload stayed the same.
 
-[GitHub and installation ↗](https://github.com/chethanp11/routing-optimizer#readme) · [User guide](https://github.com/chethanp11/routing-optimizer/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routing-optimizer/blob/main/docs/REFERENCE.md)
+<StudioShot name="revision" />
 
-</div>
-<div>
-<strong>Routing Decider</strong><span>Determine whether the investment is justified.</span>
+Use **Preview report** to check the evidence and assumptions before exporting the decision. The application owner decides whether to proceed.
 
-[GitHub and installation ↗](https://github.com/chethanp11/routing-decider#readme) · [User guide](https://github.com/chethanp11/routing-decider/blob/main/docs/ASSESSMENT.md) · [API reference](https://github.com/chethanp11/routing-decider/blob/main/docs/API.md)
+[Read the decision logic](https://github.com/chethanp11/routing-decider/blob/main/docs/DECISION.md) · [Compare and share scenarios](https://github.com/chethanp11/routing-decider/blob/main/docs/WORKSPACE.md#compare-and-share-a-scenario)
 
-</div>
-</div>
+<h2 id="reassess">When should you reassess?</h2>
 
-[Read the main article](/insights/when-is-a-second-model-worth-it) · [Review the decision criteria](/frameworks/routing-decision-engine#matched-quality) · [Explore the framework](/frameworks/routing-decision-engine)
+**Return to Optimizer** when a model, tariff, workflow, request classification or quality requirement changes. The previous benchmark may no longer represent the application.
 
-</ToolkitExample>
+**Reopen Decider** when the engineering estimate, expected volume, maintenance effort or remaining lifetime changes. If the measured plan still applies, you can reassess the investment without repeating the benchmark.
+
+<nav className="route-steps not-prose" aria-label="Get the packages">
+<a href="https://github.com/chethanp11/routing-optimizer#readme"><small>Routing Optimizer</small>Start a benchmark<span>Installation and integration guide</span></a>
+<a href="https://github.com/chethanp11/routing-decider#readme"><small>Routing Decider</small>Assess a plan<span>Investment inputs and reports</span></a>
+</nav>
+
+### Explore the thinking behind the toolkit
+
+[When Is Model Routing Worth the Cost?](/insights/when-is-a-second-model-worth-it) explores why adding models can create more work. The [Routing Decision Engine](/frameworks/routing-decision-engine) explains how to weigh that work against the savings.
