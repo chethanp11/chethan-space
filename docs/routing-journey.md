@@ -19,3 +19,7 @@ A portfolio owner asks for a quarterly summary and then the account groups behin
 | Project #compare | Framework #path-comparison |
 
 Keep technical identifiers in genuine destinations and commands. Before promoting a planned slot, verify the video ID, title, length, poster, playback and direct YouTube link. Register the recording in the catalogue and assign its key to that slot. Recheck counts and anchors.
+
+## Video links for X
+
+Share /videos/routing-evaluation or /videos/routing-economics when direct YouTube links lack a card. Each static page uses the existing video catalogue, embedded player and a direct YouTube link. The card JPEG is a 1200 × 630 contain-fit export of that recording’s poster. Check both cards in the X composer without publishing.

@@ -20,7 +20,7 @@ const shareImage = {
   alt: 'Illustrated portrait of Chethan Puttegowda, Principal AI Engineer. Helping teams build AI they can trust.'
 };
 
-export function createPageMetadata(title: string, description: string, pathname: string): Metadata {
+export function createPageMetadata(title: string, description: string, pathname: string, image = shareImage): Metadata {
   const url = new URL(pathname, siteConfig.url).toString();
 
   return {
@@ -33,7 +33,7 @@ export function createPageMetadata(title: string, description: string, pathname:
       type: 'website',
       url,
       siteName: siteConfig.name,
-      images: [shareImage]
+      images: [image]
     },
     twitter: {
       card: 'summary_large_image',
@@ -41,7 +41,7 @@ export function createPageMetadata(title: string, description: string, pathname:
       creator: xHandle,
       title,
       description,
-      images: [shareImage]
+      images: [image]
     }
   };
 }

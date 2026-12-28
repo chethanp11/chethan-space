@@ -1,9 +1,10 @@
+import { videoPages } from '@/lib/video-pages';
 import type { MetadataRoute } from 'next';
 import { getCollection } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: MetadataRoute.Sitemap = ['', '/journey', '/projects', '/insights', '/beyond-work', '/contact', '/workshop-interest']
+  const staticRoutes: MetadataRoute.Sitemap = ['', '/journey', '/projects', '/insights', '/beyond-work', '/contact', '/workshop-interest', ...videoPages.map(({ slug }) => '/videos/' + slug)]
     .map((route) => ({ url: `${siteConfig.url}${route}` }));
   const contentRoutes: MetadataRoute.Sitemap = [
     ...getCollection('projects'),
