@@ -43,3 +43,8 @@
  .route-guide .route-steps a{padding:15px}
  .studio-code>div{padding:10px 13px 15px}
 }
+
+@media (min-width: 1024px) {
+  .route-guide .route-film { display: grid; grid-template-columns: 45% 1fr; gap: 0; background: #113458; }
+  .route-guide .route-film > div { border-top: none; border-left: 3px solid #31b29f; background: #0e2b4b; }
+}

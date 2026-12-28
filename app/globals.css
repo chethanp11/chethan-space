@@ -629,3 +629,31 @@ details[open] > .resource-video::after { content: '  ▴'; }
  .reading a:has(.portfolio-art)>svg{justify-self:end}
  .detail-body.routing-body{padding-inline:4%}
 }
+
+/* The header, section indexes and page contents share one fluid laptop gutter. */
+@media (min-width: 1024px) {
+  .wrap, .max-w-content, .wrap.detail-body.routing-body {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(24px, 3vw, 64px);
+  }
+  .detail-body > :is(.prose, .series-nav, .max-w-prose, .related-writing),
+  .detail-body.routing-body > .route-story { max-width: none; }
+  .detail-body .prose, .detail-body .route-story { font-size: clamp(1.1rem, 1.32vw, 1.25rem); }
+  .hero-copy p { max-width: 52ch; }
+  .portrait { max-width: clamp(408px, 32vw, 525px); }
+  .banner h1, .banner p.max-w-3xl { max-width: none; }
+  .feature-banner .cover.portfolio-art { min-height: clamp(280px, 22vw, 370px); }
+  .feature-banner .cover.routing-art svg { max-width: 430px; }
+  .project-card > .cover.routing-art { height: 215px; }
+  .project-card > .cover.routing-art svg { max-width: 310px; }
+  .lead-story .cover.portfolio-art { height: clamp(260px, 24vw, 400px); }
+}
+
+/* Preserve a box even in compact links where the picture is positioned absolutely. */
+:is(.related-writing, .companion, .resource-link) .cover.portfolio-art {
+  aspect-ratio: 1.45;
+  padding: 0;
+}
+.cover.portfolio-art img { margin: 0; }
+.feature-banner .cover.routing-art { mask-image: none; background: var(--pale); }

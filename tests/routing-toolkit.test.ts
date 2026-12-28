@@ -16,7 +16,7 @@ test('one guide links to both packages and the framework compares model assignme
   assert.doesNotMatch(page.body,/404|private repository|pypi\.org|pip install routing-optimizer/i);
   assert.equal(visuals[page.slug].layout, 'flow');
   const meta = createContentMetadata(page,'/projects/model-routing-toolkit');
-  assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/model-routing-toolkit?v=4'));
+  assert.ok(JSON.stringify(meta.openGraph?.images).includes('/share/model-routing-toolkit?v=5'));
   const framework = getItem('frameworks','routing-decision-engine')!;
   assert.match(framework.body, /<AssignmentLab \/>/);
   for (const other of [framework, getItem('insights','when-is-a-second-model-worth-it')!]) {

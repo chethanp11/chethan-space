@@ -23,7 +23,7 @@ export default function HomePage() {
         </div>
         <div className="portrait">
           <Image src="/images/chethan-portrait.jpg" width={1079} height={1080} alt={siteConfig.author}
-            sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, 408px" priority />
+            sizes="(max-width: 700px) 32vw, (max-width: 1100px) 36vw, (max-width: 1275px) 408px, (max-width: 1640px) 32vw, 525px" priority />
         </div>
         <div className="hero-copy">
           <p>I write about AI economics, security and transformation in banking. I explore what AI costs, how to keep it safe and how it changes the work people do.</p>

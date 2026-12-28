@@ -1,6 +1,4 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { RoutePathShare, RoutingShare } from '@/components/routing-share';
+import { routingPreview } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
 import { siteConfig } from '@/lib/site';
@@ -23,17 +21,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   const pages = kinds.flatMap(getCollectionMeta);
   const item = pages.find(page => page.slug === slug);
   if (!item) return new Response(null, { status: 404 });
-  if (slug === 'when-is-a-second-model-worth-it') {
-    const file = join(process.cwd(), 'public/images/economics-01/share.jpg');
-    return new Response(new Uint8Array(readFileSync(file)), {
-      headers: { 'Content-Type': 'image/jpeg' }
-    });
-  }
-  if (slug === 'model-routing-toolkit') {
-    return new ImageResponse(<RoutePathShare />, { width: 1200, height: 630 });
-  }
-  if (slug === 'routing-decision-engine') {
-    return new ImageResponse(<RoutingShare title={item.title} />, { width: 1200, height: 630 });
+  if (slug === 'when-is-a-second-model-worth-it' || slug === 'routing-decision-engine' || slug === 'model-routing-toolkit') {
+    return routingPreview(item);
   }
   const decision = decisions[slug];
   const resources = decision && [decision.related, decision.companion].map(path =>

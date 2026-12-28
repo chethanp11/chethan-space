@@ -35,6 +35,18 @@ def check_page(index, path):
     visible = page.locator("body").inner_text()
     assert not retired.search(visible)
     expect(page.locator(".inline-film")).to_have_count([3, 2, 0][index])
+    if width >= 1024:
+        for selector in [".feature-banner", ".route-pages", ".detail-body > :is(.route-story,.route-guide)"]:
+            bounds = page.locator(selector).bounding_box()
+            assert bounds and bounds["width"] >= width * .92, (path, selector, bounds)
+            assert abs(2 * bounds["x"] + bounds["width"] - width) < 3
+    cover = page.locator(".feature-banner .cover")
+    if index == 2:
+        expect(cover.locator("svg")).to_be_visible()
+    else:
+        expect(cover.locator("img")).to_have_css("object-fit", "contain")
+        expect(cover.locator("img")).to_have_js_property("complete", True)
+        assert cover.locator("img").evaluate("img => img.naturalWidth > 0")
     cards = page.locator(".route-film")
     expect(cards).to_have_count(2 if index == 2 else 0)
     expect(cards.locator("a,button,iframe,video")).to_have_count(0)
@@ -261,9 +273,23 @@ with sync_playwright() as pw:
     for path in pages:
         visit(path)
         url=page.locator('meta[property="og:image"]').get_attribute("content")
-        size=page.evaluate("""p=>new Promise((ok,fail)=>{let i=new Image();i.onload=()=>ok([i.width,i.height]);
-        i.onerror=fail;i.src=p})""",urlparse(url).path)
-        assert size==[1200,630],(path,size)
+        assert page.locator('meta[name="twitter:image"]').get_attribute("content") == url
+        assert urlparse(url).path == "/share/" + path.split("/")[-1]
+        assert page.locator('meta[property="og:image:alt"]').get_attribute("content") == page.locator('meta[name="twitter:image:alt"]').get_attribute("content")
+        size, ink = page.evaluate("""async src => {
+            const img = new Image();
+            img.src = src;
+            await img.decode();
+            // A valid 1200 x 630 image can still have an empty illustration panel.
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 80;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 660, 65, 500, 500, 0, 0, 80, 80);
+            const pixels = ctx.getImageData(0, 0, 80, 80).data;
+            return [[img.naturalWidth, img.naturalHeight],
+                pixels.filter((c, i) => i % 4 === 0 && c < 150).length];
+        }""", urlparse(url).path)
+        assert size == [1200, 630] and ink > 100, (path, size, ink)
     data=page.request.get(base+"/images/routing/cards-v1.zip")
     assert data.status == 404
     assert not errors,errors

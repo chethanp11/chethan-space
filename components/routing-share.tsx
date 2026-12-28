@@ -1,44 +1,40 @@
-import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ImageResponse } from 'next/og';
+import sharp from 'sharp';
+import type { ContentMeta } from '@/lib/content';
+import { siteConfig } from '@/lib/site';
+import { visuals } from '@/lib/visuals';
+import { RoutingDrawing } from './routing-drawing';
 
-export function RoutingShare({ title }: { title: string }) {
-
-  const picture = readFileSync(join(process.cwd(), 'public/images/economics-01/selector.jpg')).toString('base64');
-  return (
-    <div style={{display:'flex',width:'100%',height:'100%',alignItems:'center',background:'#102441',color:'white'}}>
-      <div style={{display:'flex',flexDirection:'column',width:660,paddingLeft:68,paddingRight:38}}>
-        <div style={{display:'flex',color:'#85e9dc',fontSize:24,letterSpacing:3}}>FRAMEWORKS</div>
-        <div style={{display:'flex',marginTop:36,fontWeight:700,fontSize:72,lineHeight:1.04,letterSpacing:-3}}>{title}</div>
-        <div style={{display:'flex',marginTop:10,fontSize:38,color:'#a5f1e4'}}>Compare model choices.</div>
-        <div style={{display:'flex',marginTop:32,fontSize:31,color:'#dfeafe'}}>Will the saving cover the investment?</div>
-        <div style={{display:'flex',marginTop:42,fontSize:30,color:'#d8e7ff'}}>Chethan Puttegowda</div>
+// Use the same artwork as the page. Convert WebP for ImageResponse at build time.
+export async function routingPreview({ slug, title, category }: ContentMeta) {
+  const { coverSrc, ink } = visuals[slug];
+  const cover = coverSrc && await sharp(join(process.cwd(), 'public', coverSrc))
+    .resize(500, 500, { fit: 'contain' }).png().toBuffer();
+  const accent = ink === 'blue' ? '#214de0' : '#007767';
+  const panel = ink === 'blue' ? '#d0e9f5' : '#def5ef';
+  const label = category.toUpperCase() + (slug === 'when-is-a-second-model-worth-it' ? '  /  01' : '');
+  const card = new ImageResponse(
+    <div style={{ display: 'flex', width: '100%', height: '100%', alignItems: 'center', padding: 64,
+      background: '#f5f9ff', color: '#102441' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', width: 572, paddingRight: 30 }}>
+        <div style={{ display: 'flex', color: accent, fontSize: 25, fontWeight: 700, letterSpacing: 3 }}>{label}</div>
+        <div style={{ display: 'flex', fontSize: title.length > 30 ? 73 : 78, lineHeight: 1.07,
+          fontWeight: 700, letterSpacing: -3, marginTop: 32 }}>{title}</div>
+        <div style={{ display: 'flex', marginTop: 44, fontSize: 30 }}>{siteConfig.author}</div>
       </div>
-      {/* ImageResponse renders embedded JPEGs directly. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img width={484} height={484} alt="" style={{borderRadius:32}} src={'data:image/jpeg;base64,'+picture} />
-    </div>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: panel,
+        width: 500, height: 500, borderRadius: 36, overflow: 'hidden', color: accent }}>
+        {cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img style={{ borderRadius: 36 }} width={500} height={500} alt="" src={'data:image/png;base64,' + cover.toString('base64')} />
+        ) : (
+          <RoutingDrawing color={accent} width={500} height={281} />
+        )}
+      </div>
+    </div>,
+    { width: 1200, height: 630 }
   );
-}
-
-export function RoutePathShare() {
-  return (
-    <div style={{display:'flex',width:'100%',height:'100%',background:'#102441',color:'white',alignItems:'center',padding:'60px',borderBottom:'14px solid #62deca'}}>
-      <div style={{display:'flex',flexDirection:'column',width:620}}>
-        <div style={{display:'flex',fontSize:24,letterSpacing:4,color:'#85e9dc'}}>ENGINEERING TOOLS</div>
-        <div style={{display:'flex',fontSize:62,letterSpacing:-4,fontWeight:700,marginTop:50}}>Model Routing Toolkit</div>
-        <div style={{display:'flex',fontSize:30,color:'#a5f1e4',marginTop:4}}>Routing Optimizer + Routing Decider</div>
-        <div style={{display:'flex',fontSize:31,marginTop:28,color:'#dfeafe'}}>Two Python packages, one decision.</div>
-        <div style={{display:'flex',fontSize:25,color:'#dfeafe',marginTop:60}}>Chethan Puttegowda</div>
-      </div>
-      <div style={{display:'flex',flexDirection:'column',width:455,color:'#a5f1e4'}}>
-        <svg width="455" height="240" viewBox="0 0 455 240" fill="none">
-          <path d="M50 120 C152 120 95 45 185 45 H270 C360 45 303 120 405 120" stroke="#62deca" strokeWidth="7"/>
-          <path d="M50 120 C152 120 95 195 185 195 H270 C360 195 303 120 405 120" stroke="#85aefe" strokeWidth="7" strokeDasharray="11 9"/>
-          {[50,405].map(x=><g key={x}><circle cx={x} cy="120" r="34" fill="white"/><circle cx={x} cy="120" r="13" fill="#102441"/></g>)}
-          {[45,195].map(y=><g key={y}><rect x="172" y={y-35} width="111" height="70" rx="17" fill={y===45?'#62deca':'#85aefe'}/><path d={y===45?'M201 45h53':'M201 187h53m-53 16h53'} stroke="#102441" strokeWidth="6" strokeLinecap="round"/></g>)}
-        </svg>
-        <div style={{display:'flex',justifyContent:'space-between',padding:'18px 18px 0',fontSize:23}}><span>Baseline</span><span>Compare</span><span>Decide</span></div>
-      </div>
-    </div>
-  );
+  const jpg = await sharp(await card.arrayBuffer()).jpeg({ quality: 92, chromaSubsampling: '4:4:4' }).toBuffer();
+  return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg' } });
 }

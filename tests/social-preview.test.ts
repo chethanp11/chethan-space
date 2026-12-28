@@ -39,7 +39,9 @@ test('individual articles retain their own share cards', () => {
   const [item] = getCollection('insights');
   const { twitter } = createContentMetadata(item, `/insights/${item.slug}`);
   assert.ok(Array.isArray(twitter?.images));
-  assert.equal(String(twitter.images[0]).split('?')[0], `/share/${item.slug}`);
+  const image = twitter.images[0];
+  const src = typeof image === 'object' && 'url' in image ? image.url : image;
+  assert.equal(String(src).split('?')[0], `/share/${item.slug}`);
 });
 
 test('AI Economics 01 uses a dedicated card and three distinct covers', async () => {
@@ -54,10 +56,9 @@ test('AI Economics 01 uses a dedicated card and three distinct covers', async ()
   assert.equal(twitter?.title, item.title);
   assert.equal(card.alt, item.title + ' Two tracks lead to different costs.');
   assert.equal(card.type, 'image/jpeg');
-  assert.equal(card.url, '/share/' + item.slug + '?v=12');
-  assert.deepEqual(twitter?.images, [card.url]);
+  assert.equal(card.url, '/share/' + item.slug + '?v=13');
   const directory = 'public/images/economics-01/';
-  assert.equal(readFileSync(directory + 'share.jpg').readUInt16BE(0), 0xffd8);
+  assert.equal(readFileSync(directory + 'routes.webp').toString('ascii', 8, 12), 'WEBP');
   const { videos } = await import('../lib/videos.ts');
   assert.equal(videos.routingEconomics.title, 'When Does Model Routing Become Economically Justified?');
   assert.equal(videos.routingPlanner.title, 'How Does Model Routing Adapt as Tasks Get Harder?');
@@ -87,5 +88,23 @@ test('the decision framework is independent of the packages', () => {
   assert.equal(alternates?.canonical, '/frameworks/' + slug);
   assert.equal(openGraph?.title, entry.title);
   assert.equal(twitter?.title, entry.title);
-  assert.deepEqual(twitter?.images, ['/share/' + slug + '?v=5']);
+});
+
+test('each routing page shares its own large preview with matching alt text on X and Open Graph', () => {
+  for (const [kind, slug, version] of [
+    ['insights', 'when-is-a-second-model-worth-it', 13],
+    ['frameworks', 'routing-decision-engine', 6],
+    ['projects', 'model-routing-toolkit', 5]
+  ] as const) {
+    const item = getCollection(kind).find(entry => entry.slug === slug);
+    assert.ok(item);
+    const { openGraph, twitter } = createContentMetadata(item, '/' + kind + '/' + slug);
+    assert.ok(Array.isArray(openGraph?.images));
+    const [image] = openGraph.images;
+    assert.ok(typeof image === 'object' && 'url' in image);
+    assert.equal(image.url, `/share/${slug}?v=${version}`);
+    assert.equal(image.type, 'image/jpeg');
+    assert.ok(image.alt?.startsWith(item.title));
+    assert.deepEqual(twitter?.images, [{ url: image.url, alt: image.alt, width: 1200, height: 630 }]);
+  }
 });

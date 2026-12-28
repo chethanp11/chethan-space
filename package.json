@@ -25,7 +25,8 @@
     "react-dom": "19.2.6",
     "reading-time": "latest",
     "rehype-pretty-code": "latest",
-    "remark-gfm": "latest"
+    "remark-gfm": "latest",
+    "sharp": "0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/typography": "latest",
