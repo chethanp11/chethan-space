@@ -36,9 +36,14 @@ def check_page(index, path):
     assert not retired.search(visible)
     expect(page.locator(".inline-film")).to_have_count([3, 2, 0][index])
     if width >= 1024:
-        for selector in [".feature-banner", ".route-pages", ".detail-body > :is(.route-story,.route-guide)"]:
+        # Keep the 48rem reading column centred within the wider page header.
+        for selector, expected in [
+            (".feature-banner", min(width, 1152) - 40),
+            (".route-pages", min(width, 1152) - 40),
+            (".detail-body > :is(.route-story,.route-guide)", 768),
+        ]:
             bounds = page.locator(selector).bounding_box()
-            assert bounds and bounds["width"] >= width * .92, (path, selector, bounds)
+            assert bounds and abs(bounds["width"] - expected) < 2, (path, selector, bounds)
             assert abs(2 * bounds["x"] + bounds["width"] - width) < 3
     cover = page.locator(".feature-banner .cover")
     if index == 2:

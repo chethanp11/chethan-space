@@ -113,20 +113,3 @@
 .de-waterfall span,.de-waterfall i {position:absolute;top:0;height:100%}
 .de-waterfall span {border-left:1px solid #57728b}
 .de-waterfall i {border-radius:3px}
-
-@media (min-width: 1024px) {
-  .de-fields:has(#de-routine) { grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .de-fields:has(#de-volume) { grid-template-columns: repeat(3, minmax(0,1fr)); }
-  #economics:has(.de-chart) {
-    display:grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-    gap: 16px 24px;
-    margin-top: 24px;
-  }
-  #economics .de-chart { grid-area: 1 / 2 / 3; align-self: center; margin: 0; }
-  #economics:has(.de-chart) :is(.de-math,.de-totals) { margin: 0; }
-  #economics .de-note { grid-column: 1 / -1; }
-  .de-steps { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 24px; }
-  .de-steps li, .de-steps li+li { display: grid; align-content: center; margin: 0; max-width: none; }
-  .de-steps li+li:before { content: '→'; left: -25px; width: 24px; top: 50%; transform: translateY(-50%); }
-}
