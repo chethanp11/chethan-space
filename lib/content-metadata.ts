@@ -1,3 +1,4 @@
+import { routingCard } from './routing-preview.ts';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -49,15 +50,9 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
   const url = new URL(pathname, siteConfig.url).toString();
 
   const preview = item.kind === 'insights' && item.status;
-  const routingCards: Record<string, [number, string]> = {
-    'when-is-a-second-model-worth-it': [13, 'Two tracks lead to different costs.'],
-    'routing-decision-engine': [6, 'A switch connects three model choices.'],
-    'model-routing-toolkit': [5, 'Two model paths split and rejoin.']
-  };
-  const card = routingCards[item.slug];
-  const version = card?.[0] ?? (item.kind === 'insights' ? 8 : 3);
-  const image = `/share/${item.slug}?v=${version}`;
-  const alt = card ? item.title + (item.title.endsWith('?') ? ' ' : '. ') + card[1] : item.title;
+  const card = routingCard(item);
+  const image = card ? `/share/${card.filename}` : `/share/${item.slug}?v=${item.kind === 'insights' ? 8 : 3}`;
+  const alt = card?.alt ?? item.title;
   const title = item.title;
 
   return {
@@ -75,6 +70,7 @@ export function createContentMetadata(item: ContentItem, pathname: string): Meta
     },
     twitter: {
       card: 'summary_large_image',
+      ...(card && { site: xHandle, creator: xHandle }),
       title,
       description: item.summary,
       images: card ? [{ url: image, alt, width: 1200, height: 630 }] : [image]

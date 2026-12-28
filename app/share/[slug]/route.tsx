@@ -1,3 +1,4 @@
+import { routingCard } from '@/lib/routing-preview';
 import { routingPreview } from '@/components/routing-share';
 import { ImageResponse } from 'next/og';
 import { getCollectionMeta } from '@/lib/content';
@@ -13,15 +14,21 @@ const kinds = ['insights', 'frameworks', 'projects', 'lab'] as const;
 const accents = { blue: '#9fbdff', teal: '#73e1cc', plum: '#d4b5ff', rust: '#ffba95' };
 
 export function generateStaticParams() {
-  return kinds.flatMap(getCollectionMeta).map(({ slug }) => ({ slug }));
+  // Keep the original paths working for pages and posts cached before the update.
+  return kinds.flatMap(getCollectionMeta).flatMap(item => {
+    const card = routingCard(item);
+    return card ? [{ slug: item.slug }, { slug: card.filename }] : [{ slug: item.slug }];
+  });
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+  const { slug: requested } = await params;
   const pages = kinds.flatMap(getCollectionMeta);
-  const item = pages.find(page => page.slug === slug);
+  const item = pages.find(page => page.slug === requested)
+    ?? pages.find(page => routingCard(page)?.filename === requested);
   if (!item) return new Response(null, { status: 404 });
-  if (slug === 'when-is-a-second-model-worth-it' || slug === 'routing-decision-engine' || slug === 'model-routing-toolkit') {
+  const { slug } = item;
+  if (routingCard(item)) {
     return routingPreview(item);
   }
   const decision = decisions[slug];

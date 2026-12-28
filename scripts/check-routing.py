@@ -279,7 +279,14 @@ with sync_playwright() as pw:
         visit(path)
         url=page.locator('meta[property="og:image"]').get_attribute("content")
         assert page.locator('meta[name="twitter:image"]').get_attribute("content") == url
-        assert urlparse(url).path == "/share/" + path.split("/")[-1]
+        original = "/share/" + path.split("/")[-1]
+        assert re.fullmatch(original + r"-[a-f0-9]{12}[.]jpg", urlparse(url).path)
+        assert not urlparse(url).query
+        current = page.request.get(base + urlparse(url).path, max_redirects=0)
+        assert current.status == 200 and current.headers["content-type"] == "image/jpeg"
+        legacy = page.request.get(base + original, max_redirects=0)
+        assert legacy.status == 200 and legacy.body() == current.body()
+        assert page.locator('meta[name="twitter:site"]').get_attribute("content") == "@chethanp1109"
         assert page.locator('meta[property="og:image:alt"]').get_attribute("content") == page.locator('meta[name="twitter:image:alt"]').get_attribute("content")
         size, ink = page.evaluate("""async src => {
             const img = new Image();
