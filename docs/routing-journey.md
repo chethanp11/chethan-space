@@ -22,4 +22,4 @@ Keep technical identifiers in genuine destinations and commands. Before promotin
 
 ## Video links for X
 
-Share /videos/routing-evaluation or /videos/routing-economics when direct YouTube links lack a card. Each static page uses the existing video catalogue, embedded player and a direct YouTube link. The card JPEG is a 1200 × 630 contain-fit export of that recording’s poster. Check both cards in the X composer without publishing.
+Share /videos/routing-complexity, /videos/routing-evaluation or /videos/routing-economics for the three article videos. Each static page uses the existing video catalogue, embedded player and a direct YouTube link. The card JPEG is a 1200 × 630 contain-fit export of that recording’s poster. Check each card in the X composer without publishing.

@@ -2,6 +2,12 @@ import { videos } from './videos.ts';
 
 export const videoPages = [
   {
+    slug: 'routing-complexity',
+    topic: 'routingPlanner',
+    description: 'A routine portfolio summary turns into a deeper investigation. When should the agent switch models, and when should it stop and ask for missing data?',
+    alt: 'Does complexity change model routing? Two paths lead to a single block and a stack of blocks.'
+  },
+  {
     slug: 'routing-evaluation',
     topic: 'routing',
     description: 'How many model assignments do you need to test when one prompt changes? Count them in a worked example.',

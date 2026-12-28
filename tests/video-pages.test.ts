@@ -5,6 +5,7 @@ import { videoPage } from '../lib/video-pages.ts';
 import { createPageMetadata } from '../lib/content-metadata.ts';
 
 for (const [slug, id, poster] of [
+  ['routing-complexity', 'QmAGK52ahIE', 'planner'],
   ['routing-evaluation', 'fV84oBQuaVo', 'evaluation'],
   ['routing-economics', 'pPp-ubfTNmI', 'economics']
 ]) {
