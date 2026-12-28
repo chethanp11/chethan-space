@@ -24,6 +24,11 @@ def visit(path):
     page.wait_for_timeout(180)
 
 
+def preview_tags():
+    selector = 'head meta[property^="og:"], head meta[name^="twitter:"], head link[rel="canonical"]'
+    return page.locator(selector).evaluate_all("tags => tags.map(t => t.outerHTML).sort()")
+
+
 def check_page(index, path):
     visit(path)
     nav = page.locator(".route-pages")
@@ -286,6 +291,14 @@ with sync_playwright() as pw:
         assert current.status == 200 and current.headers["content-type"] == "image/jpeg"
         legacy = page.request.get(base + original, max_redirects=0)
         assert legacy.status == 200 and legacy.body() == current.body()
+        if path == article:
+            old_card = page.request.get(base + original + "-000000000000.jpg", max_redirects=0)
+            assert old_card.status == 200 and old_card.body() == current.body()
+            clean = preview_tags()
+            canonical = urlparse(page.locator('link[rel="canonical"]').get_attribute('href'))
+            assert canonical.path == article and not canonical.query
+            visit(article + "?v14")
+            assert preview_tags() == clean
         assert page.locator('meta[name="twitter:site"]').get_attribute("content") == "@chethanp1109"
         assert page.locator('meta[property="og:image:alt"]').get_attribute("content") == page.locator('meta[name="twitter:image:alt"]').get_attribute("content")
         size, ink = page.evaluate("""async src => {

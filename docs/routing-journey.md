@@ -10,6 +10,8 @@ A portfolio owner asks for a quarterly summary and then the account groups behin
 
 ## Incoming links
 
+Share the article at `/insights/when-is-a-second-model-worth-it`. The plain link and the old `?v14` link use the same canonical URL and social preview. Retired JPEG filenames for this article resolve internally to its current card so cached references keep working.
+
 | Previous section | Destination |
 | --- | --- |
 | Assessment and selective algorithm aliases, including share images | Routing Decision Engine. Preserve method fragments, including #matched-quality. |

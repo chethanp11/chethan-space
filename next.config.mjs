@@ -1,5 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async rewrites() {
+    // Cached social cards may still request a JPEG from a previous build.
+    // Keep the article URL untouched and serve the same prerendered image.
+    return [{
+      source: '/share/when-is-a-second-model-worth-it-:revision([a-f0-9]{12}).jpg',
+      destination: '/share/when-is-a-second-model-worth-it'
+    }];
+  },
   async headers() {
     return [{
       source: '/admin/:path*',
