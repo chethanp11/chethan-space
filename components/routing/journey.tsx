@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { StarterArt } from './studio-visual';
 import { Video } from '../video';
 import { videos, type VideoKey } from '@/lib/videos';
 import { LegacySection } from './legacy-section';
@@ -40,8 +40,7 @@ export function PlannedVideo({ slot }: { slot: Slot }) {
   if (slot === 'optimizer' || slot === 'decider') {
     const optimizer = slot === 'optimizer';
     return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
-      <Image unoptimized src={'/images/routing/studio/' + (optimizer ? 'launch' : 'receive') + '.webp'}
-        width={1728} height={optimizer ? 647 : 339} alt={optimizer ? 'Routing Optimizer Studio with a recording ready to import.' : 'Routing Decider Studio asking for a review before saving.'} />
+      <StarterArt optimizer={optimizer} />
       <div><small>Video coming soon · {kind}</small><strong>{title}</strong>{text}</div>
     </aside>;
   }

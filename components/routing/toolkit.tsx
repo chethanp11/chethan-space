@@ -1,44 +1,7 @@
 'use client';
 
-import Image from 'next/image';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import './toolkit.css';
-
-const shots = {
-  benchmark: [1507,817,'A completed benchmark in Optimizer. Compare the tested assignments with those still untested and check the recorded spend.'],
-  plan: [1507,837,'Optimizer shows which plans passed and highlights the change from Mini to Nano for summaries.'],
-  handoff: [1450,653,'Decider highlights the changed answer model. Lookup and review remain locked for both request classes.'],
-  inputs: [1450,798,'Decider starts with empty investment fields. Supply your own workload, timeline and costs.'],
-  decision: [1450,470,'The initial forecast supports a controlled pilot. These business assumptions apply only to this assessment.'],
-  payback: [1450,435,'The cumulative benefit crosses the zero line when the savings recover the build cost.'],
-  revision: [1450,521,'The higher effort estimate changes the recommendation from a controlled pilot to retaining the current setup.'],
-} as const;
-
-type Shot = keyof typeof shots;
-
-export function StudioShot({name}: {name: Shot}) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [zoom,setZoom] = useState(false);
-  const [width,height,caption] = shots[name];
-  const src = '/images/routing/studio/'+name+'.webp';
-  return <figure className="studio-shot not-prose">
-    <button type="button" aria-haspopup="dialog" aria-label={'Enlarge screenshot. '+caption}
-      onClick={() => {setZoom(false); dialog.current?.showModal();}}>
-      <Image unoptimized src={src} width={width} height={height} alt={caption}/>
-      <span>Enlarge</span>
-    </button>
-    <figcaption>{caption}</figcaption>
-    <dialog ref={dialog} aria-label={caption} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}>
-      <div className="studio-controls">
-        <button type="button" aria-pressed={zoom} onClick={()=>setZoom(!zoom)}>{zoom?'Fit to screen':'Actual size'}</button>
-        <button type="button" onClick={()=>dialog.current?.close()}>Close</button>
-      </div>
-      <div tabIndex={0} className={'studio-view'+(zoom?' zoom':'')}>
-        <Image unoptimized src={src} width={width} height={height} alt={caption}/>
-      </div>
-    </dialog>
-  </figure>;
-}
 
 const commands = [
   ['Install both packages', 'python -m pip install git+https://github.com/chethanp11/routing-optimizer.git git+https://github.com/chethanp11/routing-decider.git'],

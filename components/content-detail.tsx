@@ -1,4 +1,5 @@
-import { WorkflowMap, RoutingModes, StudioCommands, StudioShot } from './routing/toolkit';
+import { StudioVisual } from './routing/studio-visual';
+import { WorkflowMap, RoutingModes, StudioCommands } from './routing/toolkit';
 import { EngineExample, Architecture, QualityLab, AssignmentLab, InvestmentLab, Verdict } from './routing/engine';
 import { Workflow, ModelChoices } from './routing/article-figures';
 import { RoutingChoice, CombinationGrid } from './routing/article-interactive';
@@ -68,7 +69,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             components={{
               ...mdxComponents,
               PlannedVideo, RoutingInteractions,
-              ...(item.slug === 'model-routing-toolkit' && { WorkflowMap, RoutingModes, StudioCommands, StudioShot }),
+              ...(item.slug === 'model-routing-toolkit' && { WorkflowMap, RoutingModes, StudioCommands, StudioVisual }),
               ...(routing === 'tool' && { EngineExample, QualityLab, AssignmentLab, InvestmentLab, Verdict }),
               ...(routing === 'article' && { Workflow, ModelChoices, CombinationGrid }),
               ...(routing && { a: "a", h2: "h2", h3: "h3", Para: "p", p: Fragment } as const),

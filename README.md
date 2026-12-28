@@ -141,6 +141,6 @@ For AI Economics 01, the reading list and article header use the square illustra
 
 ### Testing the toolkit
 
-The Toolkit uses the local Python Studios, with screenshots from the recorded Conversational BA benchmark. The model assignment controls explain the workflow without projecting financial results. Retain the two starter-kit slots in `components/routing/journey.tsx` until the recordings are ready. Keep local URLs, credentials and raw recordings off the website.
+The Toolkit uses the local Python Studios, with inline diagrams based on the recorded Conversational BA benchmark. The model assignment controls explain the workflow without projecting financial results. Retain the two starter-kit slots in `components/routing/journey.tsx` until the recordings are ready. Keep local URLs, credentials and raw recordings off the website.
 
 Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`. With the server running, use `python scripts/check-routing.py http://127.0.0.1:3000` with Python Playwright and Chromium installed.

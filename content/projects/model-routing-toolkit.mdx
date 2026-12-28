@@ -42,7 +42,7 @@ Start with Python 3.10 or later, Git and a fresh virtual environment. Run the in
 
 The terminal prints a private local link. If the browser does not open automatically, paste the link into Chrome on the same computer. Keep the terminal running while you work.
 
-The screens below come from the installed Studios using recorded runs of a conversational analytics application with sample portfolio data. Select **Enlarge** below a screenshot to inspect it.
+The diagrams follow a recorded benchmark using sample portfolio data. The investment forecasts use illustrative business assumptions.
 
 <div className="route-step">01 · Find a qualifying plan</div>
 <h2 id="routing-optimizer">Routing Optimizer</h2>
@@ -78,7 +78,7 @@ For a new benchmark, choose representative questions for each class. Define the 
 
 **You do not need to predict token usage for each stage.** Your application records usage during the test. Supply the applicable prices or recorded charges. If the evidence is missing, the cost remains unknown.
 
-<StudioShot name="benchmark" />
+<StudioVisual name="benchmark" />
 
 During a live test, monitor completed requests, spend and interruptions. Check unexpected failures before continuing. A retry or fallback can add cost even when the final answer passes.
 
@@ -90,7 +90,7 @@ Optimizer uses one set of questions to shortlist assignments. It then checks the
 
 <div id="quality">Review each request class separately. Did the answer meet the same standard? Was it delivered on time? What did each accepted answer cost, including unsuccessful attempts?</div>
 
-<StudioShot name="plan" />
+<StudioVisual name="plan" />
 
 In this run, using Nano everywhere failed a breakdown during selection. The qualifying plan used Nano for summaries and kept Mini for breakdowns. Mini was also the best fixed option. The validation set was small, so treat the result as evidence for the tested questions and workload mix.
 
@@ -113,7 +113,7 @@ A model change can lower the bill for every answer and still cost more over the 
 
 Check the application revision, proposed assignments and final grades. Compare the proposed plan with the current configuration and the best qualifying fixed alternative.
 
-<StudioShot name="handoff" />
+<StudioVisual name="handoff" />
 
 Check whether charges came from measured usage and supplied rates or from a billing record. Reconcile discrepancies before relying on the estimate. Choose **Import assessment** to save the verified plan.
 
@@ -131,7 +131,7 @@ Start with expected monthly volume of accepted answers, remaining application li
 
 Leave out unchanged costs and past benchmark spend. Count engineering effort once, even if the same team handles integration and release.
 
-<StudioShot name="inputs" />
+<StudioVisual name="inputs" />
 
 A blank field means the cost is unknown. Enter zero only when you have confirmed there is no additional cost. You can save an incomplete assessment and return to it later.
 
@@ -141,7 +141,7 @@ A blank field means the cost is unknown. Enter zero only when you have confirmed
 
 Select **Calculate investment benefit**. Start with the preferred option and its advantage over the next best alternative. Then check the monthly saving after upkeep and whether the initial investment is recovered before the application retires.
 
-<StudioShot name="decision" />
+<StudioVisual name="decision" />
 
 | Recommendation | What to do next |
 | --- | --- |
@@ -150,11 +150,11 @@ Select **Calculate investment benefit**. Start with the preferred option and its
 | Consider a controlled pilot | Validate the forecast in an approved trial. |
 | Gather evidence | Resolve a missing cost or return to Optimizer for fresh measurements. |
 
-<StudioShot name="payback" />
+<StudioVisual name="payback" />
 
 Choose **Pin current scenario**, change one assumption and select **Recompute**. In the assessment below, the engineering estimate changed. The model assignments, quality scores and workload stayed the same.
 
-<StudioShot name="revision" />
+<StudioVisual name="revision" />
 
 Use **Preview report** to check the evidence and assumptions before exporting the decision. The application owner decides whether to proceed.
 

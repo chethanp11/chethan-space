@@ -127,7 +127,7 @@ def article_tests():
 def toolkit_tests():
     visit(guide)
     expect(page.locator(".feature-banner .banner")).to_contain_text("Two Python packages to help you find the most cost-efficient model combination for your AI application and determine whether it is worth implementing.")
-    expect(page.locator(".route-film img")).to_have_count(2)
+    expect(page.locator(".route-film .kit-art")).to_have_count(2)
     expect(page.locator(".route-guide input, .tk-panel")).to_have_count(0)
     for name in ["optimizer","decider"]:
         expect(page.locator('[data-slot="'+name+'"]')).to_contain_text("Starter kit")
@@ -145,16 +145,15 @@ def toolkit_tests():
         page.locator(".studio-modes button").nth(i).click()
         expect(page.locator(".studio-pair b").first).to_have_text("GPT-5.4 "+expected)
         expect(page.locator(".studio-pair b").last).to_have_text("GPT-5.4 Mini")
-    photos=page.locator(".studio-shot")
-    expect(photos).to_have_count(7)
-    for shot in photos.all():
-        shot.locator(":scope > button").click()
-        dialog=shot.locator("dialog")
-        expect(dialog).to_be_visible()
-        dialog.get_by_text("Actual size").click()
-        expect(dialog.get_by_text("Fit to screen")).to_be_visible()
-        page.keyboard.press("Escape")
-        expect(dialog).not_to_be_visible()
+    expect(page.locator(".route-guide img, .studio-shot, .route-guide dialog")).to_have_count(0)
+    diagrams=page.locator(".studio-visual")
+    expect(diagrams).to_have_count(7)
+    for diagram in diagrams.all():
+        expect(diagram).to_be_visible()
+        expect(diagram.locator("figcaption")).not_to_be_empty()
+        assert diagram.evaluate("el=>el.scrollWidth<=el.clientWidth")
+    expect(page.locator(".sv-grades .miss")).to_contain_text("Failed")
+    expect(page.locator(".sv-revision")).to_contain_text("Retain current")
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
 
 

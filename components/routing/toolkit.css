@@ -8,22 +8,8 @@
 .detail-body .route-guide .route-step{margin:56px 0 0;padding-top:25px;border-top:2px solid var(--sea)}
 .detail-body .route-guide .route-step+h2{margin-top:.25em;font-size:clamp(1.85rem,5vw,2.3rem)}
 .route-guide :is(button,summary){cursor:pointer}
-.studio-shot,.studio-map,.studio-code,.route-guide .route-film{margin:24px 0;font:1rem/1.55 system-ui,sans-serif;color:#233f5d}
-.studio-shot{border-radius:14px;border:1px solid var(--line);padding:10px;background:#f4f8fc}
-.studio-shot>button{display:block;width:100%;cursor:zoom-in;text-align:right}
-.studio-shot>button span{font-size:.88rem;color:#155096;text-decoration:underline;text-underline-offset:3px;font-weight:600;display:block;margin:8px 6px 2px}
-.studio-shot>button:hover img{border-color:#155096}
-.studio-shot figcaption{font-size:.95rem;padding:0 8px 5px}
-.studio-shot dialog{position:fixed;margin:auto;border:none;padding:12px;border-radius:14px;width:min(96vw,1500px);max-height:94dvh;background:#fff}
-.studio-shot dialog::backdrop{background:#081a32de}
-body:has(.studio-shot dialog[open]){overflow:hidden}
-.studio-controls{display:flex;justify-content:flex-end;gap:10px;margin-bottom:10px}
-.studio-controls button{padding:8px 16px;min-height:44px;border-radius:8px;background:#133455;color:white}
-.studio-view{overflow:auto;max-height:calc(94dvh - 82px)}
-.studio-view:not(.zoom) img{object-fit:contain;max-height:calc(94dvh - 92px)}
-.studio-view.zoom img{min-width:max-content;width:auto;max-width:none}
+.studio-map,.studio-code,.route-guide .route-film{margin:24px 0;font:1rem/1.55 system-ui,sans-serif;color:#233f5d}
 .route-guide .route-film{display:block;background:#0e2b4b;color:#e2edf7;border-radius:16px;padding:0;overflow:hidden}
-.route-guide .route-film img{border:0;border-radius:0;margin:0}
 .route-guide .route-film>div{padding:20px 24px;border-top:3px solid #31b29f}
 .route-guide .route-film small{color:#87ede0}
 .route-guide .route-film strong{color:white}
@@ -53,8 +39,7 @@ body:has(.studio-shot dialog[open]){overflow:hidden}
  .studio-map small{font-size:.82rem}
  .studio-modes [role=group]{grid-template-columns:1fr}
  .studio-pair b{font-size:.92rem}
- .studio-shot figcaption,.route-guide table{font-size:.92rem}
- .studio-shot{padding:6px}
+ .route-guide table{font-size:.92rem}
  .route-guide .route-steps a{padding:15px}
  .studio-code>div{padding:10px 13px 15px}
 }
