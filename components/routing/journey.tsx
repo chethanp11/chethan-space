@@ -1,6 +1,6 @@
 import { StarterArt } from './studio-visual';
 import { Video } from '../video';
-import { videos, type VideoKey } from '@/lib/videos';
+import { frameworkVideos } from '@/lib/videos';
 import { LegacySection } from './legacy-section';
 import './journey.css';
 
@@ -23,34 +23,31 @@ export function JourneyNav({ slug }: { slug: string }) {
 }
 
 const slots = {
-  optimization: ['Concept · 3 min', 'How Do You Find the Best Model Combination?', 'Follow the existing workflow, rule out unsuitable assignments and see why the cheapest answer can fail the quality check.'],
-  decision: ['Concept · 3 min', 'When Is a Cheaper Routing Plan Worth Implementing?', 'Watch the investment recover over time, then see how an earlier retirement date can reverse the decision.'],
   optimizer: ['Starter kit · Screen walkthrough', 'Getting started with Routing Optimizer', 'Launch Studio, connect a test application and follow a benchmark through to a qualified plan.'],
   decider: ['Starter kit · Screen walkthrough', 'Getting started with Routing Decider', 'Import a plan, resolve missing costs, compare two scenarios and export a decision report.'],
 } as const;
 
-type Slot = keyof typeof slots;
-type Recording = { [K in VideoKey]: typeof videos[K] extends { poster: string; id: string; title: string; duration: string } ? K : never }[VideoKey];
-const published: Partial<Record<Slot, Recording>> = {};
+type Slot = keyof typeof slots | keyof typeof frameworkVideos;
 
 export function PlannedVideo({ slot }: { slot: Slot }) {
-  const recording = published[slot];
-  if (recording) return <Video topic={recording} />;
-  const [kind, title, text] = slots[slot];
-  if (slot === 'optimizer' || slot === 'decider') {
-    const optimizer = slot === 'optimizer';
-    return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
-      <StarterArt optimizer={optimizer} />
-      <div><small>Video coming soon · {kind}</small><strong>{title}</strong>{text}</div>
-    </aside>;
+  if (slot === 'optimization' || slot === 'decision') {
+    const recording = frameworkVideos[slot];
+    return <div className="movie" id={`video-${slot}`}>
+      <Video topic={slot} />
+      <div className="chap">
+        {recording.chapters.map(([time, label]) => {
+          const [minutes, seconds] = time.split(':').map(Number);
+          return <a key={time} rel="noopener noreferrer" target="_blank"
+            href={`https://www.youtube.com/watch?v=${recording.id}&t=${minutes * 60 + seconds}s`}>
+            <b>{time}</b> {label} →
+          </a>;
+        })}
+      </div>
+    </div>;
   }
+  const [kind, title, text] = slots[slot];
   return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
-    <svg viewBox="0 0 72 56" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-      {kind.startsWith('Concept') ? slot === 'optimization'
-        ? <path d="M6 28h12C32 28 29 10 43 10h22M18 28C32 28 29 46 43 46h22M51 28h14"/>
-        : <path d="M7 46h58M13 36V14m17 22V20m17 16V26m15 10V6"/> :
-        <path d="M6 6h60v44H6zM6 17h60M16 27l7 6-7 6m15 0h16"/>}
-    </svg>
-    <div><small>Video planned · {kind}</small><strong>{title}</strong>{text}</div>
+    <StarterArt optimizer={slot === 'optimizer'} />
+    <div><small>Video coming soon · {kind}</small><strong>{title}</strong>{text}</div>
   </aside>;
 }

@@ -34,14 +34,14 @@ def check_page(index, path):
       a.hash && !document.getElementById(a.hash.slice(1))).map(a=>a.hash)""")
     visible = page.locator("body").inner_text()
     assert not retired.search(visible)
-    expect(page.locator(".inline-film")).to_have_count(0 if index else 3)
+    expect(page.locator(".inline-film")).to_have_count([3, 2, 0][index])
     cards = page.locator(".route-film")
-    expect(cards).to_have_count(0 if not index else 2)
+    expect(cards).to_have_count(2 if index == 2 else 0)
     expect(cards.locator("a,button,iframe,video")).to_have_count(0)
     if index:
         assert "VideoObject" not in page.content()
         for label in cards.all_inner_texts():
-            assert ("Concept" if index == 1 else "Screen walkthrough").lower() in label.lower()
+            assert "screen walkthrough" in label.lower()
         assert "youtube-nocookie.com/embed/" not in page.content()
     if index < 2:
         expect(page.locator(".route-chapter > h2")).to_have_count(6)
@@ -157,6 +157,28 @@ def toolkit_tests():
     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
 
 
+def framework_video_tests():
+    visit(framework)
+    for section, slot, code, starts in [
+        ("matched-quality", "optimization", "GORks4lszJc", [103, 154]),
+        ("payback", "decision", "MbH34zoLi98", [21, 98, 120]),
+    ]:
+        film = page.locator(f"#{section} #video-{slot}")
+        url = f"https://www.youtube.com/watch?v={code}"
+        expect(film.locator(f'a[href="{url}"]')).to_have_count(1)
+        expect(film.locator(".duration")).to_have_text("3:00")
+        poster = film.locator(".player img")
+        poster.scroll_into_view_if_needed()
+        expect(poster).to_have_js_property("naturalWidth", 960)
+        expect(film.locator(".chap a")).to_have_count(len(starts))
+        for start in starts:
+            expect(film.locator(f'.chap a[href="{url}&t={start}s"]')).to_be_visible()
+        expect(film.locator("iframe")).to_have_count(0)
+        film.locator(".player button").press("Enter")
+        expect(film.locator("iframe")).to_have_attribute("src", re.compile("/embed/" + code + r"\?autoplay=1"))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
 def framework_tests():
     visit(framework)
     expect(page.locator(".de-panel")).to_have_count(3)
@@ -215,6 +237,7 @@ with sync_playwright() as pw:
         article_tests()
         toolkit_tests()
         framework_tests()
+        framework_video_tests()
         visit("/")
         expect(page.locator(".route-film")).to_have_count(0)
         for code in clips.values():

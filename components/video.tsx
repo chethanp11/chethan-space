@@ -4,9 +4,9 @@ import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Icon } from './icons';
-import { videos, type VideoKey } from '@/lib/videos';
+import { frameworkVideos, videos, type VideoKey } from '@/lib/videos';
 
-function Poster({ topic }: { topic: VideoKey }) {
+function Poster({ topic }: { topic: VideoProps['topic'] }) {
   return (
     <svg viewBox="0 0 180 160" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round">
       {topic === 'memory' ? [2, 1, 0].map(n =>
@@ -29,12 +29,17 @@ function Poster({ topic }: { topic: VideoKey }) {
   );
 }
 
-export function Video({ topic, listing = false }: { topic: VideoKey; listing?: boolean }) {
+type VideoProps = { topic: VideoKey; listing?: boolean } |
+  { topic: keyof typeof frameworkVideos; listing?: false };
+
+const recordings = { ...videos, ...frameworkVideos };
+
+export function Video({ topic, listing = false }: VideoProps) {
   const [playing, setPlaying] = useState(false);
-  const video = videos[topic];
+  const video = recordings[topic];
   const poster = 'poster' in video ? video.poster : undefined;
   return (
-    <div className={`not-prose film film-${topic.startsWith('routing') ? 'routing' : topic} ${listing ? '' : 'inline-film'}`}>
+    <div className={`not-prose film film-${topic.startsWith('routing') || 'chapters' in video ? 'routing' : topic} ${listing ? '' : 'inline-film'}`}>
       <div className="player">
         {playing ? (
           <iframe title={video.title} src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1&rel=0`}
@@ -42,8 +47,8 @@ export function Video({ topic, listing = false }: { topic: VideoKey; listing?: b
             referrerPolicy="strict-origin-when-cross-origin" />
         ) : (
           <button type="button" className={poster ? 'video-poster' : undefined} aria-label={`Play ${video.title} (${video.duration})`} onClick={() => setPlaying(true)}>
-            {poster ? (
-              <Image src={poster} width={960} height={540} alt="" unoptimized />
+            {'poster' in video ? (
+              <Image src={video.poster} width={960} height={540} alt="" unoptimized />
             ) : (
               <><Poster topic={topic} /><span>{video.topic}</span></>
             )}
@@ -55,7 +60,7 @@ export function Video({ topic, listing = false }: { topic: VideoKey; listing?: b
       <div className="film-caption">
         <h3>{video.title}</h3>
         <div className="flex flex-wrap justify-between gap-x-4">
-          {listing && <Link className="more" href={`/insights/${video.article}`} aria-label={`Read about ${video.topic}`}>Read article →</Link>}
+          {listing && 'article' in video && <Link className="more" href={`/insights/${video.article}`} aria-label={`Read about ${video.topic}`}>Read article →</Link>}
           <a className="more" href={`https://www.youtube.com/watch?v=${video.id}`} aria-label={`Watch ${video.title} on YouTube`}>YouTube <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
         </div>
       </div>

@@ -30,3 +30,19 @@ export const videos = {
 } as const;
 
 export type VideoKey = keyof typeof videos;
+
+// These companions belong to the framework, outside the homepage article catalogue.
+export const frameworkVideos = {
+  optimization: {
+    id: 'GORks4lszJc', duration: '3:00',
+    title: 'How Do You Decide Which Routing Plan Is Best?',
+    poster: '/images/economics-01/best-plan.webp',
+    chapters: [['01:43', 'Eliminate two plans'], ['02:34', 'Change the workload']],
+  },
+  decision: {
+    id: 'MbH34zoLi98', duration: '3:00',
+    title: 'Is the Best Routing Plan Worth Implementing?',
+    poster: '/images/economics-01/investment.webp',
+    chapters: [['00:21', 'Compare the savings'], ['01:38', 'Check payback'], ['02:00', 'Retire early']],
+  },
+} as const;
