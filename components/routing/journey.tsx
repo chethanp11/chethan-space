@@ -1,6 +1,5 @@
-import { StarterArt } from './studio-visual';
 import { Video } from '../video';
-import { frameworkVideos } from '@/lib/videos';
+import { frameworkVideos, toolkitVideos } from '@/lib/videos';
 import { LegacySection } from './legacy-section';
 import './journey.css';
 
@@ -22,17 +21,12 @@ export function JourneyNav({ slug }: { slug: string }) {
   </nav>;
 }
 
-const slots = {
-  optimizer: ['Starter kit · Screen walkthrough', 'Getting started with Routing Optimizer', 'Launch Studio, connect a test application and follow a benchmark through to a qualified plan.'],
-  decider: ['Starter kit · Screen walkthrough', 'Getting started with Routing Decider', 'Import a plan, resolve missing costs, compare two scenarios and export a decision report.'],
-} as const;
+const companions = { ...frameworkVideos, ...toolkitVideos };
 
-type Slot = keyof typeof slots | keyof typeof frameworkVideos;
-
-export function PlannedVideo({ slot }: { slot: Slot }) {
-  if (slot === 'optimization' || slot === 'decision') {
-    const recording = frameworkVideos[slot];
-    return <div className="movie" id={`video-${slot}`}>
+export function JourneyVideo({ slot }: { slot: keyof typeof companions }) {
+  const recording = companions[slot];
+  return (
+    <div className="movie not-prose" id={`video-${slot}`}>
       <Video topic={slot} />
       <div className="chap">
         {recording.chapters.map(([time, label]) => {
@@ -43,11 +37,6 @@ export function PlannedVideo({ slot }: { slot: Slot }) {
           </a>;
         })}
       </div>
-    </div>;
-  }
-  const [kind, title, text] = slots[slot];
-  return <aside className="route-film not-prose" data-slot={slot} aria-label={title}>
-    <StarterArt optimizer={slot === 'optimizer'} />
-    <div><small>Video coming soon · {kind}</small><strong>{title}</strong>{text}</div>
-  </aside>;
+    </div>
+  );
 }

@@ -166,11 +166,11 @@ import { videos } from '../lib/videos.ts';
 
 test('the home menu leads with writing and separates videos and education', () => {
   assert.deepEqual(navItems.map(item => item.href), [
-    '/#writing', '/#projects', '/#frameworks', '/#videos', '/#journey', '/#education', '/#beyond', '/#contact'
+    '/#writing', '/#projects', '/#frameworks', '/videos', '/#journey', '/#education', '/#beyond', '/#contact'
   ]);
 });
 
-test('each public video links to a readable article with the matching player', () => {
+test('each article video links to a readable article with the matching player', () => {
   assert.equal(new Set(Object.values(videos).map(video => video.id)).size, 5);
   for (const [topic, video] of Object.entries(videos)) {
     assert.match(video.id, /^[a-zA-Z0-9_-]{11}$/);

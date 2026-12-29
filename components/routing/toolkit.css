@@ -8,11 +8,7 @@
 .detail-body .route-guide .route-step{margin:56px 0 0;padding-top:25px;border-top:2px solid var(--sea)}
 .detail-body .route-guide .route-step+h2{margin-top:.25em;font-size:clamp(1.85rem,5vw,2.3rem)}
 .route-guide :is(button,summary){cursor:pointer}
-.studio-map,.studio-code,.route-guide .route-film{margin:24px 0;font:1rem/1.55 system-ui,sans-serif;color:#233f5d}
-.route-guide .route-film{display:block;background:#0e2b4b;color:#e2edf7;border-radius:16px;padding:0;overflow:hidden}
-.route-guide .route-film>div{padding:20px 24px;border-top:3px solid #31b29f}
-.route-guide .route-film small{color:#87ede0}
-.route-guide .route-film strong{color:white}
+.studio-map,.studio-code{margin:24px 0;font:1rem/1.55 system-ui,sans-serif;color:#233f5d}
 .studio-code{background:#102844;color:#fff;border-radius:14px;overflow:hidden}
 .studio-code>div{padding:12px 20px 20px}
 .studio-code>div+div{border-top:1px solid #37536b}
@@ -33,7 +29,7 @@
 @media(max-width:700px){
  .studio-nav{top:62px}
  .studio-nav a{font-size:.84rem;padding:14px 1px}
- .studio-map,.route-guide .route-film>div{padding:15px}
+ .studio-map{padding:15px}
  .studio-map [role=group]{gap:5px}
  .studio-map button{font-size:.91rem;padding:9px 1px;line-height:1.4}
  .studio-map small{font-size:.82rem}
@@ -43,3 +39,8 @@
  .route-guide .route-steps a{padding:15px}
  .studio-code>div{padding:10px 13px 15px}
 }
+
+.route-guide .movie {margin: 1.5rem auto; max-width: 35rem; scroll-margin-top: 5rem}
+.route-guide .movie .inline-film {margin: 0}
+.route-guide .movie .chap {display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem}
+.route-guide .movie .chap a {color: #224f9c; padding-block: 5px}

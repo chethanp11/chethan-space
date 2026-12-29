@@ -1,13 +1,10 @@
 .route-pages,.route-flow,.route-steps {display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
 .route-pages a,.route-flow>div,.route-steps a {border:1px solid #c9d8e4;background:white;border-radius:14px;padding:16px 18px;color:#163558;line-height:1.38;font-size:16px;font-weight:650;text-decoration:none}
-.route-pages small,.route-film small,.route-steps small,.route-flow small,.route-step {display:block;letter-spacing:.09em;text-transform:uppercase;font:700 12px/1.5 system-ui;color:#14655f;margin-bottom:5px}
+.route-pages small,.route-steps small,.route-flow small,.route-step {display:block;letter-spacing:.09em;text-transform:uppercase;font:700 12px/1.5 system-ui;color:#14655f;margin-bottom:5px}
 .route-pages a[aria-current] {background:#102441;color:white}
 .route-pages a[aria-current] small {color:#90edda}
 .route-pages a:hover,.route-steps a:hover {text-decoration:underline;text-underline-offset:4px}
 .route-pages a:focus-visible,.route-steps a:focus-visible {outline:3px solid #1879c4;outline-offset:2px}
-.route-film {display:flex;align-items:center;gap:22px;padding:22px;margin:24px 0;background:#eef5fa;border:1px solid #c9dae9;border-radius:18px;font:400 16px/1.55 system-ui;color:#324960}
-.route-film strong {display:block;font:700 20px/1.3 system-ui;margin-bottom:6px;color:#102441}
-.route-film svg {flex:none;width:62px;color:#17685f}
 .route-steps {grid-template-columns:1fr 1fr}
 .route-flow>div {font-weight:450}
 .route-flow>div:last-child,.route-ledger b {background:#def6f0;color:#114e4c}
@@ -25,8 +22,6 @@
  .route-pages a {display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:14px;min-height:44px}
  .route-pages small {margin:0;flex:none}
  .route-pages small span {display:none}
- .route-film {padding:16px;gap:12px;align-items:flex-start}
- .route-film svg {width:32px}
  .route-ledger>* {flex-direction:column;gap:3px}
  .route-ledger strong {text-align:left}
 }

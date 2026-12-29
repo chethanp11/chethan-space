@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { frameworkVideos, videos } from '../lib/videos.ts';
+import { frameworkVideos, toolkitVideos, videos } from '../lib/videos.ts';
 import { getItem } from '../lib/content.ts';
 
 const article = getItem('insights', 'when-is-a-second-model-worth-it')!.body;
@@ -9,10 +9,10 @@ const framework = getItem('frameworks', 'routing-decision-engine')!.body;
 const guide = getItem('projects', 'model-routing-toolkit')!.body;
 
 test('each routing video slot follows its section and the original three stay in the article', () => {
-  assert.doesNotMatch(article, /PlannedVideo/);
+  assert.doesNotMatch(article, /JourneyVideo/);
   for (const [body, slots] of [[framework,['optimization','decision']], [guide,['optimizer','decider']]] as const) {
     assert.doesNotMatch(body, /<Video |youtube\.com|<iframe/);
-    assert.deepEqual([...body.matchAll(/<PlannedVideo slot="(\w+)"/g)].map(m => m[1]), slots);
+    assert.deepEqual([...body.matchAll(/<JourneyVideo slot="(\w+)"/g)].map(m => m[1]), slots);
     for (const slot of slots) {
       const pos = body.indexOf('slot="'+slot+'"');
       const start = body.indexOf('id="routing-'+slot+'"');
@@ -67,14 +67,14 @@ test('the article compares alternatives, counts the additional work and leads in
   }
 });
 
-test('framework videos have distinct recordings, local covers and ordered chapters', () => {
-  const recordings = Object.values({ ...videos, ...frameworkVideos });
+test('framework and toolkit videos have distinct recordings, local covers and ordered chapters', () => {
+  const recordings = Object.values({ ...videos, ...frameworkVideos, ...toolkitVideos });
   assert.equal(new Set(recordings.map(video => video.id)).size, recordings.length);
   const seconds = (clock: string) => {
     const [m, s] = clock.split(':').map(Number);
     return m * 60 + s;
   };
-  for (const video of Object.values(frameworkVideos)) {
+  for (const video of Object.values({ ...frameworkVideos, ...toolkitVideos })) {
     const cover = readFileSync('public' + video.poster);
     assert.equal(cover.toString('ascii', 8, 12), 'WEBP');
     let previous = -1;

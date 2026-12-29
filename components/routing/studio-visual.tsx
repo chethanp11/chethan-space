@@ -1,30 +1,5 @@
 import './studio-visual.css';
 
-// Decorative artwork only. The adjacent title and description identify each starter kit.
-export function StarterArt({optimizer}: {optimizer: boolean}) {
-  return <svg className="kit-art" viewBox="0 0 560 110" aria-hidden="true" fill="none">
-    <g stroke="#709cc9" opacity=".2">
-      {Array.from({length:21},(_,i)=><path key={i} d={`M${i*28} 0v110`}/>)}
-      <path d="M0 27h560M0 55h560M0 83h560"/>
-    </g>
-    {optimizer ? <g strokeWidth="3">
-      <path d="M72 55h96c45 0 31-30 78-30h62c50 0 36 30 84 30h96" stroke="#57e2ca"/>
-      <path d="M168 55c45 0 31 30 78 30h62c50 0 36-30 84-30" stroke="#83b5ff"/>
-      {[72,168,392,488].map(x=><circle key={x} cx={x} cy="55" r="7" fill="#102b4b" stroke="#e8f4ff"/>)}
-      {[25,85].map((y,i)=><g key={y} transform={`translate(280 ${y})`}>
-        <rect x="-20" y="-15" width="40" height="30" rx="8" fill="#102b4b" stroke={i?'#83b5ff':'#57e2ca'}/>
-        <path d={i?'M-9 -4H9M-9 4H9':'M-9 0H9'} stroke="white"/>
-      </g>)}
-    </g> : <g>
-      <path d="M65 62H495" stroke="#acd0fc" strokeWidth="2" strokeDasharray="6 6"/>
-      <path d="M83 95 222 79 304 62 395 38 472 14" stroke="#57e2ca" strokeWidth="4" strokeLinejoin="round"/>
-      <circle cx="304" cy="62" r="18" fill="#57e2ca" opacity=".16"/>
-      <circle cx="304" cy="62" r="7" stroke="white" strokeWidth="3" fill="#0b6d65"/>
-      <path d="m453 11 21 2-10 19" stroke="#57e2ca" strokeWidth="4" strokeLinecap="round"/>
-    </g>}
-  </svg>;
-}
-
 const paths = {
   list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',
   check:'M4 12l5 5L20 6',

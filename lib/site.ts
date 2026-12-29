@@ -18,7 +18,7 @@ export const navItems = [
   { href: '/#writing', label: 'Writing' },
   { href: '/#projects', label: 'Tools' },
   { href: '/#frameworks', label: 'Frameworks' },
-  { href: '/#videos', label: 'Videos' },
+  { href: '/videos', label: 'Videos' },
   { href: '/#journey', label: 'Journey' },
   { href: '/#education', label: 'Education' },
   { href: '/#beyond', label: 'Beyond work' },

@@ -1,6 +1,5 @@
 import { Perspectives } from '@/components/perspectives';
-import { Video } from '@/components/video';
-import { videos, type VideoKey } from '@/lib/videos';
+import { VideoGrid } from '@/components/video-grid';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ContentCard } from '@/components/cards';
@@ -53,11 +52,12 @@ export default function HomePage() {
       <section id="videos" className="wrap band" aria-labelledby="videos-heading">
         <div className="heading">
           <div><p className="kicker">Videos</p><h2 id="videos-heading">AI concepts explained</h2></div>
-          <a className="more" href={siteConfig.links.youtube}>YouTube channel <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
+          <div className="flex flex-wrap gap-x-5">
+            <Link href="/videos" className="more">All videos →</Link>
+            <a className="more" href={siteConfig.links.youtube}>YouTube channel <Icon name="arrow" className="h-4 w-4 -rotate-45" /></a>
+          </div>
         </div>
-        <div className="film-grid">
-          {(Object.keys(videos) as VideoKey[]).map(topic => <Video key={topic} topic={topic} listing />)}
-        </div>
+        <VideoGrid />
       </section>
 
       <section id="journey" className="tint">

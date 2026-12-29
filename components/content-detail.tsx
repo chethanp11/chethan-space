@@ -13,7 +13,7 @@ import type { VideoKey } from '@/lib/videos';
 import { ArticleDecision, PracticalLink, RelatedWriting } from './reading-path';
 import { visuals } from '@/lib/visuals';
 import { Cover } from './cover';
-import { JourneyNav, PlannedVideo } from './routing/journey';
+import { JourneyNav, JourneyVideo } from './routing/journey';
 import { Figure } from './figure';
 import { Fragment, type ComponentProps } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -68,7 +68,7 @@ export function ContentDetail({ item, backHref, backLabel, tone }: ContentDetail
             source={item.body}
             components={{
               ...mdxComponents,
-              PlannedVideo, RoutingInteractions,
+              JourneyVideo, RoutingInteractions,
               ...(item.slug === 'model-routing-toolkit' && { WorkflowMap, RoutingModes, StudioCommands, StudioVisual }),
               ...(routing === 'tool' && { EngineExample, QualityLab, AssignmentLab, InvestmentLab, Verdict }),
               ...(routing === 'article' && { Workflow, ModelChoices, CombinationGrid }),

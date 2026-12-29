@@ -39,7 +39,7 @@ def check_page(index, path):
       a.hash && !document.getElementById(a.hash.slice(1))).map(a=>a.hash)""")
     visible = page.locator("body").inner_text()
     assert not retired.search(visible)
-    expect(page.locator(".inline-film")).to_have_count([3, 2, 0][index])
+    expect(page.locator(".inline-film")).to_have_count([3, 2, 2][index])
     if width >= 1024:
         # Keep the 48rem reading column centred within the wider page header.
         for selector, expected in [
@@ -57,14 +57,8 @@ def check_page(index, path):
         expect(cover.locator("img")).to_have_css("object-fit", "contain")
         expect(cover.locator("img")).to_have_js_property("complete", True)
         assert cover.locator("img").evaluate("img => img.naturalWidth > 0")
-    cards = page.locator(".route-film")
-    expect(cards).to_have_count(2 if index == 2 else 0)
-    expect(cards.locator("a,button,iframe,video")).to_have_count(0)
-    if index:
-        assert "VideoObject" not in page.content()
-        for label in cards.all_inner_texts():
-            assert "screen walkthrough" in label.lower()
-        assert "youtube-nocookie.com/embed/" not in page.content()
+    expect(page.locator(".route-film")).to_have_count(0)
+    expect(page.locator(".film iframe")).to_have_count(0)
     if index < 2:
         expect(page.locator(".route-chapter > h2")).to_have_count(6)
         expect(page.locator(".route-story details[open]:visible")).to_have_count(0)
@@ -149,10 +143,15 @@ def article_tests():
 def toolkit_tests():
     visit(guide)
     expect(page.locator(".feature-banner .banner")).to_contain_text("Two Python packages to help you find the most cost-efficient model combination for your AI application and determine whether it is worth implementing.")
-    expect(page.locator(".route-film .kit-art")).to_have_count(2)
     expect(page.locator(".route-guide input, .tk-panel")).to_have_count(0)
-    for name in ["optimizer","decider"]:
-        expect(page.locator('[data-slot="'+name+'"]')).to_contain_text("Starter kit")
+    for name, code, starts in [("optimizer", "HqZQ2F7dX2U", [74,119,159]), ("decider", "Qk4TWjEOcrw", [108,143,179])]:
+        film = page.locator("#video-"+name)
+        url = "https://www.youtube.com/watch?v="+code
+        expect(film.locator(f'a[href="{url}"]')).to_have_count(1)
+        for start in starts:
+            expect(film.locator(f'a[href="{url}&t={start}s"]')).to_be_visible()
+        film.locator(".player button").press("Enter")
+        expect(film.locator("iframe")).to_have_attribute("src", re.compile("/embed/"+code+r"\?autoplay=1"))
         expect(page.locator(".studio-code")).to_contain_text("routing-"+name+" studio")
     if local:
         page.context.grant_permissions(["clipboard-write", "clipboard-read"])
@@ -188,7 +187,7 @@ def framework_video_tests():
         film = page.locator(f"#{section} #video-{slot}")
         url = f"https://www.youtube.com/watch?v={code}"
         expect(film.locator(f'a[href="{url}"]')).to_have_count(1)
-        expect(film.locator(".duration")).to_have_text("3:00")
+        expect(film.locator(".duration")).to_have_text("3:01")
         poster = film.locator(".player img")
         poster.scroll_into_view_if_needed()
         expect(poster).to_have_js_property("naturalWidth", 960)
@@ -262,6 +261,7 @@ with sync_playwright() as pw:
         framework_video_tests()
         visit("/")
         expect(page.locator(".route-film")).to_have_count(0)
+        expect(page.locator(".film-grid .film")).to_have_count(9)
         for code in clips.values():
             expect(page.locator('.film a[href="https://www.youtube.com/watch?v='+code+'"]')).to_have_count(1)
         print(width, "controls, players and home catalogue OK",flush=True)

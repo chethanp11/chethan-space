@@ -2,11 +2,11 @@
 
 [Chethan Space](https://chethan-space.vercel.app) is a personal portfolio for Chethan Puttegowda, Principal AI Engineer in Bengaluru.
 
-The homepage brings selected writing, engineering tools, frameworks, videos, career history, education, personal interests and contact links into one continuous scroll. The dedicated pages remain available for search and detail. Shared career and personal copy lives in `components/profile.tsx`. The header links to section IDs on the homepage.
+The homepage brings selected writing, engineering tools, frameworks, videos, career history, education, personal interests and contact links into one continuous scroll. The dedicated pages remain available for search and detail. Shared career and personal copy lives in `components/profile.tsx`. The Videos menu opens /videos. The existing /#videos link still works.
 
 ## Videos
 
-Keep the public video IDs, durations and associated article slugs in lib/videos.ts. Place a <Video topic="memory" /> block (or the matching topic) in each associated MDX article. A local poster loads first. The YouTube player loads on request, and a direct link remains available. Verify the homepage and article together when replacing a video.
+Keep video IDs, durations, chapter times and poster paths in `lib/videos.ts`. Add one stable slug and description in `lib/video-pages.ts` per recording. The homepage, Videos index and individual watch pages share this catalogue. Share and Copy link use the canonical watch URL. The YouTube link opens the recording directly. Place a <Video topic="memory" /> block (or the matching topic) in each associated MDX article. A local poster loads first. The YouTube player loads on request, and a direct link remains available. When changing a thumbnail, replace both its 960 × 540 WebP and 1200 × 630 `-card.jpg`. Check the homepage, /videos, watch page, and the associated article, framework or tool. Run `npm test` and `CHROMIUM=/path/to/chromium python scripts/check-routing.py http://localhost:3000` against a production build. Run `CHROMIUM=/path/to/chromium python scripts/check-videos.py http://localhost:3000` to exercise sharing and all nine watch pages.
 
 ## Editorial scope
 
@@ -141,6 +141,6 @@ For AI Economics 01, the reading list and article header use the square illustra
 
 ### Testing the toolkit
 
-The Toolkit uses the local Python Studios, with inline diagrams based on the recorded Conversational BA benchmark. The model assignment controls explain the workflow without projecting financial results. Retain the two starter-kit slots in `components/routing/journey.tsx` until the recordings are ready. Keep local URLs, credentials and raw recordings off the website.
+The Toolkit uses the local Python Studios, with inline diagrams based on the recorded Conversational BA benchmark. The model assignment controls explain the workflow without projecting financial results. The Optimizer and Decider recordings and their chapter links come from `toolkitVideos` in `lib/videos.ts`. Keep local URLs, credentials and raw recordings off the website.
 
 Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`. With the server running, use `python scripts/check-routing.py http://127.0.0.1:3000` with Python Playwright and Chromium installed.
